@@ -256,6 +256,7 @@ h2{font-size:2rem}
 @media(max-width:820px){.ctl{grid-template-columns:1fr}.arrive{grid-template-columns:1fr}.illu{width:14rem;margin:0 auto}.foot .navb span,.nav button span{display:none}.hud .brand small{display:none}}
 #travel{justify-content:flex-start;padding-top:9vh}
 .cteams #stampArea{justify-content:center}
+.homeb{background:rgba(127,211,168,.2);border-color:var(--mint)}
 
 </style>
 </head>
@@ -608,7 +609,7 @@ async function sendSheet(payload){const url=getUrl();if(!url)return{ok:false,rea
 function decor(){buildDecor()}
 function drawHud(where){
  const st=CS.stamps||[];
- $('#hud').innerHTML=`<div class="brand"><span class="bt">🚂 ${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</span><small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))} · ${X('prof.','преп.')} ${esc(profName())}</small></div>
+ $('#hud').innerHTML=`${MODE?`<button class="ib homeb" data-act="home" title="${X('Ecranul de pornire (alegere regim)','Стартовый экран (выбор режима)')}">🏠</button>`:''}${MODE==='clasa'?`<button class="ib" data-act="menu" title="${X('Activități (A)','Этапы (A)')}">☰</button>`:''}<div class="brand"><span class="bt">🚂 ${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</span><small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))} · ${X('prof.','преп.')} ${esc(profName())}</small></div>
  <div class="where">${where||''}</div>
  ${MODE==='clasa'?`<div class="pp">${[1,2,3,4].map(n=>`<span class="st ${st[n-1]?'on':''}">${st[n-1]?'✔':n}</span>`).join('')}<span class="st ${st[4]?'on':''}">${st[4]?'✔':'🛂'}</span></div>`:''}
  <button class="ib ${MUS.on?'on':''}" data-act="musmenu" title="${X('Muzică de fundal (M)','Фоновая музыка (M)')}">🎵</button>
@@ -931,6 +932,7 @@ document.addEventListener('click',e=>{
   case 'star':{const tm=CS.teams[+el.dataset.t],l=+el.dataset.l,k=+el.dataset.k;tm.st[l][k]=tm.st[l][k]?0:1;saveCS();snd(tm.st[l][k]?'ding':'click');refreshTiles();if($('#tp').classList.contains('on')&&TAB==='team')tpRender();break}
   case 'bon':{const tm=CS.teams[+el.dataset.t],l=+el.dataset.l;tm.bon[l]=!tm.bon[l];saveCS();snd(tm.bon[l]?'ding':'click');refreshTiles();if($('#tp').classList.contains('on')&&TAB==='team')tpRender();break}
   case 'menu':menuToggle();break;
+  case 'home':{if(MODE==='clasa'){CS.lcAcc=lcElapsed();CS.lcStart=CS.lcRun?Date.now():null;saveCS()}location.href=location.pathname+(LANG==='ru'?'?lang=ru':'');break}
   case 'jump':{const i=+el.dataset.i;menuToggle(false);if(i!==CS.scene){enter(i,true);toast((X('Activitatea: ','Этап: '))+curScene().t+(curScene().timer?X(' · cronometru: ⏯',' · таймер: ⏯'):''))}break}
   case 'musmenu':{const m=$('#mus');const on=!m.classList.contains('on');if(on)musRender();m.classList.toggle('on',on);break}
   case 'muson':musSet(!MUS.on);break;
@@ -1085,7 +1087,7 @@ const LEG=()=>X('★ = 2 p · ★★ = 2 p · ★★★ = 1 p · +1 = bonus (plu
 function rankHTML(){const R=rankT();return `<div class="rankg">${R.map((r,i)=>`<div class="rk"><span class="rp">${i<3&&r.sum>0?['🥇','🥈','🥉'][i]:i+1}</span><b class="rn">${esc(r.n)}</b><div class="bar"><i style="width:${r.sum/20*100}%"></i></div><span class="rs"><b>${r.sum}</b>/20</span><span class="rpl">+${r.pl}</span></div>`).join('')}</div>`}
 /* ---- meniul activităților ---- */
 function menuRender(){const m=$('#menu');
- m.innerHTML=`<header><b>☰ ${X('Activitățile lecției','Этапы урока')}</b><button class="ib" data-act="menu">✕</button></header><div class="mlist">${SCN.map((s,i)=>`<button class="mi ${i===CS.scene?'cur':''} ${i<CS.scene?'done':''}" data-act="jump" data-i="${i}"><span class="mn">${i<CS.scene?'✔':i+1}</span><span class="mt">${esc(s.t)}${s.opt?' <em>('+X('opțional','по желанию')+')</em>':''}</span><span class="mm">${s.min?String(s.min).replace('.',',')+' min':'—'}</span></button>`).join('')}</div>
+ m.innerHTML=`<header><b>☰ ${X('Activitățile lecției','Этапы урока')}</b><span style="display:flex;gap:.4rem"><button class="btn sec" data-act="home" style="padding:.35rem .8rem;font-size:.85rem">🏠 ${X('Ecran de pornire','Старт')}</button><button class="ib" data-act="menu">✕</button></span></header><div class="mlist">${SCN.map((s,i)=>`<button class="mi ${i===CS.scene?'cur':''} ${i<CS.scene?'done':''}" data-act="jump" data-i="${i}"><span class="mn">${i<CS.scene?'✔':i+1}</span><span class="mt">${esc(s.t)}${s.opt?' <em>('+X('opțional','по желанию')+')</em>':''}</span><span class="mm">${s.min?String(s.min).replace('.',',')+' min':'—'}</span></button>`).join('')}</div>
  <p class="dim" style="padding:.6rem .9rem;font-size:.85rem">${X('Salt direct la orice activitate, în orice moment. Cronometrul activității se pornește cu ⏯.','Прямой переход к любому этапу в любой момент. Таймер этапа запускается кнопкой ⏯.')}</p>`;
  const c=$('.mi.cur',m);c&&c.scrollIntoView({block:'center'})}
 function menuToggle(f){const m=$('#menu');if(MODE!=='clasa')return;const on=f===undefined?!m.classList.contains('on'):f;if(on)menuRender();m.classList.toggle('on',on)}
