@@ -152,6 +152,110 @@ table.sc input.nm{width:5.4rem;text-align:left}
 .medal{font-size:7rem}.bar{height:1rem;border-radius:1rem;background:rgba(255,255,255,.15);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--amber));transition:width .8s}
 @media(max-width:820px){html{font-size:15px}#stage{padding:.8rem 1rem}.mission{grid-template-columns:1fr}.side{flex-direction:row;justify-content:center}.arrive{grid-template-columns:1fr;text-align:center}.scene-emoji{font-size:5rem}h1{font-size:2.2rem}.grid4{grid-template-columns:1fr 1fr}.pp{display:none}.brand small{display:none}.stn{width:7rem}.stn .em{font-size:2rem}ul.two{grid-template-columns:1fr}}
 @media print{#tp,.hud,.foot{display:none}}
+/* ================= v2: design ================= */
+html{font-size:clamp(14px,min(1.22vw,2.15vh),26px)}
+body{font-family:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif}
+#app{background:linear-gradient(175deg,var(--bg1,#12261D) 0%,var(--bg2,#1E3A2D) 100%)}
+.decor{z-index:0}
+.decor .photo{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s}.decor .photo.on{opacity:.6}
+.decor .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.12) 45%,rgba(0,0,0,.55))}
+.orb{position:absolute;right:11%;top:11%;width:8rem;height:8rem;border-radius:50%;background:radial-gradient(circle,#fff6c9 0,#ffd66b 38%,rgba(255,214,107,0) 68%);opacity:.5;transition:all 1s}
+#app.t1 .orb,#app.t3 .orb,#app.t5 .orb,#app.tp .orb{background:radial-gradient(circle,#fff 0,#dfe9ff 30%,rgba(223,233,255,0) 62%);width:6rem;height:6rem;opacity:.45}
+.starfield{position:absolute;inset:0;opacity:0;transition:opacity 1s}#app.t1 .starfield,#app.t3 .starfield,#app.t5 .starfield,#app.tp .starfield{opacity:1}
+.starfield i{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.cloud{position:absolute;left:-15rem;font-size:0;animation:drift linear infinite}.cloud svg{width:100%;height:auto;display:block}
+.layer{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat-x;background-position:0 100%}
+.layer.l2{height:17rem;background-image:var(--t-sky);background-size:100rem 17rem;opacity:.55;animation:pan 260s linear infinite}
+.layer.l1{height:14rem;background-image:var(--t-h1);background-size:100rem 14rem;animation:pan 200s linear infinite}
+.layer.l3{height:9rem;background-image:var(--t-h2);background-size:100rem 9rem;animation:pan 140s linear infinite}
+@keyframes pan{from{background-position:0 100%}to{background-position:-100rem 100%}}
+.hud{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.22));border-bottom:1px solid rgba(255,255,255,.12);padding:.4rem 1rem;min-height:3.4rem}
+.brand{display:flex;flex-direction:column;line-height:1.15}.brand .bt{font-size:1.1rem;font-weight:800}.brand small{margin:0;font-size:.78rem;color:var(--mint);font-weight:600;letter-spacing:.02em}
+.hud .where{font-weight:600}
+.ib{width:2.5rem;height:2.5rem;font-size:1.15rem;border-radius:.7rem}
+.prof{display:inline-block;margin:.2rem 0 .4rem;padding:.3rem 1rem;border-radius:2rem;background:rgba(242,179,61,.16);border:1px solid rgba(242,179,61,.5);font-size:1rem}.prof b{color:var(--amber)}
+.hero{width:min(26rem,70%);margin:0 auto .4rem;filter:drop-shadow(0 .8rem .8rem rgba(0,0,0,.4))}
+.trainsvg{width:100%;height:auto;display:block;overflow:visible}
+.wsp{animation:spin .6s linear infinite}.trainsvg.static .wsp{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.puff{opacity:0}.trainsvg.go .puff{animation:puff 1.5s ease-out infinite}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(-46px,-58px) scale(1.7);opacity:0}}
+.hero .puff{animation:puff 2.4s ease-out infinite}
+.teamsel{max-width:46rem;margin:.6rem auto 0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:1.2rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.25)}
+.card.light{background:var(--light)}
+.kick{display:inline-block;align-self:flex-start;padding:.2rem .8rem;border-radius:2rem;background:rgba(127,211,168,.14);border:1px solid rgba(127,211,168,.35)}#stage.center .kick{align-self:center}
+h1,h2{text-shadow:0 .15rem .5rem rgba(0,0,0,.35)}
+h2{font-size:2rem}
+.btn{border-radius:2rem;padding:.75rem 1.6rem;background:linear-gradient(180deg,#ffd16b,#f2b33d)}
+.btn.sec{background:rgba(255,255,255,.1)}.btn.green{background:linear-gradient(180deg,#9be6c1,#7FD3A8)}.btn.red{background:linear-gradient(180deg,#f0806c,#e0614b)}
+.btn.go{font-size:1.5rem;padding:.9rem 2.4rem;animation:glow 2s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 .25rem 0 #a87a14,0 0 2rem rgba(242,179,61,.7)}}
+.task{border-left:.35rem solid var(--amber)}
+.ch{cursor:pointer;border-radius:2rem}.ch.sel{background:var(--amber);color:#2a1d00;border-color:var(--amber);font-weight:800}
+/* hartă */
+.map .road{stroke:rgba(0,0,0,.35)}.map .dash{animation:dashm 3s linear infinite}@keyframes dashm{to{stroke-dashoffset:-44}}
+.stn .em{opacity:1;position:relative;display:grid;place-items:center;width:5rem;height:5rem;margin:0 auto .25rem;border-radius:50%;font-size:2.4rem;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.3),rgba(255,255,255,.08));border:3px solid rgba(255,255,255,.5);box-shadow:0 .4rem 1rem rgba(0,0,0,.35)}
+.stn .em i{position:absolute;top:-.5rem;left:-.5rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--amber);color:#2a1d00;font-style:normal;font-weight:800;font-size:1rem;display:grid;place-items:center}
+.stn.done .em{border-color:var(--mint);background:rgba(127,211,168,.3)}.stn.cur .em{border-color:var(--amber);animation:pulse2 1.6s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 0 .7rem rgba(242,179,61,.25),0 .4rem 1rem rgba(0,0,0,.35)}}
+.train{width:7.5rem;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 .3rem .3rem rgba(0,0,0,.45))}
+/* sosire */
+.arrive{grid-template-columns:22rem 1fr}.illu{width:22rem;filter:drop-shadow(0 .8rem 1rem rgba(0,0,0,.4));animation:bob 4s ease-in-out infinite}.illu svg,.illu img{width:100%;height:auto;display:block}
+.steam{animation:steam 2.2s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.hand{animation:spin 24s linear infinite}
+/* control + echipe */
+.ctl{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem;align-items:start}
+.ctl .key{font-size:1.15rem;margin:.4rem 0;padding:.6rem .9rem;gap:.8rem}.ctl .key .lv{min-width:5.4rem;font-size:.9rem}
+.cteams h3{font-size:1.1rem}.legend{font-size:.82rem;margin:.2rem 0 .5rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5rem}
+.tile{display:grid;grid-template-columns:1fr auto;gap:.15rem .5rem;align-items:center;padding:.45rem .6rem;border-radius:.9rem;background:rgba(0,0,0,.3);border:1px solid var(--bd)}
+.tile.max{border-color:var(--mint);background:rgba(127,211,168,.16)}
+.tile .tn{font-weight:800;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .tpts{font-size:1.6rem;font-weight:800;color:var(--amber);line-height:1}.tile .tpts small{font-size:.7rem;color:var(--light);opacity:.7}
+.tile .sbs{grid-column:1/-1;display:flex;gap:.3rem}
+.tile .tsum{grid-column:1/-1;font-size:.72rem;opacity:.7}
+.sb{flex:1;min-width:0;padding:.3rem .1rem;border-radius:.6rem;border:2px solid var(--bd);background:rgba(255,255,255,.07);font-weight:800;font-size:.85rem;transition:all .15s}
+.sb.on{background:var(--amber);color:#2a1d00;border-color:var(--amber);transform:scale(1.04)}.sb.bn.on{background:var(--mint);border-color:var(--mint)}
+.tni{width:100%;padding:.15rem .3rem;border-radius:.4rem;border:1px solid var(--bd);background:rgba(255,255,255,.08);color:var(--light);font-weight:700}
+.rankg{display:grid;grid-template-columns:repeat(auto-fit,minmax(21rem,1fr));gap:.35rem .8rem;width:100%;max-width:66rem;text-align:left}
+.rk{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem;border-radius:.8rem;background:rgba(0,0,0,.26)}
+.rk .rp{min-width:1.8rem;text-align:center;font-weight:800;font-size:1.1rem}.rk .rn{flex:0 0 7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}.rk .bar{flex:1;height:.7rem}.rk .rs{min-width:3.4rem;text-align:right;font-size:.9rem}.rk .rpl{min-width:2.6rem;text-align:right;color:var(--amber);font-weight:800;font-size:.9rem}
+#tp .rk .rn{flex-basis:5rem}#tp .rankg{grid-template-columns:1fr}
+#tp .tiles{grid-template-columns:1fr 1fr}
+/* navigare */
+.foot{padding:.5rem 1rem;gap:.9rem;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.28));border-top:1px solid rgba(255,255,255,.12)}
+.foot .navb,.nav button{padding:.55rem 1.2rem;border-radius:2rem;background:rgba(255,255,255,.12);border:1px solid var(--bd);font-weight:800;font-size:1rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.foot .navb{background:rgba(127,211,168,.2);border-color:var(--mint)}
+.nav button.primary{background:linear-gradient(180deg,#ffd16b,#f2b33d);color:#2a1d00;border-color:#a87a14;box-shadow:0 .2rem 0 #a87a14}
+.nav button[disabled]{opacity:.35;cursor:not-allowed}.nav button:not([disabled]):hover,.foot .navb:hover{filter:brightness(1.15)}
+.tl{height:1rem}.tl i{cursor:pointer;transition:filter .2s}.tl i:hover{filter:brightness(1.6)}
+#fclock{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#menu,#mus{position:absolute;z-index:75;background:rgba(10,18,14,.97);border:1px solid var(--bd);display:flex;flex-direction:column;transition:transform .25s,opacity .25s;font-size:.95rem}
+#menu{left:0;top:0;bottom:0;width:27rem;max-width:100%;transform:translateX(-105%);border-width:0 1px 0 0}#menu.on{transform:none}
+#menu header,#mus header{display:flex;justify-content:space-between;align-items:center;padding:.7rem .9rem;border-bottom:1px solid var(--bd);font-size:1.05rem}
+.mlist{flex:1;overflow:auto;padding:.5rem}
+.mi{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.5rem .6rem;border-radius:.8rem;margin-bottom:.2rem;border:1px solid transparent}
+.mi:hover{background:rgba(255,255,255,.1)}.mi.cur{background:rgba(242,179,61,.2);border-color:var(--amber)}.mi.done{opacity:.7}
+.mi .mn{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:800;font-size:.85rem}.mi.cur .mn{background:var(--amber);color:#2a1d00}.mi.done .mn{background:var(--mint);color:#06281a}
+.mi .mt{flex:1;font-weight:700}.mi .mt em{font-weight:400;opacity:.7}.mi .mm{font-size:.78rem;opacity:.7;white-space:nowrap}
+#mus{right:7rem;top:3.5rem;width:22rem;max-width:92%;border-radius:1rem;opacity:0;pointer-events:none;transform:translateY(-.6rem);padding-bottom:.8rem;box-shadow:0 1rem 2rem rgba(0,0,0,.5)}#mus.on{opacity:1;pointer-events:auto;transform:none}
+#mus .mrow,#mus .mtr,#mus .mlab,#mus .mchk,#mus .mfile,#mus p{margin:.5rem .9rem 0}
+.mtr{display:flex;flex-direction:column;gap:.25rem}.mi2{text-align:left;padding:.45rem .7rem;border-radius:.7rem;background:rgba(255,255,255,.07);border:1px solid var(--bd)}.mi2.sel{background:rgba(242,179,61,.22);border-color:var(--amber);font-weight:700}
+.mlab{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem}.mlab input{width:100%}.mchk{display:flex;gap:.5rem;font-size:.85rem;align-items:center}
+.mfile{display:block;text-align:center;cursor:pointer;font-size:.9rem;padding:.5rem}
+/* călătorie */
+#travel{background:linear-gradient(180deg,#0d1d38 0%,#2b4d7a 55%,#e9b26a 62%,#2f5a38 62%,#1d3f27 100%);overflow:hidden}
+#travel .tvcity,#travel .tvhill{position:absolute;left:0;right:0;bottom:36%;background-repeat:repeat-x;background-position:0 100%}
+#travel .tvcity{height:17rem;background-image:var(--t-sky);background-size:100rem 17rem;opacity:.7;animation:pan 40s linear infinite}
+#travel .tvhill{height:12rem;background-image:var(--t-h2);background-size:100rem 12rem;opacity:.9;animation:pan 14s linear infinite}
+#travel .rail{bottom:30%;height:.6rem;background:repeating-linear-gradient(90deg,#c9b99a 0 2rem,#5a4630 2rem 2.6rem);background-size:2.6rem 100%;animation:rail .35s linear infinite;box-shadow:0 .5rem 0 #2a2a2a}
+@keyframes rail{to{background-position-x:-2.6rem}}
+#travel .tr{width:24rem;font-size:0;bottom:30%;transform:translateY(8%);animation:run 3.1s ease-in-out forwards}
+#travel .tr .trainsvg{animation:rock .3s ease-in-out infinite alternate}@keyframes rock{to{transform:translateY(-.25rem)}}
+@keyframes run{from{left:-30%}to{left:105%}}
+#travel h2,#travel p{position:relative;z-index:2}
+@media(max-width:820px){.ctl{grid-template-columns:1fr}.arrive{grid-template-columns:1fr}.illu{width:14rem;margin:0 auto}.foot .navb span,.nav button span{display:none}.hud .brand small{display:none}}
+#travel{justify-content:flex-start;padding-top:9vh}
+.cteams #stampArea{justify-content:center}
 
 </style>
 </head>
@@ -160,15 +264,19 @@ table.sc input.nm{width:5.4rem;text-align:left}
  <div class="decor" id="decor"></div>
  <div class="hud" id="hud"></div>
  <main id="stage"></main>
- <div class="foot" id="foot" style="display:none"><span id="fclock">Ora: 0:00 / 45</span><div class="tl" id="tl"></div><div class="nav"><button id="prev" title="←">◀</button><button id="nextb" title="→ / Space">▶</button></div></div>
+ <div class="foot" id="foot" style="display:none"><button id="menub" class="navb" data-act="menu" title="A">☰ <span id="menul">Activități</span></button><span id="fclock">Ora: 0:00 / 45</span><div class="tl" id="tl"></div><div class="nav"><button id="prev" title="←">◀ <span id="lprev">Înapoi</span></button><button id="nextb" class="primary" title="→ / Space"><span id="lnext">Înainte</span> ▶</button></div></div>
  <div id="travel"></div><div id="msg"></div><div id="freeze"></div><div id="count"></div><div id="ov"></div><div id="toast"></div>
+ <aside id="menu"></aside><aside id="mus"></aside>
  <aside id="tp"></aside>
 </div>
 <script>
 /* ===== CONȚINUT: lecția „Un oraș, patru stații” (cl. a VI-a D) — RO + RU ===== */
 const CONFIG = {
-  SCRIPT_URL: '',          // adresa Web App din Google Apps Script (vezi README)
-  PIN: '2026',             // codul regimului de profesor (schimbă-l!)
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzgSe1KpvHL6l8kVO1lR0CYwbuRa536-_3buPAShvkq5IkW9INDb06QcWYz90sDoeQ5kA/exec',          // adresa Web App din Google Apps Script (vezi README)
+  PIN: 'Ana2026',          // parola regimului de profesor
+  PROF: 'Godovaniuc Ana', PROF_RU: 'Годованюк Ана',  // numele profesorului (apare pe ecran)
+  SCHOOL: 'LT „Dante Alighieri”',
+  MUSIC: [],               // melodii proprii: [{n:'Titlu', f:'assets/muzica/fisier.mp3'}]
   CLASA: 'a VI-a D',       // clasa implicită în câmpul „Clasa”
   TITLE: 'Un oraș, patru stații'
 };
@@ -471,6 +579,7 @@ const snd=n=>{try{S_[n]&&S_[n]()}catch(e){}};
 function confetti(n){const em=['🎉','⭐','🎊','✨','🚂','🏅'];for(let i=0;i<(n||50);i++){const e=document.createElement('div');e.className='conf';e.textContent=em[i%em.length];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*2.5)+'s';e.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}}
 
 /* ================= parsare răspunsuri ================= */
+const profName=()=>LANG==='ru'?(CONFIG.PROF_RU||CONFIG.PROF):CONFIG.PROF;
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function parseAns(raw){let s=String(raw).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');if(!s)return null;let m;
  if(m=s.match(/^(\d+) (\d+)\/(\d+)$/)){const w=+m[1],a=+m[2],b=+m[3];if(!b)return null;return{kind:'mixed',a,b,v:w+a/b,reduced:gcd(a,b)===1,proper:a<b}}
@@ -496,13 +605,14 @@ async function sendSheet(payload){const url=getUrl();if(!url)return{ok:false,rea
  catch(e){try{await fetch(url,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});return{ok:true,unconfirmed:true}}catch(e2){return{ok:false,reason:'net'}}}}
 
 /* ================= HUD comun ================= */
-function decor(){const d=$('#decor');d.innerHTML='';for(let i=0;i<5;i++){const c=document.createElement('div');c.className='cloud';c.textContent='☁️';c.style.top=(6+i*14)+'%';c.style.animationDuration=(60+i*17)+'s';c.style.animationDelay=(-i*13)+'s';d.appendChild(c)}d.insertAdjacentHTML('beforeend','<div class="skyline"></div>')}
+function decor(){buildDecor()}
 function drawHud(where){
  const st=CS.stamps||[];
- $('#hud').innerHTML=`<div class="brand">🚂 ${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}<small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))}</small></div>
+ $('#hud').innerHTML=`<div class="brand"><span class="bt">🚂 ${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</span><small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))} · ${X('prof.','преп.')} ${esc(profName())}</small></div>
  <div class="where">${where||''}</div>
  ${MODE==='clasa'?`<div class="pp">${[1,2,3,4].map(n=>`<span class="st ${st[n-1]?'on':''}">${st[n-1]?'✔':n}</span>`).join('')}<span class="st ${st[4]?'on':''}">${st[4]?'✔':'🛂'}</span></div>`:''}
- <button class="ib ${SND.on?'':'on'}" data-act="snd" title="${X('Sunet','Звук')}">${SND.on?'🔊':'🔇'}</button>
+ <button class="ib ${MUS.on?'on':''}" data-act="musmenu" title="${X('Muzică de fundal (M)','Фоновая музыка (M)')}">🎵</button>
+ <button class="ib ${SND.on?'':'on'}" data-act="snd" title="${X('Efecte sonore','Звуковые эффекты')}">${SND.on?'🔊':'🔇'}</button>
  <button class="langb" data-act="lang">${LANG==='ro'?'RU':'RO'}</button>
  ${MODE==='clasa'?`<button class="ib" data-act="tp" title="${X('Regim profesor (P)','Режим учителя (P)')}">⚙️</button>`:''}`}
 
@@ -511,6 +621,7 @@ function landing(){
  MODE=null;app.className='tp';$('#foot').style.display='none';stage.className='center';drawHud('');
  stage.innerHTML=`<div style="font-size:6rem">🚂</div><div class="kick">${X('Matematică · clasa a VI-a · numere raționale','Математика · 6 класс · рациональные числа')}</div>
  <h1>${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</h1>
+ <div class="prof">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
  <p class="lead" style="margin:.6rem 0 1.6rem">${X('Călătorie cu pașaport prin numerele raționale','Путешествие с паспортом по рациональным числам')}</p>
  <div class="row" style="max-width:52rem;width:100%">
   <button class="card" data-act="mode" data-m="clasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🎬</div><h3>${X('La oră — prezentare','На уроке — презентация')}</h3><p class="dim" style="margin-top:.3rem">${X('Pentru ecranul clasei: cronometre, chei, ștampile, regim de profesor.','Для экрана класса: таймеры, ключи, печати, режим учителя.')}</p></button>
@@ -518,8 +629,8 @@ function landing(){
  </div>`}
 
 /* ================= MOD CLASĂ ================= */
-const CS=Object.assign({scene:0,stamps:[false,false,false,false,false],teams:null,notes:{},lcStart:null,lcAcc:0,lcRun:false,unlocked:false},ld('ctr_class',{}));
-if(!CS.teams)CS.teams=Array.from({length:8},(_,i)=>({name:X('Echipa ','Команда ')+(i+1),pts:[0,0,0,0],bon:[false,false,false,false]}));
+const CS=Object.assign({scene:0,stamps:[false,false,false,false,false],teams:null,nt:8,notes:{},lcStart:null,lcAcc:0,lcRun:false,unlocked:false},ld('ctr_class',{}));
+fixTeams();
 const saveCS=()=>sv('ctr_class',CS);
 const RV={};let SCN=[];
 const TM={left:0,total:0,run:false,end:0,sec:-1,alarmed:false};
@@ -550,11 +661,14 @@ const bigStamp=(n)=>`<div id="stampArea" style="margin-top:.8rem;display:flex;al
 function timerBox(){return `<div class="timerbox"><div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="tx" id="rtx">--:--</div></div>
  <div class="tctl"><button data-act="tm" data-v="toggle" title="T">⏯</button><button data-act="tm" data-v="-60">−1</button><button data-act="tm" data-v="60">+1</button><button data-act="tm" data-v="reset">↺</button></div></div>`}
 
-function rStart(){return `<div style="font-size:7rem">🚂</div><div class="kick">${X('Matematică · clasa '+CONFIG.CLASA+' · 30.11.2026','Математика · класс '+CONFIG.CLASA+' · 30.11.2026')}</div>
+function rStart(){return `<div class="hero">${trainSVG(false)}</div><div class="kick">${X('Matematică · clasa '+CONFIG.CLASA+' · 30.11.2026','Математика · класс '+CONFIG.CLASA+' · 30.11.2026')}</div>
  <h1 style="margin:.3rem 0">${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</h1>
  <p class="lead">${X('Călătorie cu pașaport prin numerele raționale','Путешествие с паспортом по рациональным числам')}</p>
- <p class="dim" style="margin:.5rem 0 1.5rem;max-width:40rem">${X('Rezolvarea exercițiilor de scriere a numerelor raționale în diverse forme','Решение упражнений по записи рациональных чисел в разных формах')}</p>
- <button class="btn" data-act="next">🎫 ${X('Îmbarcare!','Посадка!')}</button>`}
+ <p class="dim" style="margin:.4rem 0 .6rem;max-width:40rem">${X('Rezolvarea exercițiilor de scriere a numerelor raționale în diverse forme','Решение упражнений по записи рациональных чисел в разных формах')}</p>
+ <div class="prof">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
+ <div class="card teamsel"><b>🏁 ${X('Câte echipe vor fi punctate?','Сколько команд будет получать баллы?')}</b><div class="chs" style="justify-content:center;margin:.5rem 0">${[3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="ch ${CS.nt===n?'sel':''}" data-act="nt" data-n="${n}">${n}</button>`).join('')}</div>
+ <p class="dim" style="font-size:.95rem">${X('Echipe active: <b>'+CS.nt+'</b>. Punctele se acordă pe ecran, la fiecare punct de control (★ ★★ ★★★ + bonus).','Активных команд: <b>'+CS.nt+'</b>. Баллы ставятся на экране на каждом контрольном пункте (★ ★★ ★★★ + бонус).')}</p></div>
+ <button class="btn go" data-act="next" style="margin-top:1rem">🎫 ${X('Îmbarcare!','Посадка!')}</button>`}
 function rFamilia(){const F=LANG==='ru'?FAMILIES_RU:FAMILIES;
  return `<div class="kick">${X('Evocare · 6 minute','Вызов · 6 минут')}</div><h2>${X('Familia numărului','Семья числа')}</h2>
  <div class="row" style="align-items:center;margin-bottom:1rem"><div class="card" style="flex:3 1 24rem"><ol class="steps lead" style="font-size:1.2rem">
@@ -567,16 +681,16 @@ function rFamilia(){const F=LANG==='ru'?FAMILIES_RU:FAMILIES;
 const STP=[[16,76],[38,22],[62,76],[84,22]];
 function rHarta(){const done=CS.stamps.slice(0,4).filter(Boolean).length,tp=STP[Math.min(done,3)];
  return `<div class="kick">${X('Realizarea sensului · 28 de minute','Осмысление · 28 минут')}</div><h2>${X('Harta călătoriei: patru niveluri','Карта путешествия: четыре уровня')}</h2>
- <div class="map"><svg viewBox="0 0 1000 420"><path d="M160,320 C250,320 280,92 380,92 C480,92 520,320 620,320 C720,320 760,92 840,92" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="10" stroke-dasharray="4 18" stroke-linecap="round"/></svg>
- ${STATIONS.map((s,i)=>`<div class="stn" style="left:${STP[i][0]}%;top:${STP[i][1]}%"><span class="em">${s.emoji}</span><b>${s.n}. ${esc(L(s.name))}</b><span>${esc(L(s.place))}</span>${CS.stamps[i]?`<span class="stamp">✔</span>`:''}</div>`).join('')}
- <div class="train" style="left:${tp[0]}%;top:${tp[1]-8}%">🚂</div></div>
+ <div class="map"><svg viewBox="0 0 1000 420"><path class="road" d="M160,320 C250,320 280,92 380,92 C480,92 520,320 620,320 C720,320 760,92 840,92" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M160,320 C250,320 280,92 380,92 C480,92 520,320 620,320 C720,320 760,92 840,92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="4 18" stroke-linecap="round" class="dash"/></svg>
+ ${STATIONS.map((s,i)=>`<div class="stn ${CS.stamps[i]?'done':''} ${i===Math.min(done,3)&&!CS.stamps[i]?'cur':''}" style="left:${STP[i][0]}%;top:${STP[i][1]}%"><span class="em"><i>${s.n}</i>${s.emoji}</span><b>${esc(L(s.name))}</b><span>${esc(L(s.place))}</span>${CS.stamps[i]?`<span class="stamp">✔</span>`:''}</div>`).join('')}
+ <div class="train" style="left:${tp[0]-11}%;top:${tp[1]-4}%">${trainSVG(false)}</div></div>
  <p class="lead" style="text-align:center;margin-top:.4rem">${X('Echipa primește câte o <b>ștampilă</b> la fiecare nivel. La final: <b>Pașaportul numărului</b>.','Команда получает <b>печать</b> на каждом уровне. В конце — <b>Паспорт числа</b>.')}</p>`}
 function rReguli(){const mm=[[1,X('Sosirea','Прибытие'),X('Aflăm unde suntem și ce misiune urmează.','Узнаём, где мы и какая миссия.')],[2,X('Misiunea','Миссия'),X('5 minute: completăm fișa stației.','5 минут: заполняем лист станции.')],[3,X('Punct de control','Контрольный пункт'),X('Verificăm cu cheia de pe ecran.','Проверяем по ключу на экране.')],[4,X('Ștampila','Печать'),X('Trecem punctajul; nivelul următor se deschide.','Записываем баллы; открывается следующий уровень.')]];
  return `<div class="kick">${X('Regulile jocului','Правила игры')}</div><h2>${X('La fiecare nivel: patru momente','На каждом уровне: четыре момента')}</h2>
  <div class="grid4">${mm.map(m=>`<div class="card"><div class="big">${m[0]}</div><h3>${m[1]}</h3><p class="dim">${m[2]}</p></div>`).join('')}</div>
  <div class="row" style="margin-top:1rem"><div class="card"><h3>${X('Punctaj / nivel','Баллы / уровень')}</h3><p class="lead" style="font-size:1.15rem">★ ${X('bază','база')} <b>2 p</b> · ★★ ${X('aplicare','применение')} <b>2 p</b> · ★★★ ${X('provocare','вызов')} <b>1 p</b> · ${X('bonus','бонус')} <b>+1 ${X('plus','плюс')}</b></p><p class="dim" style="margin-top:.3rem">${X('Total echipă: 20 p · 16–20 p: 2 plusuri · 10–15 p: 1 plus · sub 10 p: reluăm la temă','Итого команда: 20 б. · 16–20 б.: 2 плюса · 10–15 б.: 1 плюс · меньше 10 б.: повторяем дома')}</p></div>
  <div class="card"><h3>${X('Rolurile în echipă','Роли в команде')}</h3><p class="lead" style="font-size:1.15rem">🧐 ${X('Monitor','Монитор')} · 🧮 ${X('Calculator','Вычислитель')} · 💬 ${X('Argumentator','Аргументатор')} · 🎤 ${X('Raportor','Докладчик')}<br><span class="dim">${X('(echipa de 5: + Expert-arbitru)','(команда из 5: + Эксперт-арбитр)')}</span></p></div></div>`}
-function rArrive(s){return `<div class="arrive"><div class="scene-emoji">${s.emoji}</div><div><div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Sosirea în stație','Прибытие на станцию')} · ${esc(L(s.place))}</div><h1 style="font-size:3rem;margin-bottom:.6rem">${esc(L(s.name))}</h1><div class="card sitcard">${M(L(s.sit))}</div></div></div>`}
+function rArrive(s){return `<div class="arrive"><div class="illu">${stIllu(s.n)}</div><div><div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Sosirea în stație','Прибытие на станцию')} · ${esc(L(s.place))}</div><h1 style="font-size:3rem;margin-bottom:.6rem">${esc(L(s.name))}</h1><div class="card sitcard">${M(L(s.sit))}</div></div></div>`}
 function rMission(s){const rs=RV['s'+s.n]||0,steps=L(s.steps),rem=RV['r'+s.n];
  return `<div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Misiunea','Миссия')} · ${esc(L(s.place))}</div><h2>${s.emoji} ${esc(L(s.name))}</h2>
  <div class="mission"><div class="tasks">
@@ -591,9 +705,10 @@ function rMission(s){const rs=RV['s'+s.n]||0,steps=L(s.steps),rem=RV['r'+s.n];
 function keyRows(id,arr,labels){const n=RV[id]||0;return arr.map((t,i)=>`<div class="key ${i<n?'':'hid'}" data-act="rk" data-id="${id}"><div class="lv">${labels[i]}</div><div>${M(t)}</div></div>`).join('')}
 function rControl(s){const labels=['★ · 2 p','★★ · 2 p','★★★ · 1 p',X('Bonus · +1 plus','Бонус · +1 плюс')];const n=RV['c'+s.n]||0;
  return `<div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Punctul de control','Контрольный пункт')}</div><h2>${s.emoji} ${esc(L(s.name))} — ${X('cheia misiunii','ключ к миссии')}</h2>
- ${keyRows('c'+s.n,[L(s.k1),L(s.k2),L(s.k3),L(s.kb)],labels)}
+ <div class="ctl"><div class="ckeys">${keyRows('c'+s.n,[L(s.k1),L(s.k2),L(s.k3),L(s.kb)],labels)}
  ${n>=4?`<div class="card" style="margin-top:.5rem"><b>${X('Argumentăm:','Аргументируем:')}</b> ${M(L(s.q))}</div>`:`<p class="dim" style="margin-top:.4rem">${X('Apasă → pentru a dezvălui următorul răspuns','Нажми →, чтобы открыть следующий ответ')} (${n}/4)</p>`}
- ${bigStamp(s.n-1)}<p class="dim" style="margin-top:.5rem">${X('Echipele trec punctajul în „Foaia echipei”.','Команды записывают баллы в «Лист команды».')}</p>`}
+</div>
+ <div class="card cteams"><h3>🏁 ${X('Punctajul echipelor · nivelul','Баллы команд · уровень')} ${s.n}</h3><p class="dim legend">${LEG()}</p><div class="tilesbox" data-l="${s.n-1}">${tilesHTML(s.n-1)}</div>${bigStamp(s.n-1)}</div></div>`}
 function rEroarea(){return `<div class="kick">${X('Nivelul 1 · discuție la punctul de control','Уровень 1 · обсуждение')}</div><h2 style="font-size:2.3rem">${M(X('„Plătești {7/10} din preț” nu este „reducere de {7/10}”','«Платишь {7/10} цены» — это не «скидка {7/10}»'))}</h2>
  <div class="card lead" style="margin-top:1rem">${X('Reducerea','Скидка')} = 1 − ${M('{7/10}')} = <b style="color:var(--mint)">${M('{3/10}')} = 0,3</b><br>${X('Prețul final','Конечная цена')} = ${M('{7/10}')} · 250 = <b style="color:var(--mint)">175 ${X('lei','леев')}</b></div>
  <p class="lead" style="margin-top:1rem">${M(X('Cum compari ofertele „plătești {7/10}”, „scade cu 0,35” și „reducere de {1/5}”? În ce formă le aduci?','Как сравнить предложения «платишь {7/10}», «скидка 0,35» и «скидка {1/5}»? В какую форму их привести?'))}</p>`}
@@ -614,23 +729,26 @@ function rTema(){return `<div class="kick">${X('Extindere · 1 minut','Расш�
  <li>${X('<b>Bonus creativ</b> „Numere din bucătăria mea”: 3 numere din viața ta, fiecare în trei forme.','<b>Творческий бонус</b> «Числа с моей кухни»: 3 числа из твоей жизни, каждое в трёх формах.')}</li>
  <li>${X('≥ 15 p: 1 plus; bonus: încă 1 plus.','≥ 15 б.: 1 плюс; бонус: ещё 1 плюс.')}</li></ul></div>
  <div class="card" style="margin-top:1rem"><b>🏠 ${X('Parcurs individual online (numele este obligatoriu):','Индивидуальный маршрут онлайн (имя обязательно):')}</b><p style="font-size:1.3rem;margin-top:.3rem;word-break:break-all;color:var(--amber)">${esc(homeLink())}</p></div>`}
-function rBilant(){return `<div class="kick">${X('Bilanț · 1 minut','Итоги · 1 минута')}</div><p class="statement" style="font-size:2.8rem;font-weight:800;max-width:48rem;line-height:1.2">${X('Pot scrie același număr în mai multe forme, iar asta mă ajută să …','Я могу записать одно число в разных формах, и это помогает мне …')}</p>
- <p class="lead dim" style="margin:1rem 0 1.2rem">${X('Pașapoarte ștampilate, plusuri acordate. Lecția următoare: compararea numerelor raționale — „Cum alegem cea mai bună ofertă?”','Паспорта проштампованы, плюсы выставлены. Следующий урок: сравнение рациональных чисел — «Как выбрать лучшее предложение?»')}</p>
- <div class="row" style="justify-content:center;flex:none"><button class="btn" data-act="board">🏆 ${X('Punctajele echipelor','Баллы команд')}</button></div>`}
+function rBilant(){return `<div class="kick">${X('Bilanț · 1 minut','Итоги · 1 минута')}</div><p class="statement" style="font-size:2.1rem;font-weight:800;max-width:48rem;line-height:1.2">${X('Pot scrie același număr în mai multe forme, iar asta mă ajută să …','Я могу записать одно и то же число в разных формах, и это помогает мне …')}</p>
+ <p class="lead dim" style="margin:.6rem 0 .8rem;font-size:1.1rem">${X('Pașapoarte ștampilate, plusuri acordate. Lecția următoare: compararea numerelor raționale.','Паспорта проштампованы, плюсы выставлены. Следующий урок: сравнение рациональных чисел.')}</p>
+ <h3 style="margin-bottom:.4rem">🏆 ${X('Clasamentul echipelor','Итоги команд')}</h3>${rankHTML()}
+ <div class="prof" style="margin-top:.8rem">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
+ <div class="row" style="justify-content:center;flex:none;margin-top:.4rem"><button class="btn" data-act="board">🏆 ${X('Afișează mare pe ecran','Показать крупно')}</button></div>`}
 
 /* --- randare / navigare --- */
 function curScene(){return SCN[CS.scene]}
 function whereTxt(){const s=curScene();const m=SCN.reduce((a,x)=>a+x.min,0);return `${esc(s.t)} · ${CS.scene+1}/${SCN.length}`}
 function drawFoot(){const el=$('#foot');el.style.display='';const tot=SCN.reduce((a,x)=>a+x.min,0);
- $('#tl').innerHTML=SCN.filter(x=>x.min>0).map(x=>{const i=SCN.indexOf(x);return `<i class="${i<CS.scene?'done':i===CS.scene?'cur':''}" style="width:${x.min/tot*100}%" title="${esc(x.t)}"></i>`}).join('');
- $('#fclock').textContent=lcText()}
+ $('#tl').innerHTML=SCN.filter(x=>x.min>0).map(x=>{const i=SCN.indexOf(x);return `<i data-act="jump" data-i="${i}" class="${i<CS.scene?'done':i===CS.scene?'cur':''}" style="width:${x.min/tot*100}%" title="${esc(x.t)}"></i>`}).join('');
+ $('#fclock').textContent=lcText();$('#menul').textContent=X('Activități','Этапы');$('#lprev').textContent=X('Înapoi','Назад');$('#lnext').textContent=X('Înainte','Вперёд');
+ $('#prev').disabled=CS.scene===0;$('#nextb').disabled=CS.scene===SCN.length-1}
 function lcElapsed(){return (CS.lcAcc||0)+(CS.lcRun&&CS.lcStart?Date.now()-CS.lcStart:0)}
 function lcText(){const e=lcElapsed()/60000;return X('Ora: ','Урок: ')+Math.floor(e)+':'+pad(Math.floor((e%1)*60))+' / 45'}
 function lcToggle(on){if(on===undefined)on=!CS.lcRun;if(on&&!CS.lcRun){CS.lcStart=Date.now();CS.lcRun=true}else if(!on&&CS.lcRun){CS.lcAcc=lcElapsed();CS.lcRun=false;CS.lcStart=null}saveCS()}
 let LAST=-1;
 function renderScene(){const s=curScene();app.className=s.th;stage.className=s.center?'center':'';stage.innerHTML=s.r();
  const nt=CS.notes[s.id];if(nt)stage.insertAdjacentHTML('beforeend',`<div class="note">${esc(nt).replace(/\n/g,'<br>')}</div>`);
- drawHud(whereTxt());drawFoot();drawTimer();if($('#tp').classList.contains('on'))tpRender()}
+ drawHud(whereTxt());drawFoot();drawTimer();applyPhoto();if($('#menu').classList.contains('on'))menuRender();if($('#tp').classList.contains('on'))tpRender()}
 function enter(i,fromBack){const prev=curScene(),from=CS.scene;CS.scene=Math.max(0,Math.min(SCN.length-1,i));const s=curScene();saveCS();
  if(CS.scene>0&&!CS.lcRun&&CS.lcAcc===0){lcToggle(true)}
  const go=()=>{renderScene();if(s.timer){tmSet(s.timer);if(!fromBack)countdown(()=>tmStart())}else{tmSet(0)}
@@ -638,8 +756,8 @@ function enter(i,fromBack){const prev=curScene(),from=CS.scene;CS.scene=Math.max
  const needTravel=!fromBack&&CS.scene>from&&((s.id[0]==='a'&&s.id.length===2)||s.id==='pasaport');
  if(needTravel){travel(s,go)}else go()}
 function travel(s,done){const t=$('#travel');const st=STATIONS[s.lvl-1];
- t.innerHTML=`<h2>${st?X('Spre stația '+st.n+': ','К станции '+st.n+': ')+esc(L(st.name)):X('Spre final: Pașaportul numărului','К финалу: Паспорт числа')}</h2><p class="lead dim">${st?st.emoji+' '+esc(L(st.place)):'🛂'}</p><div class="rail"></div><div class="tr">🚂💨</div>`;
- t.classList.add('on');BUSY=true;snd('whistle');snd('chug');setTimeout(()=>{t.classList.remove('on');BUSY=false;done()},2700)}
+ t.innerHTML=`<h2>${st?X('Spre stația '+st.n+': ','К станции '+st.n+': ')+esc(L(st.name)):X('Spre final: Pașaportul numărului','К финалу: Паспорт числа')}</h2><p class="lead dim">${st?st.emoji+' '+esc(L(st.place)):'🛂'}</p><div class="tvhill"></div><div class="tvcity"></div><div class="rail"></div><div class="tr">${trainSVG(true)}</div>`;
+ t.classList.add('on');BUSY=true;snd('whistle');snd('chug');setTimeout(()=>{t.classList.remove('on');BUSY=false;done()},3200)}
 let BUSY=false;
 function countdown(cb){const c=$('#count');let n=3;BUSY=true;c.classList.add('on');c.textContent=n;snd('go');const iv=setInterval(()=>{n--;if(n>0){c.textContent=n;snd('go')}else{clearInterval(iv);c.textContent=X('Start!','Старт!');snd('start');setTimeout(()=>{c.classList.remove('on');BUSY=false;cb()},500)}},800)}
 let WARN=0;
@@ -664,7 +782,7 @@ setInterval(()=>{if(MODE!=='clasa')return;const f=$('#fclock');if(f)f.textConten
  if(left<=0&&!TM.alarmed){TM.alarmed=true;TM.run=false;snd('alarm');const s=curScene();toast(s&&s.id[0]==='m'?X('Timp! Mergem la punctul de control.','Время! Идём на контрольный пункт.'):X('Timpul a expirat!','Время вышло!'))}},250);
 
 /* --- panou profesor --- */
-let TAB='ctl';
+let TAB='ctl',TPL=0;
 function unlock(){if(CS.unlocked&&sessionStorage.getItem('ctr_pin')==='1')return true;const p=prompt(X('Codul regimului de profesor:','Код режима учителя:'));if(p===null)return false;if(p===CONFIG.PIN){CS.unlocked=true;try{sessionStorage.setItem('ctr_pin','1')}catch(e){}return true}toast(X('Cod greșit','Неверный код'));return false}
 function tpToggle(force){const t=$('#tp');const on=force===undefined?!t.classList.contains('on'):force;if(on&&!unlock())return;t.classList.toggle('on',on);if(on)tpRender()}
 function plusuri(sum){return sum>=16?2:sum>=10?1:0}
@@ -680,7 +798,9 @@ function tpRender(){const s=curScene();const t=$('#tp');
   <div class="box"><h4>${X('Completare pe acest diapozitiv (apare pe ecran)','Дополнение к этому слайду (виден на экране)')}</h4><textarea id="tpnote" placeholder="${X('Indicație sau completare…','Указание или дополнение…')}">${esc(CS.notes[s.id]||'')}</textarea><div class="r2" style="margin-top:.3rem"><button class="btn" data-tp="notesave">${X('Afișează','Показать')}</button><button class="btn sec" data-tp="notedel">${X('Șterge','Удалить')}</button></div></div>
   <div class="box"><h4>${X('Navigare','Навигация')}</h4><select id="tpjump">${SCN.map((x,i)=>`<option value="${i}" ${i===CS.scene?'selected':''}>${i+1}. ${esc(x.t)}${x.opt?' ('+X('opțional','по желанию')+')':''}</option>`).join('')}</select>
   <div class="r2" style="margin-top:.4rem"><button class="btn sec" data-tp="revealall">👁 ${X('Arată tot','Показать всё')}</button><button class="btn sec" data-tp="stamp">🔴 ${X('Ștampilă','Печать')}</button><button class="btn sec" data-tp="freeze">⏹ ${X('Ecran negru','Чёрный экран')}</button></div></div>`}
- else if(TAB==='team'){const T=CS.teams;body=`<div class="box"><h4>${X('Foaia echipelor (stații: max. 5 p / nivel)','Лист команд (станции: макс. 5 б. / уровень)')}</h4><table class="sc"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>Σ</th><th>+</th></tr>${T.map((tm,i)=>{const sum=tm.pts.reduce((a,b)=>a+(+b||0),0);return `<tr><td><input class="nm" type="text" value="${esc(tm.name)}" data-tn="${i}"></td>${tm.pts.map((p,j)=>`<td><input type="number" min="0" max="5" value="${p}" data-tp-pt="${i}-${j}"><br><label title="bonus"><input type="checkbox" data-tp-bn="${i}-${j}" ${tm.bon[j]?'checked':''}>+</label></td>`).join('')}<td><b>${sum}</b></td><td>${plusuri(sum)}${tm.bon.filter(Boolean).length?'+'+tm.bon.filter(Boolean).length:''}</td></tr>`}).join('')}</table><p class="dim" style="margin-top:.4rem">${X('Σ = total pe stații (max. 20). Plusuri: 16–20 → 2; 10–15 → 1; bonus +1 / nivel.','Σ = итого по станциям (макс. 20). Плюсы: 16–20 → 2; 10–15 → 1; бонус +1 / уровень.')}</p></div>
+ else if(TAB==='team'){body=`<div class="box"><h4>${X('Număr de echipe','Количество команд')}</h4><div class="chs">${[3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="ch ${CS.nt===n?'sel':''}" data-act="nt" data-n="${n}">${n}</button>`).join('')}</div></div>
+  <div class="box"><h4>${X('Punctaj pe nivel','Баллы по уровню')}</h4><div class="r2">${[0,1,2,3].map(l=>`<button class="btn ${TPL===l?'':'sec'}" data-act="tlv" data-l="${l}">${l+1}</button>`).join('')}</div><p class="dim" style="margin:.4rem 0;font-size:.8rem">${LEG()}</p><div class="tilesbox" data-l="${TPL}" data-edit="1">${tilesHTML(TPL,true)}</div></div>
+  <div class="box"><h4>${X('Clasament curent','Текущий рейтинг')}</h4>${rankHTML()}<p class="dim" style="margin-top:.4rem;font-size:.8rem">${X('Plusuri: 16–20 p → 2; 10–15 p → 1; bonus +1 / nivel.','Плюсы: 16–20 б. → 2; 10–15 б. → 1; бонус +1 / уровень.')}</p></div>
   <div class="r2"><button class="btn" data-act="board">🏆 ${X('Afișează pe ecran','Показать на экране')}</button><button class="btn green" data-tp="sendteams">📤 ${X('Trimite în Google Sheets','Отправить в Google Sheets')}</button><button class="btn sec" data-tp="resetteams">↺</button></div>`}
  else if(TAB==='msg'){const pre=[X('Atenție la profesor!','Внимание, учитель!'),X('Mai aveți 1 minut.','Осталась 1 минута.'),X('Verificați calculele!','Проверьте вычисления!'),X('Lucrați în echipă, fiecare scrie în fișa lui.','Работайте в команде, каждый пишет в своём листе.'),X('Rapoartele de echipă: 20 de secunde.','Доклады команд: 20 секунд.')];
   body=`<div class="box"><h4>${X('Mesaj pentru clasă (banner pe ecran)','Сообщение классу (баннер на экране)')}</h4><textarea id="tpmsg"></textarea><div class="r2" style="margin-top:.3rem"><button class="btn" data-tp="msgshow">📢 ${X('Afișează','Показать')}</button><button class="btn sec" data-tp="msghide">${X('Ascunde','Скрыть')}</button></div></div>
@@ -703,13 +823,13 @@ async function tpAct(a,e){const s=curScene();
   case 'testsnd':snd('ding');break;
   case 'saveurl':try{localStorage.setItem('ctr_url',$('#tpurl').value.trim())}catch(x){}toast(X('Salvat','Сохранено'));break;
   case 'testurl':{try{localStorage.setItem('ctr_url',$('#tpurl').value.trim())}catch(x){}const r=await sendSheet({tip:'test',ts:new Date().toISOString()});toast(r.ok?(r.unconfirmed?X('Trimis (neconfirmat)','Отправлено (не подтверждено)'):X('Conexiune OK ✔','Соединение OK ✔')):(r.reason==='nourl'?X('Lipsește adresa scriptului','Не указан адрес скрипта'):X('Eroare de rețea','Ошибка сети')));break}
-  case 'sendteams':{const T=CS.teams.map((t,i)=>({nr:i+1,nume:t.name,n1:t.pts[0],n2:t.pts[1],n3:t.pts[2],n4:t.pts[3],total:t.pts.reduce((a,b)=>a+(+b||0),0),bonus:t.bon.filter(Boolean).length,plusuri:plusuri(t.pts.reduce((a,b)=>a+(+b||0),0))+t.bon.filter(Boolean).length}));
+  case 'sendteams':{const T=CS.teams.map((t,i)=>({nr:i+1,nume:t.name,n1:tmLv(t,0),n2:tmLv(t,1),n3:tmLv(t,2),n4:tmLv(t,3),total:tmSum(t),bonus:tmBon(t),plusuri:plusuri(tmSum(t))+tmBon(t)}));
    const r=await sendSheet({tip:'clasa',clasa:CONFIG.CLASA,ts:new Date().toISOString(),echipe:T});toast(r.ok?X('Trimis în Google Sheets ✔','Отправлено в Google Sheets ✔'):(r.reason==='nourl'?X('Lipsește adresa scriptului (Setări)','Не указан адрес скрипта (Настройки)'):X('Eroare de rețea','Ошибка сети')));break}
-  case 'resetteams':if(confirm(X('Resetezi punctajele?','Сбросить баллы?'))){CS.teams.forEach(t=>{t.pts=[0,0,0,0];t.bon=[false,false,false,false]});saveCS();tpRender()}break;
+  case 'resetteams':if(confirm(X('Resetezi punctajele?','Сбросить баллы?'))){CS.teams.forEach(t=>{t.st=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];t.bon=[false,false,false,false]});saveCS();tpRender();refreshTiles()}break;
   case 'home':location.href=location.pathname+'?mod=acasa&lang='+LANG;break;
   case 'reset':if(confirm(X('Resetezi tot (scena, ștampilele, punctajele, notele)?','Сбросить всё (сцену, печати, баллы, заметки)?'))){try{localStorage.removeItem('ctr_class')}catch(x){}location.reload()}break}}
 function showMsg(t){const m=$('#msg');m.innerHTML=`<small>${X('MESAJ DE LA PROFESOR','СООБЩЕНИЕ УЧИТЕЛЯ')}</small>${esc(t)}`;m.classList.add('on');snd('ding')}
-function board(){const ov=$('#ov');const rows=CS.teams.map(t=>{const sum=t.pts.reduce((a,b)=>a+(+b||0),0),b=t.bon.filter(Boolean).length;return{n:t.name,sum,b,pl:plusuri(sum)+b}}).sort((a,b)=>b.sum-a.sum);
+function board(){const ov=$('#ov');const rows=rankT();
  ov.innerHTML=`<div style="max-width:52rem;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center"><h2>🏆 ${X('Rezultatele echipelor','Результаты команд')}</h2><button class="ib" data-act="closeov">✕</button></div>
  ${rows.map((r,i)=>`<div class="key" style="align-items:center"><div class="lv" style="min-width:3rem;font-size:1.6rem">${i<3?['🥇','🥈','🥉'][i]:i+1}</div><div style="flex:1;font-weight:800">${esc(r.n)}</div><div class="bar" style="flex:2"><i style="width:${r.sum/20*100}%"></i></div><div style="min-width:5rem;text-align:right"><b>${r.sum}</b>/20</div><div style="min-width:5rem;text-align:right;color:var(--amber)">+${r.pl} ${X('plus','плюс.')}</div></div>`).join('')}</div>`;ov.classList.add('on');snd('fanfare')}
 
@@ -791,12 +911,14 @@ function review(){HS.done=false;saveHS();hwStop(0)}
 
 /* ================= evenimente ================= */
 document.addEventListener('click',e=>{
+ if(!e.target.closest('#mus,[data-act=musmenu]'))$('#mus').classList.remove('on');if(!e.target.closest('#menu,[data-act=menu],[data-act=jump]'))$('#menu').classList.remove('on');
  const tpb=e.target.closest('[data-tp]');if(tpb){tpAct(tpb.dataset.tp,tpb);return}
  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
  try{ac()}catch(x){}
+ musKick();
  switch(a){
-  case 'snd':SND.on=!SND.on;sv('ctr_snd',SND.on);drawHud(MODE==='clasa'?whereTxt():'');if(MODE==='acasa')hwHud();if(SND.on)snd('ding');if($('#tp').classList.contains('on'))tpRender();break;
-  case 'lang':LANG=LANG==='ro'?'ru':'ro';try{localStorage.setItem('ctr_lang',LANG)}catch(x){}if(MODE==='clasa'){SCN=sceneList();renderScene()}else if(MODE==='acasa')hwHome();else landing();break;
+  case 'snd':SND.on=!SND.on;sv('ctr_snd',SND.on);drawHud(MODE==='clasa'?whereTxt():undefined);if(MODE==='acasa')hwHud();if(SND.on)snd('ding');if($('#tp').classList.contains('on'))tpRender();break;
+  case 'lang':LANG=LANG==='ro'?'ru':'ro';try{localStorage.setItem('ctr_lang',LANG)}catch(x){}CS.teams.forEach((t,i)=>{if(/^(Echipa|Команда) \d+$/.test(t.name))t.name=X('Echipa ','Команда ')+(i+1)});saveCS();if(MODE==='clasa'){SCN=sceneList();renderScene()}else if(MODE==='acasa')hwHome();else landing();break;
   case 'mode':startMode(el.dataset.m);break;
   case 'tp':tpToggle();break;case 'next':next();break;
   case 'tm':{const v=el.dataset.v;if(v==='toggle'){TM.run?tmPause():tmStart()}else if(v==='reset'){tmSet(curScene().timer||0)}else tmAdd(+v);if($('#tp').classList.contains('on'))tpRender();break}
@@ -805,6 +927,15 @@ document.addEventListener('click',e=>{
   case 'rem':{const n=+el.dataset.n;RV['r'+n]=!RV['r'+n];snd('click');renderScene();break}
   case 'rk':{const id=el.dataset.id;const s=SCN.find(x=>x.id===id);const n=RV[id]||0;if(n<s.keys){RV[id]=n+1;snd('ding');renderScene()}break}
   case 'stamp':stampNow();break;
+  case 'nt':setTeams(+el.dataset.n);snd('click');renderScene();break;
+  case 'star':{const tm=CS.teams[+el.dataset.t],l=+el.dataset.l,k=+el.dataset.k;tm.st[l][k]=tm.st[l][k]?0:1;saveCS();snd(tm.st[l][k]?'ding':'click');refreshTiles();if($('#tp').classList.contains('on')&&TAB==='team')tpRender();break}
+  case 'bon':{const tm=CS.teams[+el.dataset.t],l=+el.dataset.l;tm.bon[l]=!tm.bon[l];saveCS();snd(tm.bon[l]?'ding':'click');refreshTiles();if($('#tp').classList.contains('on')&&TAB==='team')tpRender();break}
+  case 'menu':menuToggle();break;
+  case 'jump':{const i=+el.dataset.i;menuToggle(false);if(i!==CS.scene){enter(i,true);toast((X('Activitatea: ','Этап: '))+curScene().t+(curScene().timer?X(' · cronometru: ⏯',' · таймер: ⏯'):''))}break}
+  case 'musmenu':{const m=$('#mus');const on=!m.classList.contains('on');if(on)musRender();m.classList.toggle('on',on);break}
+  case 'muson':musSet(!MUS.on);break;
+  case 'mtrk':musTrack(el.dataset.id);break;
+  case 'tlv':TPL=+el.dataset.l;tpRender();break;
   case 'sem':RV.sem=+el.dataset.i;snd('ding');renderScene();break;
   case 'board':board();break;case 'closeov':$('#ov').classList.remove('on');break;
   /* acasă */
@@ -823,22 +954,144 @@ function syncInputs(it){const st=itemSt(it);it.f.forEach((f,i)=>{const s=st.fs[i
 document.addEventListener('keydown',e=>{if(MODE==='acasa'&&e.key==='Enter'&&e.target.matches('.fld input')){const card=e.target.closest('.item');if(card){const id=card.id.slice(3);const it=findItem(id);syncInputs(it);checkItem(id)}return}
  if(e.target.matches('input,textarea,select'))return;if(MODE==='acasa'||MODE===null)return;const k=e.key;
  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
- else if(k==='p'||k==='P')tpToggle();else if(k==='s'||k==='S')stampNow();else if(k==='t'||k==='T'){TM.run?tmPause():tmStart()}else if(k==='m'||k==='M'){SND.on=!SND.on;sv('ctr_snd',SND.on);drawHud(whereTxt())}
+ else if(k==='p'||k==='P')tpToggle();else if(k==='s'||k==='S')stampNow();else if(k==='t'||k==='T'){TM.run?tmPause():tmStart()}else if(k==='m'||k==='M'){musSet(!MUS.on)}else if(k==='a'||k==='A'){menuToggle()}
  else if(k==='f'||k==='F'){const f=$('#freeze');f.textContent=X('Atenție la profesor','Внимание, учитель');f.classList.toggle('on')}
- else if(k==='Escape'){$('#freeze').classList.remove('on');$('#ov').classList.remove('on');$('#msg').classList.remove('on');tpToggle(false)}});
+ else if(k==='Escape'){menuToggle(false);$('#mus').classList.remove('on');$('#freeze').classList.remove('on');$('#ov').classList.remove('on');$('#msg').classList.remove('on');tpToggle(false)}});
 $('#freeze').addEventListener('click',()=>$('#freeze').classList.remove('on'));
-document.addEventListener('input',e=>{if(e.target.id==='tpvol'){SND.vol=+e.target.value;sv('ctr_vol',SND.vol);snd('click')}
+document.addEventListener('input',e=>{if(e.target.id==='tpvol'||e.target.id==='evol'){SND.vol=+e.target.value;sv('ctr_vol',SND.vol);if(e.target.id==='evol')snd('click')}if(e.target.id==='mvol'){MUS.vol=+e.target.value;sv('ctr_mvol',MUS.vol);musVol()}
  if(e.target.id==='tpjump'){}if(e.target.dataset.tn!==undefined){CS.teams[+e.target.dataset.tn].name=e.target.value;saveCS()}
- if(e.target.dataset.tpPt){const[i,j]=e.target.dataset.tpPt.split('-').map(Number);CS.teams[i].pts[j]=Math.max(0,Math.min(5,+e.target.value||0));saveCS()}
- if(e.target.id==='bonus'){HS.bonus=e.target.value;saveHS()}});
+  if(e.target.id==='bonus'){HS.bonus=e.target.value;saveHS()}});
 document.addEventListener('change',e=>{if(e.target.id==='tpjump'){enter(+e.target.value,true)}
- if(e.target.dataset.tpBn){const[i,j]=e.target.dataset.tpBn.split('-').map(Number);CS.teams[i].bon[j]=e.target.checked;saveCS();tpRender()}
- if(e.target.dataset.tpPt)tpRender()});
+ if(e.target.id==='mduck'){MUS.duck=e.target.checked;sv('ctr_mduck',MUS.duck);MUS.df=1;musVol()}
+ if(e.target.id==='mfile'&&e.target.files[0]){const f=e.target.files[0];if(MUS.uurl)URL.revokeObjectURL(MUS.uurl);MUS.uurl=URL.createObjectURL(f);MUS.uname=f.name.replace(/\.[^.]+$/,'');MUS.on=true;sv('ctr_mus',true);musTrack('u')}});
 $('#prev').addEventListener('click',()=>prev());$('#nextb').addEventListener('click',()=>next());
 window.addEventListener('beforeunload',()=>{if(MODE==='clasa'){CS.lcAcc=lcElapsed();CS.lcStart=CS.lcRun?Date.now():null;saveCS()}});
 
+/* ===== v2: fundal, tren, ilustrații, muzică, echipe, meniu ===== */
+const ASSET={};
+function probe(f){const im=new Image();im.onload=()=>{ASSET[f]=true;applyPhoto();const s=MODE==='clasa'&&SCN.length?curScene():null;if(s&&(s.id[0]==='a'&&s.id.length===2||s.id==='harta'))renderScene()};im.src='assets/'+f}
+['bg-start.jpg','bg-1.jpg','bg-2.jpg','bg-3.jpg','bg-4.jpg','bg-pasaport.jpg','tren.png','st1.png','st2.png','st3.png','st4.png'].forEach(probe);
+function photoFor(){if(MODE==='clasa'&&SCN.length){const s=curScene();if(s.lvl)return 'bg-'+s.lvl+'.jpg';if(s.id==='pasaport'||s.id==='cp')return 'bg-pasaport.jpg'}return 'bg-start.jpg'}
+function applyPhoto(){const p=$('#photo');if(!p)return;const f=photoFor();if(ASSET[f]){p.style.backgroundImage='url(assets/'+f+')';p.classList.add('on')}else p.classList.remove('on')}
+function rnd(seed){let s=seed;return()=>((s=(s*16807)%2147483647)/2147483647)}
+const svgUri=(w,h,inner)=>'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'>${inner}</svg>`)+'")';
+function tileSkyline(){const r=rnd(7);let x=0,o='';while(x<1000){let w=40+r()*55;if(1000-x-w<35)w=1000-x;const h=60+r()*115;o+=`<rect x='${x.toFixed(1)}' y='${(200-h).toFixed(1)}' width='${w.toFixed(1)}' height='${h.toFixed(1)}' fill='rgba(5,12,25,.6)'/>`;
+ for(let wy=200-h+10;wy<190;wy+=16)for(let wx=x+6;wx<x+w-9;wx+=13)if(r()>.55)o+=`<rect x='${wx.toFixed(1)}' y='${wy.toFixed(1)}' width='5' height='7' fill='rgba(255,226,140,.6)'/>`;x+=w+r()*5}
+ return svgUri(1000,200,o)}
+const tileHills=c=>svgUri(1000,160,`<path d='M0,95 C120,35 260,35 380,85 S640,140 780,80 S940,60 1000,95 L1000,160 L0,160Z' fill='${c}'/>`);
+const CLOUD='<svg viewBox="0 0 120 50"><path d="M20 40a14 14 0 0 1 2-28 20 20 0 0 1 38-6 18 18 0 0 1 30 10 13 13 0 0 1 10 24z" fill="#fff"/></svg>';
+function buildDecor(){const d=$('#decor'),R=document.documentElement.style;
+ R.setProperty('--t-sky',tileSkyline());R.setProperty('--t-h1',tileHills('rgba(0,0,0,.20)'));R.setProperty('--t-h2',tileHills('rgba(0,0,0,.34)'));
+ let h='<div class="photo" id="photo"></div><div class="orb"></div><div class="starfield">';const r=rnd(11);
+ for(let i=0;i<46;i++)h+=`<i style="left:${(r()*100).toFixed(1)}%;top:${(r()*52).toFixed(1)}%;animation-delay:${(r()*4).toFixed(1)}s;width:${(2+r()*2).toFixed(1)}px;height:${(2+r()*2).toFixed(1)}px"></i>`;
+ h+='</div>';for(let i=0;i<6;i++)h+=`<div class="cloud" style="top:${4+i*8}%;width:${8+(i%3)*4}rem;animation-duration:${70+i*25}s;animation-delay:${-i*17}s;opacity:${(.15+(i%3)*.05).toFixed(2)}">${CLOUD}</div>`;
+ h+='<div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>';d.innerHTML=h;applyPhoto()}
+/* ---- tren (SVG, privește spre dreapta) ---- */
+function wheel(cx,cy,r){return `<g class="wsp" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#262626" stroke="#d6d6d6" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${r*.3}" fill="#d6d6d6"/><line x1="${cx-r*.85}" y1="${cy}" x2="${cx+r*.85}" y2="${cy}" stroke="#d6d6d6" stroke-width="2"/><line x1="${cx}" y1="${cy-r*.85}" x2="${cx}" y2="${cy+r*.85}" stroke="#d6d6d6" stroke-width="2"/></g>`}
+function trainSVG(moving){if(ASSET['tren.png'])return `<img class="trainsvg" src="assets/tren.png" alt="">`;
+ return `<svg class="trainsvg ${moving?'go':'static'}" viewBox="0 0 270 124" xmlns="http://www.w3.org/2000/svg">
+ <rect x="4" y="54" width="60" height="34" rx="5" fill="#3b2a20"/><path d="M8 54 q8-12 18-8 q10-8 20-2 q8-4 14 10z" fill="#1b1b1b"/>
+ <rect x="62" y="74" width="14" height="6" fill="#666"/>
+ <rect x="76" y="32" width="50" height="58" rx="6" fill="#c0392b"/><rect x="71" y="25" width="60" height="10" rx="4" fill="#222"/><rect x="86" y="42" width="28" height="22" rx="4" fill="#bfe6ff" stroke="#222" stroke-width="2"/>
+ <rect x="126" y="48" width="98" height="42" rx="12" fill="#2E6B4F"/><rect x="126" y="62" width="98" height="5" fill="#F2B33D"/>
+ <rect x="220" y="50" width="14" height="38" rx="5" fill="#222"/>
+ <path d="M188 48 h18 l4 -24 h-26z" fill="#222"/><rect x="180" y="20" width="34" height="6" rx="3" fill="#222"/>
+ <path d="M150 48 a13 13 0 0 1 26 0z" fill="#F2B33D"/>
+ <circle cx="236" cy="64" r="6" fill="#fff3a8" stroke="#222" stroke-width="2"/>
+ <path d="M232 90 L262 106 L232 106z" fill="#666"/><rect x="8" y="88" width="228" height="9" rx="3" fill="#222"/>
+ ${wheel(34,102,13)}${wheel(98,98,17)}${wheel(152,102,13)}${wheel(200,102,13)}
+ <g class="puffs"><circle class="puff" cx="196" cy="18" r="9" fill="#fff" style="transform-origin:196px 18px"/><circle class="puff" cx="196" cy="18" r="9" fill="#fff" style="transform-origin:196px 18px;animation-delay:.45s"/><circle class="puff" cx="196" cy="18" r="9" fill="#fff" style="transform-origin:196px 18px;animation-delay:.9s"/></g></svg>`}
+/* ---- ilustrații stații ---- */
+function stIllu(n){if(ASSET['st'+n+'.png'])return `<img src="assets/st${n}.png" alt="">`;
+ const g=`<ellipse cx="160" cy="228" rx="150" ry="9" fill="rgba(0,0,0,.28)"/>`;
+ if(n===1){let aw='';for(let i=0;i<8;i++)aw+=`<path d="M${22+i*34.5} 56 h34.5 v34 a17.25 17.25 0 0 1 -34.5 0z" fill="${i%2?'#fff':'#d64b3a'}"/>`;
+  return `<svg viewBox="0 0 320 240">${g}<rect x="34" y="84" width="252" height="142" rx="8" fill="#f5e6c8"/>${aw}<rect x="96" y="22" width="128" height="26" rx="7" fill="#2E6B4F"/><text x="160" y="41" font-size="15" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">${X('MAGAZIN','МАГАЗИН')}</text>
+  <rect x="52" y="116" width="106" height="72" rx="6" fill="#bfe6ff" stroke="#8a6a3b" stroke-width="5"/><line x1="105" y1="116" x2="105" y2="188" stroke="#8a6a3b" stroke-width="3"/>
+  <rect x="60" y="128" width="38" height="22" rx="3" fill="#fff"/><text x="79" y="144" font-size="12" font-weight="800" fill="#c0392b" text-anchor="middle" font-family="sans-serif">−25%</text><rect x="112" y="150" width="38" height="22" rx="3" fill="#fff"/><text x="131" y="166" font-size="12" font-weight="800" fill="#2E6B4F" text-anchor="middle" font-family="sans-serif">0,75</text>
+  <rect x="180" y="118" width="58" height="108" rx="5" fill="#7a4b2a"/><circle cx="226" cy="176" r="4" fill="#F2B33D"/><rect x="190" y="130" width="38" height="30" rx="3" fill="#bfe6ff"/>
+  <rect x="250" y="130" width="26" height="36" rx="4" fill="#F2B33D"/><text x="263" y="154" font-size="16" font-weight="800" fill="#2a1d00" text-anchor="middle" font-family="sans-serif">%</text></svg>`}
+ if(n===2)return `<svg viewBox="0 0 320 240">${g}<rect x="18" y="16" width="284" height="210" rx="12" fill="#fdebd0"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<line x1="${58+i*40}" y1="16" x2="${58+i*40}" y2="170" stroke="rgba(0,0,0,.07)" stroke-width="2"/>`).join('')}
+  <rect x="38" y="66" width="244" height="8" rx="3" fill="#8a5a2b"/><rect x="50" y="36" width="26" height="30" rx="5" fill="#7FD3A8"/><rect x="52" y="30" width="22" height="7" rx="2" fill="#555"/><rect x="92" y="40" width="26" height="26" rx="5" fill="#F2B33D"/><rect x="94" y="34" width="22" height="7" rx="2" fill="#555"/><rect x="134" y="36" width="26" height="30" rx="5" fill="#e0614b"/><rect x="136" y="30" width="22" height="7" rx="2" fill="#555"/>
+  <rect x="18" y="168" width="284" height="58" rx="6" fill="#8a5a2b"/><rect x="18" y="168" width="284" height="8" fill="#a8743c"/>
+  <path d="M120 118 h96 l-6 48 h-84z" fill="#5b5f66"/><ellipse cx="168" cy="118" rx="52" ry="8" fill="#7a7f87"/><rect x="104" y="128" width="16" height="6" rx="3" fill="#333"/><rect x="216" y="128" width="16" height="6" rx="3" fill="#333"/>
+  <path class="steam" d="M140 108 q-8 -14 0 -26 q8 -12 0 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path class="steam" style="animation-delay:.7s" d="M172 108 q-8 -14 0 -26 q8 -12 0 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path class="steam" style="animation-delay:1.3s" d="M200 108 q-8 -14 0 -26 q8 -12 0 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <path d="M244 146 h38 l-4 22 h-30z" fill="#bfe6ff" stroke="#fff" stroke-width="2"/><line x1="246" y1="156" x2="280" y2="156" stroke="#2E6B4F" stroke-width="2"/><text x="263" y="190" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">1/2 l</text>
+  <circle cx="64" cy="152" r="14" fill="#fff"/><circle cx="92" cy="156" r="12" fill="#fff"/></svg>`;
+ if(n===3){let tk='';for(let i=0;i<12;i++){const a=i*Math.PI/6;tk+=`<line x1="${160+Math.sin(a)*62}" y1="${104-Math.cos(a)*62}" x2="${160+Math.sin(a)*(i%3?70:66)}" y2="${104-Math.cos(a)*(i%3?70:66)}" stroke="#3a2a14" stroke-width="${i%3?2:4}"/>`}
+  return `<svg viewBox="0 0 320 240">${g}<rect x="146" y="176" width="28" height="50" fill="#555"/><rect x="40" y="196" width="240" height="14" rx="4" fill="#9a9a9a"/><rect x="40" y="208" width="240" height="18" fill="#6b6b6b"/>
+  <circle cx="160" cy="104" r="86" fill="#8a5a2b"/><circle cx="160" cy="104" r="76" fill="#fff6e0"/>${tk}
+  <line x1="160" y1="104" x2="160" y2="56" stroke="#c0392b" stroke-width="5" stroke-linecap="round" class="hand" style="transform-origin:160px 104px"/><line x1="160" y1="104" x2="196" y2="122" stroke="#222" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="104" r="6" fill="#222"/></svg>`}
+ return `<svg viewBox="0 0 320 240">${g}<circle cx="262" cy="46" r="26" fill="#ffd66b"/><ellipse cx="160" cy="236" rx="190" ry="70" fill="#4aa56a"/><ellipse cx="60" cy="226" rx="120" ry="44" fill="#3b8f58"/>
+  <path d="M130 238 q20 -50 70 -70 q40 -16 80 -8" fill="none" stroke="#e8d3a6" stroke-width="22" stroke-linecap="round"/>
+  <rect x="62" y="104" width="12" height="62" fill="#7a4b2a"/><circle cx="68" cy="88" r="38" fill="#2E8B57"/><circle cx="46" cy="106" r="24" fill="#3aa869"/><circle cx="92" cy="104" r="26" fill="#3aa869"/>
+  <rect x="226" y="120" width="10" height="52" fill="#7a4b2a"/><circle cx="231" cy="106" r="30" fill="#2E8B57"/><circle cx="212" cy="122" r="19" fill="#3aa869"/>
+  <rect x="120" y="174" width="70" height="8" rx="3" fill="#8a5a2b"/><rect x="124" y="182" width="6" height="16" fill="#5a3a1a"/><rect x="180" y="182" width="6" height="16" fill="#5a3a1a"/><rect x="120" y="160" width="70" height="7" rx="3" fill="#8a5a2b"/>
+  <rect x="272" y="96" width="6" height="80" fill="#6b4a2a"/><rect x="250" y="84" width="48" height="22" rx="4" fill="#fff"/><text x="274" y="100" font-size="12" font-weight="800" fill="#2E6B4F" text-anchor="middle" font-family="sans-serif">1 km</text></svg>`}
+/* ---- muzică de fundal ---- */
+const MT=[
+ {id:'g0',ro:'Călătorie liniștită',ru:'Спокойное путешествие',bpm:84,ch:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],arp:[0,1,2,1,2,1,2,1],w:'triangle',chug:0},
+ {id:'g1',ro:'Pe șine',ru:'По рельсам',bpm:104,ch:[[55,59,62],[52,55,59],[48,52,55],[50,54,57]],arp:[0,2,1,2,0,2,1,2],w:'triangle',chug:1},
+ {id:'g2',ro:'Concentrare',ru:'Сосредоточенность',bpm:66,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],arp:[0,-1,2,-1,1,-1,2,-1],w:'sine',chug:0},
+ {id:'g3',ro:'Aventură',ru:'Приключение',bpm:116,ch:[[62,66,69],[59,62,66],[55,59,62],[57,61,64]],arp:[0,1,2,1,0,1,2,2],w:'triangle',chug:1}];
+const MUS={on:ld('ctr_mus',null),vol:ld('ctr_mvol',.35),trk:ld('ctr_mtrk','g0'),duck:ld('ctr_mduck',true),aud:null,uurl:null,uname:'',tm:null,nx:0,st:0,out:null,nbuf:null,running:false,df:1};
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function musAll(){const a=[...MT.map(t=>({id:t.id,n:L({ro:t.ro,ru:t.ru})}))];(CONFIG.MUSIC||[]).forEach((m,i)=>a.push({id:'f'+i,n:L(m.n),f:m.f}));if(MUS.uurl)a.push({id:'u',n:MUS.uname||X('Fișierul meu','Мой файл'),f:MUS.uurl});return a}
+function musInit(){const a=ac();if(!a||MUS.out)return;MUS.out=a.createGain();MUS.out.gain.value=0;const dl=a.createDelay(1),fb=a.createGain(),wet=a.createGain();dl.delayTime.value=.36;fb.gain.value=.3;wet.gain.value=.3;MUS.out.connect(a.destination);MUS.out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(a.destination);
+ const n=a.sampleRate,b=a.createBuffer(1,n*.2,n),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;MUS.nbuf=b}
+function musVol(){const v=MUS.on?MUS.vol*MUS.df:0;if(MUS.out&&AC)MUS.out.gain.setTargetAtTime(v*1.4,AC.currentTime,.2);if(MUS.aud)MUS.aud.volume=Math.max(0,Math.min(1,v))}
+function mnote(f,t,d,type,v,att,hold){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.setValueAtTime(v,t+Math.max(att,d*hold));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MUS.out);o.start(t);o.stop(t+d+.05)}
+function mhat(t,v){const a=AC,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=MUS.nbuf;f.type='highpass';f.frequency.value=6500;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(f);f.connect(g);g.connect(MUS.out);s.start(t);s.stop(t+.08)}
+function musSched(){const a=AC;if(!a||!MUS.running)return;const T=MT.find(x=>x.id===MUS.trk);if(!T)return;const spb=60/T.bpm/2;
+ while(MUS.nx<a.currentTime+.4){const t=Math.max(MUS.nx,a.currentTime+.02),s=MUS.st,ch=T.ch[Math.floor(s/8)%4],k=s%8;
+  if(k===0){ch.forEach(m=>mnote(mf(m-12),t,spb*8,'sine',.09,.45,.7));mnote(mf(ch[0]-24),t,spb*4,'sine',.16,.02,.4)}
+  if(k===4)mnote(mf(ch[0]-24),t,spb*3,'sine',.11,.02,.4);
+  const ai=T.arp[k];if(ai>=0)mnote(mf(ch[ai]+12),t,spb*1.8,T.w,.075,.01,.05);
+  if(T.chug&&k%2===0)mhat(t,.07);
+  MUS.nx+=spb;MUS.st++}}
+function musStop(){MUS.running=false;clearInterval(MUS.tm);MUS.tm=null;if(MUS.aud)try{MUS.aud.pause()}catch(e){}musVol()}
+function musStart(){if(!MUS.on)return;const all=musAll();let tr=all.find(x=>x.id===MUS.trk)||all[0];MUS.trk=tr.id;musStop();
+ if(tr.f){if(!MUS.aud){MUS.aud=new Audio();MUS.aud.loop=true}MUS.aud.src=tr.f;musVol();MUS.aud.play().catch(()=>{})}
+ else{const a=ac();if(!a)return;musInit();MUS.running=true;MUS.nx=a.currentTime+.1;MUS.st=0;musVol();MUS.tm=setInterval(musSched,90)}
+ MUS.started=true}
+function musSet(on){MUS.on=on;sv('ctr_mus',on);if(on)musStart();else musStop();drawHud(MODE==='clasa'&&SCN.length?whereTxt():MODE==='acasa'?undefined:'');if(MODE==='acasa'&&typeof hwHud==='function')hwHud();if($('#mus').classList.contains('on'))musRender()}
+function musTrack(id){MUS.trk=id;sv('ctr_mtrk',id);if(!MUS.on){MUS.on=true;sv('ctr_mus',true)}musStart();musRender();drawHud(MODE==='clasa'&&SCN.length?whereTxt():MODE==='acasa'?undefined:'');if(MODE==='acasa')hwHud()}
+function musKick(){if(MUS.on&&!MUS.started)musStart()}
+function musRender(){const m=$('#mus');
+ m.innerHTML=`<header><b>🎵 ${X('Muzică de fundal','Фоновая музыка')}</b><button class="ib" data-act="musmenu">✕</button></header>
+ <div class="mrow"><button class="btn ${MUS.on?'':'sec'}" data-act="muson">${MUS.on?'⏸ '+X('Oprește muzica','Выключить музыку'):'▶ '+X('Pornește muzica','Включить музыку')}</button></div>
+ <div class="mtr">${musAll().map(t=>`<button class="mi2 ${MUS.trk===t.id?'sel':''}" data-act="mtrk" data-id="${t.id}">${MUS.trk===t.id&&MUS.on?'♪ ':''}${esc(t.n)}</button>`).join('')}</div>
+ <label class="mlab">${X('Volum muzică','Громкость музыки')}<input type="range" id="mvol" min="0" max="1" step=".05" value="${MUS.vol}"></label>
+ <label class="mlab">${X('Volum efecte sonore','Громкость эффектов')}<input type="range" id="evol" min="0" max="1" step=".05" value="${SND.vol}"></label>
+ <label class="mchk"><input type="checkbox" id="mduck" ${MUS.duck?'checked':''}> ${X('Atenuează muzica cât rulează cronometrul','Приглушать музыку, пока идёт таймер')}</label>
+ <label class="btn sec mfile">📁 ${X('Alege un fișier audio (mp3)','Выбрать аудиофайл (mp3)')}<input type="file" id="mfile" accept="audio/*" hidden></label>
+ <p class="dim" style="font-size:.8rem">${X('Melodiile „generate” nu au nevoie de internet. Poți adăuga mp3 în assets/muzica și le listezi în CONFIG.MUSIC.','Встроенные мелодии работают без интернета. Свои mp3 можно положить в assets/muzica и перечислить в CONFIG.MUSIC.')}</p>`}
+setInterval(()=>{const want=(MUS.duck&&MODE==='clasa'&&TM.run)?.3:1;if(want!==MUS.df){MUS.df=want;musVol()}},400);
+/* ---- echipe și punctaj ---- */
+const W3=[2,2,1];
+function tmLv(tm,j){const a=(tm.st&&tm.st[j])||[];return W3.reduce((s,w,k)=>s+(a[k]?w:0),0)}
+function tmSum(tm){return [0,1,2,3].reduce((s,j)=>s+tmLv(tm,j),0)}
+function tmBon(tm){return (tm.bon||[]).filter(Boolean).length}
+function mkTeam(i){return{name:X('Echipa ','Команда ')+(i+1),st:[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],bon:[false,false,false,false]}}
+function fixTeams(){if(!CS.teams||!CS.teams.length||!CS.teams[0].st)CS.teams=Array.from({length:CS.nt||8},(_,i)=>mkTeam(i));CS.nt=CS.teams.length}
+function setTeams(n){fixTeams();while(CS.teams.length<n)CS.teams.push(mkTeam(CS.teams.length));CS.teams.length=n;CS.nt=n;saveCS()}
+function rankT(){return CS.teams.map(t=>{const sum=tmSum(t),b=tmBon(t);return{n:t.name,sum,b,pl:plusuri(sum)+b}}).sort((a,b)=>b.sum-a.sum||b.b-a.b)}
+function tilesHTML(l,edit){return `<div class="tiles">${CS.teams.map((tm,i)=>{const p=tmLv(tm,l),bn=tm.bon[l];
+ return `<div class="tile ${p>=5?'max':''}"><div class="tn">${edit?`<input type="text" class="tni" value="${esc(tm.name)}" data-tn="${i}">`:esc(tm.name)}</div><div class="tpts">${p}<small>/5</small></div>
+ <div class="sbs">${[0,1,2].map(k=>`<button class="sb ${tm.st[l][k]?'on':''}" data-act="star" data-t="${i}" data-l="${l}" data-k="${k}" title="${W3[k]} p">${'★'.repeat(k+1)}</button>`).join('')}<button class="sb bn ${bn?'on':''}" data-act="bon" data-t="${i}" data-l="${l}" title="Bonus">+1</button></div>
+ <div class="tsum">Σ ${tmSum(tm)}/20${tmBon(tm)?' · +'+tmBon(tm)+' '+X('bonus','бонус'):''}</div></div>`}).join('')}</div>`}
+function refreshTiles(){$$('.tilesbox').forEach(b=>{b.innerHTML=tilesHTML(+b.dataset.l,b.dataset.edit==='1')})}
+const LEG=()=>X('★ = 2 p · ★★ = 2 p · ★★★ = 1 p · +1 = bonus (plus în plus). Atinge steluța echipei care a răspuns corect.','★ = 2 б. · ★★ = 2 б. · ★★★ = 1 б. · +1 = бонус (доп. плюс). Нажми звёздочку команды, давшей верный ответ.');
+function rankHTML(){const R=rankT();return `<div class="rankg">${R.map((r,i)=>`<div class="rk"><span class="rp">${i<3&&r.sum>0?['🥇','🥈','🥉'][i]:i+1}</span><b class="rn">${esc(r.n)}</b><div class="bar"><i style="width:${r.sum/20*100}%"></i></div><span class="rs"><b>${r.sum}</b>/20</span><span class="rpl">+${r.pl}</span></div>`).join('')}</div>`}
+/* ---- meniul activităților ---- */
+function menuRender(){const m=$('#menu');
+ m.innerHTML=`<header><b>☰ ${X('Activitățile lecției','Этапы урока')}</b><button class="ib" data-act="menu">✕</button></header><div class="mlist">${SCN.map((s,i)=>`<button class="mi ${i===CS.scene?'cur':''} ${i<CS.scene?'done':''}" data-act="jump" data-i="${i}"><span class="mn">${i<CS.scene?'✔':i+1}</span><span class="mt">${esc(s.t)}${s.opt?' <em>('+X('opțional','по желанию')+')</em>':''}</span><span class="mm">${s.min?String(s.min).replace('.',',')+' min':'—'}</span></button>`).join('')}</div>
+ <p class="dim" style="padding:.6rem .9rem;font-size:.85rem">${X('Salt direct la orice activitate, în orice moment. Cronometrul activității se pornește cu ⏯.','Прямой переход к любому этапу в любой момент. Таймер этапа запускается кнопкой ⏯.')}</p>`;
+ const c=$('.mi.cur',m);c&&c.scrollIntoView({block:'center'})}
+function menuToggle(f){const m=$('#menu');if(MODE!=='clasa')return;const on=f===undefined?!m.classList.contains('on'):f;if(on)menuRender();m.classList.toggle('on',on)}
+
 /* ================= pornire ================= */
-function startMode(m){MODE=m;history.replaceState(null,'',location.pathname+'?mod='+m+(LANG==='ru'?'&lang=ru':''));
+function startMode(m){MODE=m;if(MUS.on===null)MUS.on=(m==='clasa');history.replaceState(null,'',location.pathname+'?mod='+m+(LANG==='ru'?'&lang=ru':''));
  if(m==='clasa'){SCN=sceneList();$('#foot').style.display='';if(CS.lcRun&&CS.lcStart){/* continuă ceasul */}renderScene();if(curScene().timer){tmSet(curScene().timer)}}
  else hwHome()}
 decor();
