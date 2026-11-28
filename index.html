@@ -177,7 +177,7 @@ body{font-family:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,Roboto,'
 .prof{display:inline-block;margin:.2rem 0 .4rem;padding:.3rem 1rem;border-radius:2rem;background:rgba(242,179,61,.16);border:1px solid rgba(242,179,61,.5);font-size:1rem}.prof b{color:var(--amber)}
 .hero{width:min(26rem,70%);margin:0 auto .4rem;filter:drop-shadow(0 .8rem .8rem rgba(0,0,0,.4))}
 .trainsvg{width:100%;height:auto;display:block;overflow:visible}
-.wsp{animation:spin .6s linear infinite}.trainsvg.static .wsp{animation:none}
+.wsp{animation:spin .9s linear infinite}.trainsvg.static .wsp{animation:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .puff{opacity:0}.trainsvg.go .puff{animation:puff 1.5s ease-out infinite}
 @keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(-46px,-58px) scale(1.7);opacity:0}}
@@ -246,11 +246,11 @@ h2{font-size:2rem}
 /* călătorie */
 #travel{background:linear-gradient(180deg,#0d1d38 0%,#2b4d7a 55%,#e9b26a 62%,#2f5a38 62%,#1d3f27 100%);overflow:hidden}
 #travel .tvcity,#travel .tvhill{position:absolute;left:0;right:0;bottom:36%;background-repeat:repeat-x;background-position:0 100%}
-#travel .tvcity{height:17rem;background-image:var(--t-sky);background-size:100rem 17rem;opacity:.7;animation:pan 40s linear infinite}
-#travel .tvhill{height:12rem;background-image:var(--t-h2);background-size:100rem 12rem;opacity:.9;animation:pan 14s linear infinite}
-#travel .rail{bottom:30%;height:.6rem;background:repeating-linear-gradient(90deg,#c9b99a 0 2rem,#5a4630 2rem 2.6rem);background-size:2.6rem 100%;animation:rail .35s linear infinite;box-shadow:0 .5rem 0 #2a2a2a}
+#travel .tvcity{height:17rem;background-image:var(--t-sky);background-size:100rem 17rem;opacity:.7;animation:pan 80s linear infinite}
+#travel .tvhill{height:12rem;background-image:var(--t-h2);background-size:100rem 12rem;opacity:.9;animation:pan 26s linear infinite}
+#travel .rail{bottom:30%;height:.6rem;background:repeating-linear-gradient(90deg,#c9b99a 0 2rem,#5a4630 2rem 2.6rem);background-size:2.6rem 100%;animation:rail .6s linear infinite;box-shadow:0 .5rem 0 #2a2a2a}
 @keyframes rail{to{background-position-x:-2.6rem}}
-#travel .tr{width:24rem;font-size:0;bottom:30%;transform:translateY(8%);animation:run 3.1s ease-in-out forwards}
+#travel .tr{width:24rem;font-size:0;bottom:30%;transform:translateY(8%);animation:run 6s ease-in-out forwards}
 #travel .tr .trainsvg{animation:rock .3s ease-in-out infinite alternate}@keyframes rock{to{transform:translateY(-.25rem)}}
 @keyframes run{from{left:-30%}to{left:105%}}
 #travel h2,#travel p{position:relative;z-index:2}
@@ -790,7 +790,7 @@ function enter(i,fromBack){const prev=curScene(),from=CS.scene;CS.scene=Math.max
  if(needTravel){travel(s,go)}else go()}
 function travel(s,done){const t=$('#travel');const st=STATIONS[s.lvl-1];
  t.innerHTML=`<h2>${st?X('Spre stația '+st.n+': ','К станции '+st.n+': ')+esc(L(st.name)):X('Spre final: Pașaportul numărului','К финалу: Паспорт числа')}</h2><p class="lead dim">${st?st.emoji+' '+esc(L(st.place)):'🛂'}</p><div class="tvhill"></div><div class="tvcity"></div><div class="rail"></div><div class="tr">${trainSVG(true)}</div>`;
- t.classList.add('on');BUSY=true;snd('whistle');snd('chug');setTimeout(()=>{t.classList.remove('on');BUSY=false;done()},3200)}
+ t.classList.add('on');BUSY=true;snd('whistle');try{S_.train(6)}catch(e){}setTimeout(()=>snd('whistle'),4300);setTimeout(()=>{t.classList.remove('on');BUSY=false;done()},6300)}
 let BUSY=false;
 function countdown(cb){const c=$('#count');let n=3;BUSY=true;c.classList.add('on');c.textContent=n;snd('go');const iv=setInterval(()=>{n--;if(n>0){c.textContent=n;snd('go')}else{clearInterval(iv);c.textContent=X('Start!','Старт!');snd('start');setTimeout(()=>{c.classList.remove('on');BUSY=false;cb()},500)}},800)}
 let WARN=0;
@@ -1137,6 +1137,16 @@ function snowLoop(){const c=SNOW.cv,x=c.getContext('2d');x.clearRect(0,0,c.width
  if(SNOW.on&&!document.hidden){x.fillStyle='rgba(255,255,255,.8)';x.beginPath();for(const f of SNOW.fl){f.d+=.012;f.x+=Math.sin(f.d)*f.w+.25;f.y+=f.v;if(f.y>c.height+6||f.x>c.width+8){Object.assign(f,snowFlake(false));if(Math.random()<.3)f.x=-5}x.moveTo(f.x+f.r,f.y);x.arc(f.x,f.y,f.r,0,6.283)}x.fill()}
  SNOW.raf=requestAnimationFrame(snowLoop)}
 function snowToggle(){SNOW.on=!SNOW.on;sv('ctr_snow',SNOW.on);drawHud(MODE==='clasa'&&SCN.length?whereTxt():MODE==='acasa'?undefined:'');if(MODE==='acasa'&&typeof hwHud==='function')hwHud()}
+
+/* ---- sunet de tren: pufăit + clinchet de roți + abur ---- */
+S_.train=function(sec){let t=.3,dt=.62,k=0;
+ noise(.9,.18,0,1800);
+ while(t<sec-.4){noise(.13,.55,t,380);tone(62,.12,'sine',.3,t,38);
+  noise(.07,.3,t+.17,900);
+  const c=t+dt*.5;tone(170,.035,'square',.05,c);tone(150,.035,'square',.05,c+.07);
+  if(k%2===1){tone(150,.035,'square',.045,c+.19);tone(135,.035,'square',.045,c+.26)}
+  t+=dt;dt=Math.max(.34,dt-.025);k++}
+ noise(1.2,.16,Math.max(0,sec-1.2),1500)};
 
 /* ================= pornire ================= */
 function startMode(m){MODE=m;if(MUS.on===null)MUS.on=(m==='clasa');history.replaceState(null,'',location.pathname+'?mod='+m+(LANG==='ru'?'&lang=ru':''));
