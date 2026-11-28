@@ -809,7 +809,7 @@ function tpRender(){const s=curScene();const t=$('#tp');
   <div class="box"><h4>Google Sheets (Apps Script)</h4><input type="text" id="tpurl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(getUrl())}"><div class="r2" style="margin-top:.3rem"><button class="btn sec" data-tp="saveurl">${X('Salvează pe acest dispozitiv','Сохранить на этом устройстве')}</button><button class="btn sec" data-tp="testurl">${X('Testează','Проверить')}</button></div><p class="dim" style="margin-top:.3rem">${X('Pentru elevi, pune adresa în CONFIG.SCRIPT_URL din index.html.','Для учеников впиши адрес в CONFIG.SCRIPT_URL в index.html.')}</p></div>
   <div class="box"><h4>${X('Link temă acasă','Ссылка на домашнее задание')}</h4><div style="word-break:break-all;color:var(--amber)">${esc(homeLink())}</div></div>
   <div class="r2"><button class="btn sec" data-tp="home">🏠 ${X('Deschide modul „acasă”','Открыть режим «дома»')}</button><button class="btn red" data-tp="reset">⚠ ${X('Resetează lecția','Сбросить урок')}</button></div>`}
- t.innerHTML=`<header><span>⚙️ ${X('Regim profesor','Режим учителя')}</span><button class="ib" data-tp="close">✕</button></header><div class="tabs">${tabs.map(x=>`<button class="${TAB===x[0]?'on':''}" data-tp="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="tbody">${body}</div>`}
+ t.innerHTML=`<header><span>⚙️ ${X('Regim profesor','Режим учителя')}</span><span style="display:flex;gap:.4rem;align-items:center"><button class="btn red" data-tp="reset" style="padding:.35rem .8rem;font-size:.8rem;box-shadow:none">↺ ${X('Resetează lecția','Сбросить урок')}</button><button class="ib" data-tp="close">✕</button></span></header><div class="tabs">${tabs.map(x=>`<button class="${TAB===x[0]?'on':''}" data-tp="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="tbody">${body}</div>`}
 async function tpAct(a,e){const s=curScene();
  switch(a){
   case 'close':tpToggle(false);break;case 'tab':TAB=e.dataset.v;tpRender();break;
@@ -827,7 +827,7 @@ async function tpAct(a,e){const s=curScene();
    const r=await sendSheet({tip:'clasa',clasa:CONFIG.CLASA,ts:new Date().toISOString(),echipe:T});toast(r.ok?X('Trimis în Google Sheets ✔','Отправлено в Google Sheets ✔'):(r.reason==='nourl'?X('Lipsește adresa scriptului (Setări)','Не указан адрес скрипта (Настройки)'):X('Eroare de rețea','Ошибка сети')));break}
   case 'resetteams':if(confirm(X('Resetezi punctajele?','Сбросить баллы?'))){CS.teams.forEach(t=>{t.st=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];t.bon=[false,false,false,false]});saveCS();tpRender();refreshTiles()}break;
   case 'home':location.href=location.pathname+'?mod=acasa&lang='+LANG;break;
-  case 'reset':if(confirm(X('Resetezi tot (scena, ștampilele, punctajele, notele)?','Сбросить всё (сцену, печати, баллы, заметки)?'))){try{localStorage.removeItem('ctr_class')}catch(x){}location.reload()}break}}
+  case 'reset':if(confirm(X('Resetezi tot (scena, ștampilele, punctajele, notele)?','Сбросить всё (сцену, печати, баллы, заметки)?'))){NOSAVE=true;try{localStorage.removeItem('ctr_class')}catch(x){}location.reload()}break}}
 function showMsg(t){const m=$('#msg');m.innerHTML=`<small>${X('MESAJ DE LA PROFESOR','СООБЩЕНИЕ УЧИТЕЛЯ')}</small>${esc(t)}`;m.classList.add('on');snd('ding')}
 function board(){const ov=$('#ov');const rows=rankT();
  ov.innerHTML=`<div style="max-width:52rem;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center"><h2>🏆 ${X('Rezultatele echipelor','Результаты команд')}</h2><button class="ib" data-act="closeov">✕</button></div>
@@ -965,7 +965,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tpjump'){enter(+e.targe
  if(e.target.id==='mduck'){MUS.duck=e.target.checked;sv('ctr_mduck',MUS.duck);MUS.df=1;musVol()}
  if(e.target.id==='mfile'&&e.target.files[0]){const f=e.target.files[0];if(MUS.uurl)URL.revokeObjectURL(MUS.uurl);MUS.uurl=URL.createObjectURL(f);MUS.uname=f.name.replace(/\.[^.]+$/,'');MUS.on=true;sv('ctr_mus',true);musTrack('u')}});
 $('#prev').addEventListener('click',()=>prev());$('#nextb').addEventListener('click',()=>next());
-window.addEventListener('beforeunload',()=>{if(MODE==='clasa'){CS.lcAcc=lcElapsed();CS.lcStart=CS.lcRun?Date.now():null;saveCS()}});
+let NOSAVE=false;window.addEventListener('beforeunload',()=>{if(MODE==='clasa'&&!NOSAVE){CS.lcAcc=lcElapsed();CS.lcStart=CS.lcRun?Date.now():null;saveCS()}});
 
 /* ===== v2: fundal, tren, ilustrații, muzică, echipe, meniu ===== */
 const ASSET={};
