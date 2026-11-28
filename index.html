@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un oraș, patru stații · Numere raționale · cl. a VI-a</title>
+<style>
+:root{--dark:#12261D;--dark2:#1E3A2D;--light:#F3EFE4;--green:#2E6B4F;--mint:#7FD3A8;--amber:#F2B33D;--red:#E0614B;--ink:#10201a;--glass:rgba(255,255,255,.09);--bd:rgba(255,255,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(14px,min(1.22vw,2.15vh),26px);-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--dark);color:var(--light);height:100vh;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea,select{font:inherit}
+#app{display:flex;flex-direction:column;height:100%;position:relative;background:linear-gradient(160deg,var(--bg1,#12261D),var(--bg2,#1E3A2D));transition:background .8s}
+#app.t1{--bg1:#10243d;--bg2:#2c5f87}#app.t2{--bg1:#4a2610;--bg2:#b5762f}#app.t3{--bg1:#1d2038;--bg2:#5d6c8c}
+#app.t4{--bg1:#0f3324;--bg2:#3f9a73}#app.t5{--bg1:#2a1f4a;--bg2:#7a62bd}#app.t6{--bg1:#3d2a10;--bg2:#b98a36}#app.tp{--bg1:#1f1a3a;--bg2:#3b5f8a}
+/* decor: nori + oraș */
+.decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cloud{position:absolute;font-size:5rem;opacity:.07;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:18%;opacity:.14;background:repeating-linear-gradient(90deg,#000 0 3.2rem,transparent 3.2rem 4.4rem);mask:linear-gradient(0deg,#000,transparent)}
+.hud{position:relative;z-index:5;display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;background:rgba(0,0,0,.28);backdrop-filter:blur(6px);min-height:3rem}
+.brand{font-weight:800;letter-spacing:.02em;white-space:nowrap}.brand small{font-weight:500;opacity:.75;margin-left:.5rem}
+.where{flex:1;text-align:center;font-size:.95rem;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp{display:flex;gap:.35rem;align-items:center}
+.pp .st{width:1.6rem;height:1.6rem;border-radius:50%;border:2px dashed var(--bd);display:grid;place-items:center;font-size:.85rem;transition:all .4s}
+.pp .st.on{border:2px solid var(--red);background:rgba(224,97,75,.18);color:#ffd7cf;transform:rotate(-8deg);font-weight:800}
+.ib{width:2.2rem;height:2.2rem;border-radius:.6rem;background:var(--glass);border:1px solid var(--bd);display:grid;place-items:center;font-size:1rem;color:var(--light)}
+.ib:hover{background:rgba(255,255,255,.18)}.ib.on{background:var(--amber);color:#2a1d00}
+.langb{font-weight:700;font-size:.8rem;padding:.35rem .6rem;border-radius:.6rem;background:var(--glass);border:1px solid var(--bd)}
+#stage{position:relative;z-index:2;flex:1;overflow:auto;padding:1.2rem 2rem 1rem;display:flex;flex-direction:column}
+#stage.center{justify-content:center;align-items:center;text-align:center}
+.foot{position:relative;z-index:5;display:flex;align-items:center;gap:.8rem;padding:.4rem 1rem;background:rgba(0,0,0,.28);font-size:.85rem}
+.tl{flex:1;height:.7rem;border-radius:1rem;background:rgba(255,255,255,.12);display:flex;overflow:hidden;position:relative}
+.tl i{display:block;height:100%;border-right:2px solid rgba(0,0,0,.35);background:rgba(255,255,255,.1)}
+.tl i.done{background:var(--mint)}.tl i.cur{background:var(--amber)}
+.nav{display:flex;gap:.4rem}.nav button{padding:.35rem .9rem;border-radius:.6rem;background:var(--glass);border:1px solid var(--bd);font-weight:700}
+.nav button:hover{background:rgba(255,255,255,.2)}
+h1{font-size:3.4rem;line-height:1.05;font-weight:800}h2{font-size:2.1rem;font-weight:800;margin-bottom:.5rem}h3{font-size:1.2rem}
+.kick{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin-bottom:.4rem}
+.lead{font-size:1.35rem;line-height:1.45}.dim{opacity:.78}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:1.1rem;padding:1rem 1.2rem;backdrop-filter:blur(4px)}
+.card.light{background:var(--light);color:var(--ink);border:0}
+.row{display:flex;gap:1rem;flex-wrap:wrap}.row>*{flex:1 1 14rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.big{font-size:2.6rem;font-weight:800;color:var(--amber);line-height:1}
+.btn{padding:.7rem 1.3rem;border-radius:.9rem;font-weight:800;background:var(--amber);color:#2a1d00;box-shadow:0 .25rem 0 #a87a14;transition:transform .08s}
+.btn:active{transform:translateY(.15rem);box-shadow:0 .1rem 0 #a87a14}.btn.sec{background:var(--glass);color:var(--light);box-shadow:none;border:1px solid var(--bd)}
+.btn.green{background:var(--mint);box-shadow:0 .25rem 0 #3f9a73;color:#06281a}.btn.red{background:var(--red);box-shadow:0 .25rem 0 #8a2f1f;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.fr{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .12em;font-weight:inherit}
+.fc{display:inline-flex;flex-direction:column;text-align:center;line-height:1.08}.fc i{font-style:normal;padding:0 .18em}.fc i:first-child{border-bottom:.09em solid currentColor}
+.wh{margin-right:.15em}
+ul.two{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1.2rem;list-style:none;margin:.5rem 0}ul{margin:.4rem 0 .4rem 1.2rem}li{margin:.15rem 0}
+/* timer */
+.timerbox{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.ring{position:relative;width:11rem;height:11rem}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.ring .bgc{stroke:rgba(255,255,255,.15)}.ring .fg{stroke:var(--mint);stroke-linecap:round;transition:stroke .3s}
+.ring.warn .fg{stroke:var(--amber)}.ring.end .fg{stroke:var(--red)}
+.ring .tx{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ring.end .tx{animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12);color:var(--red)}}
+.tctl{display:flex;gap:.4rem}.tctl button{padding:.3rem .7rem;border-radius:.5rem;background:var(--glass);border:1px solid var(--bd);font-weight:700;font-size:.9rem}
+/* misiune */
+.mission{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;flex:1;min-height:0;align-items:start}
+.tasks{display:flex;flex-direction:column;gap:.55rem}
+.task{display:flex;gap:.9rem;align-items:flex-start}
+.lvl{flex:none;min-width:5.2rem;text-align:center;padding:.35rem .5rem;border-radius:.7rem;background:rgba(0,0,0,.28);font-weight:800;color:var(--amber);font-size:.9rem}
+.lvl small{display:block;font-weight:600;color:var(--light);opacity:.8}
+.task p{font-size:1.08rem;line-height:1.4}.task{padding:.7rem 1rem}.r2{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}.side .ring{width:9rem;height:9rem}.side .ring .tx{font-size:2rem}
+.side{display:flex;flex-direction:column;gap:.8rem;align-items:stretch}.side .timerbox{align-self:center}
+.stepbox{margin-top:.2rem;font-size:1rem}
+ol.steps{margin:.3rem 0 0 1.3rem}ol.steps li{margin:.2rem 0}
+/* sosire */
+.arrive{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;margin:auto 0}
+.scene-emoji{font-size:9rem;filter:drop-shadow(0 .6rem .8rem rgba(0,0,0,.4));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.8rem)}}
+.sitcard{font-size:1.3rem;line-height:1.5}
+/* chei */
+.key{display:flex;gap:1rem;align-items:flex-start;margin:.55rem 0;padding:.8rem 1.1rem;border-radius:1rem;background:rgba(255,255,255,.1);border:1px solid var(--bd);transition:all .5s;font-size:1.4rem;line-height:1.55}
+.key.hid{opacity:.12;filter:blur(7px);cursor:pointer}.key .lv{flex:none;min-width:6.5rem;font-weight:800;color:var(--amber);font-size:1rem}
+.stamp{display:inline-block;border:.3rem solid var(--red);color:#ffb3a5;font-weight:800;font-size:1.6rem;padding:.35rem 1.2rem;border-radius:1.1rem;transform:rotate(-4deg);letter-spacing:.04em;background:rgba(224,97,75,.14)}
+.stamp.pop{animation:stampin .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampin{from{transform:scale(3) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(-4deg);opacity:1}}
+/* hartă */
+.map{position:relative;width:100%;max-width:70rem;margin:0 auto}
+.map svg{width:100%;height:auto;display:block}
+.stn{position:absolute;transform:translate(-50%,-50%);text-align:center;width:12rem}
+.stn .em{font-size:3rem;display:block;filter:drop-shadow(0 .3rem .4rem rgba(0,0,0,.4))}
+.stn b{display:block;font-size:1rem}.stn span{font-size:.85rem;opacity:.8}
+.stn .stamp{font-size:.8rem;padding:.1rem .5rem;border-width:.2rem;margin-top:.2rem}
+.train{position:absolute;font-size:2.6rem;transform:translate(-50%,-80%);transition:left 1.4s ease,top 1.4s ease}
+/* travel overlay */
+#travel{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#0e1f3b,#27456f 60%,#2f5a38 60%,#1d3f27);text-align:center}
+#travel.on{display:flex}#travel .rail{position:absolute;left:0;right:0;bottom:30%;height:.5rem;background:repeating-linear-gradient(90deg,#c9b99a 0 2rem,#5a4630 2rem 2.6rem)}
+#travel .tr{position:absolute;bottom:30%;font-size:7rem;transform:translateY(55%);animation:run 2.6s linear forwards}
+@keyframes run{from{left:-20%}to{left:110%}}
+#travel h2{font-size:3rem;margin-bottom:.4rem;text-shadow:0 .2rem .6rem #000}
+/* banner/mesaj/blocare */
+#msg{position:absolute;left:50%;top:4.2rem;transform:translate(-50%,-300%);opacity:0;pointer-events:none;z-index:40;max-width:80%;padding:1rem 1.8rem;border-radius:1.2rem;background:var(--amber);color:#2a1d00;font-size:1.5rem;font-weight:700;box-shadow:0 1rem 2rem rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,1.3,.4,1);text-align:center}
+#msg.on{transform:translate(-50%,0);opacity:1}#msg small{display:block;font-size:.8rem;letter-spacing:.12em;opacity:.7}
+.note{position:absolute;right:1.4rem;bottom:1rem;z-index:6;max-width:24rem;background:#fff3a8;color:#3a3000;padding:.8rem 1rem;border-radius:.4rem .4rem .4rem 1.4rem;font-size:1.05rem;box-shadow:.3rem .4rem 1rem rgba(0,0,0,.4);transform:rotate(1.5deg)}
+.note::before{content:'📌 ';}
+#freeze{position:absolute;inset:0;z-index:60;display:none;place-items:center;background:#000;font-size:2.6rem;text-align:center;padding:2rem}#freeze.on{display:grid}
+#toast{position:absolute;left:50%;bottom:3.2rem;transform:translateX(-50%);z-index:70;background:rgba(0,0,0,.8);padding:.6rem 1.2rem;border-radius:.8rem;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}
+#count{position:absolute;inset:0;z-index:45;display:none;place-items:center;font-size:14rem;font-weight:800;background:rgba(0,0,0,.55);color:var(--amber)}#count.on{display:grid}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-.5rem)}75%{transform:translateX(.5rem)}}
+/* panou profesor */
+#tp{position:absolute;top:0;right:0;bottom:0;width:27rem;max-width:100%;z-index:80;background:rgba(10,18,14,.97);border-left:1px solid var(--bd);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;font-size:.92rem}
+#tp.on{transform:none}
+#tp header{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;border-bottom:1px solid var(--bd);font-weight:800}
+.tabs{display:flex;border-bottom:1px solid var(--bd)}.tabs button{flex:1;padding:.55rem .2rem;font-weight:700;opacity:.65;border-bottom:3px solid transparent}.tabs button.on{opacity:1;border-color:var(--amber)}
+.tbody{flex:1;overflow:auto;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.7rem}
+.tbody h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.tbody .box{background:var(--glass);border:1px solid var(--bd);border-radius:.7rem;padding:.6rem .7rem}
+.tbody textarea,.tbody input[type=text],.tbody select{width:100%;padding:.45rem .6rem;border-radius:.5rem;border:1px solid var(--bd);background:rgba(255,255,255,.07);color:var(--light)}
+.tbody textarea{min-height:4.2rem;resize:vertical}
+.tbody .r2{display:flex;gap:.4rem;flex-wrap:wrap}.tbody .r2 .btn{padding:.4rem .7rem;font-size:.85rem;box-shadow:none}
+.clock{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}.ahead{color:var(--mint)}.behind{color:var(--red)}
+table.sc{width:100%;border-collapse:collapse;font-size:.85rem}table.sc th,table.sc td{padding:.25rem .15rem;text-align:center;border-bottom:1px solid var(--bd)}
+table.sc input[type=number]{width:2.6rem;padding:.2rem;border-radius:.3rem;border:1px solid var(--bd);background:rgba(255,255,255,.07);color:var(--light);text-align:center}
+table.sc input.nm{width:5.4rem;text-align:left}
+#ov{position:absolute;inset:0;z-index:55;display:none;background:rgba(8,16,12,.94);padding:2rem;overflow:auto}#ov.on{display:block}
+.fam{perspective:900px;cursor:pointer;min-height:7.5rem}.fam .in{position:relative;width:100%;height:100%;min-height:7.5rem;transition:transform .6s;transform-style:preserve-3d}.fam.open .in{transform:rotateY(180deg)}
+.fam .f,.fam .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:1rem;display:flex;align-items:center;justify-content:center;padding:.6rem;text-align:center}
+.fam .f{background:linear-gradient(135deg,var(--green),#1f4d38);font-size:1.5rem;font-weight:800;border:1px solid var(--bd)}
+.fam .b{background:var(--light);color:var(--ink);transform:rotateY(180deg);flex-wrap:wrap;gap:.3rem .9rem;font-size:1.15rem;font-weight:700}
+.light-dot{width:6rem;height:6rem;border-radius:50%;cursor:pointer;opacity:.4;border:.3rem solid transparent;transition:all .3s}.light-dot.on{opacity:1;border-color:#fff;box-shadow:0 0 2.5rem currentColor;transform:scale(1.12)}
+.conf{position:fixed;top:-2rem;z-index:90;font-size:1.4rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* acasă */
+.hw{max-width:56rem;width:100%;margin:0 auto}
+.stopbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.stopbtn{display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:2rem;background:var(--glass);border:1px solid var(--bd);font-weight:700;font-size:.9rem}
+.stopbtn.cur{background:var(--amber);color:#2a1d00}.stopbtn.done{background:rgba(127,211,168,.25);border-color:var(--mint)}.stopbtn.lock{opacity:.4;cursor:not-allowed}
+.item{margin-bottom:1rem}.item .q{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+.item .pts{float:right;font-size:.8rem;background:rgba(0,0,0,.3);border-radius:1rem;padding:.1rem .6rem}
+.fld{display:inline-flex;flex-direction:column;gap:.15rem;margin:.25rem .6rem .35rem 0;vertical-align:top}
+.fld label{font-size:.78rem;opacity:.8}
+.fld input[type=text],.fld input[type=number]{width:9.5rem;padding:.5rem .7rem;border-radius:.6rem;border:2px solid var(--bd);background:rgba(0,0,0,.25);color:var(--light);font-size:1.1rem}
+.fld.ok input,.fld.ok .ch{border-color:var(--mint);background:rgba(127,211,168,.18)}.fld.bad input,.fld.bad .ch{border-color:var(--red)}
+.fld.rev input{border-color:var(--amber)}
+.fld .msg{font-size:.78rem;max-width:12rem;color:#ffd4cb}
+.chs{display:flex;flex-wrap:wrap;gap:.4rem}.ch{padding:.45rem .9rem;border-radius:.7rem;border:2px solid var(--bd);background:rgba(0,0,0,.2);font-size:1.05rem;cursor:pointer;user-select:none}
+.ch.sel{border-color:var(--amber);background:rgba(242,179,61,.2)}.ch.right{border-color:var(--mint)}.ch.wrong{border-color:var(--red)}
+.ordl{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-top:.3rem}.ordl .ch b{color:var(--amber);margin-right:.3rem}
+.sol{margin-top:.6rem;padding:.6rem .9rem;border-left:.3rem solid var(--mint);background:rgba(127,211,168,.12);border-radius:.5rem;font-size:1rem}
+.hintb{margin-top:.5rem;padding:.5rem .8rem;border-left:.3rem solid var(--amber);background:rgba(242,179,61,.12);border-radius:.5rem;font-size:.98rem}
+.coins{font-weight:800;color:var(--amber)}
+.field-in{width:100%;padding:.6rem .8rem;border-radius:.7rem;border:2px solid var(--bd);background:rgba(0,0,0,.25);color:var(--light);font-size:1.1rem;margin:.3rem 0 .8rem}
+.field-in.err{border-color:var(--red)}
+.medal{font-size:7rem}.bar{height:1rem;border-radius:1rem;background:rgba(255,255,255,.15);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--amber));transition:width .8s}
+@media(max-width:820px){html{font-size:15px}#stage{padding:.8rem 1rem}.mission{grid-template-columns:1fr}.side{flex-direction:row;justify-content:center}.arrive{grid-template-columns:1fr;text-align:center}.scene-emoji{font-size:5rem}h1{font-size:2.2rem}.grid4{grid-template-columns:1fr 1fr}.pp{display:none}.brand small{display:none}.stn{width:7rem}.stn .em{font-size:2rem}ul.two{grid-template-columns:1fr}}
+@media print{#tp,.hud,.foot{display:none}}
+
+</style>
+</head>
+<body>
+<div id="app" class="tp">
+ <div class="decor" id="decor"></div>
+ <div class="hud" id="hud"></div>
+ <main id="stage"></main>
+ <div class="foot" id="foot" style="display:none"><span id="fclock">Ora: 0:00 / 45</span><div class="tl" id="tl"></div><div class="nav"><button id="prev" title="←">◀</button><button id="nextb" title="→ / Space">▶</button></div></div>
+ <div id="travel"></div><div id="msg"></div><div id="freeze"></div><div id="count"></div><div id="ov"></div><div id="toast"></div>
+ <aside id="tp"></aside>
+</div>
+<script>
+/* ===== CONȚINUT: lecția „Un oraș, patru stații” (cl. a VI-a D) — RO + RU ===== */
+const CONFIG = {
+  SCRIPT_URL: '',          // adresa Web App din Google Apps Script (vezi README)
+  PIN: '2026',             // codul regimului de profesor (schimbă-l!)
+  CLASA: 'a VI-a D',       // clasa implicită în câmpul „Clasa”
+  TITLE: 'Un oraș, patru stații'
+};
+
+// {a/b} sau {w a/b} => fracție afișată vertical
+const M = s => String(s).replace(/\{(?:(\d+) )?(\d+)\/(\d+)\}/g,
+  (m, w, a, b) => `<span class="fr">${w ? `<b class="wh">${w}</b>` : ''}<span class="fc"><i>${a}</i><i>${b}</i></span></span>`);
+
+const STATIONS = [
+ { n:1, emoji:'🏬', cls:'t1',
+   name:{ro:'Detectivul reducerilor', ru:'Детектив скидок'},
+   place:{ro:'Magazinul', ru:'Магазин'},
+   sit:{ro:'Vrei să cumperi o pereche de căști, al cărui preț inițial este de <b>250 lei</b>. Trei magazine afișează oferta în moduri diferite:<ul><li>Magazinul „Alfa”: „Plătești doar {7/10} din preț”</li><li>Magazinul „Beta”: „Prețul scade cu 0,35 din valoarea inițială”</li><li>Magazinul „Gama”: „Reducere de {1/5} din preț”</li></ul>',
+        ru:'Ты хочешь купить наушники, первоначальная цена которых <b>250 леев</b>. Три магазина показывают предложение по-разному:<ul><li>Магазин «Альфа»: «Платишь только {7/10} цены»</li><li>Магазин «Бета»: «Цена снижается на 0,35 от первоначальной стоимости»</li><li>Магазин «Гамма»: «Скидка {1/5} от цены»</li></ul>'},
+   l1:{ro:'Scrie reducerea (partea din preț care se scade) oferită de fiecare magazin sub formă de fracție ireductibilă și de număr zecimal.',
+       ru:'Запиши скидку (часть цены, которую вычитают) каждого магазина в виде несократимой дроби и десятичного числа.'},
+   l2:{ro:'1) Ordonează ofertele de la cea mai avantajoasă la cea mai puțin avantajoasă pentru cumpărător.<br>2) Calculează prețul final al căștilor în fiecare magazin.',
+       ru:'1) Расположи предложения от самого выгодного до наименее выгодного для покупателя.<br>2) Вычисли конечную цену наушников в каждом магазине.'},
+   l3:{ro:'Magazinul „Delta” scrie: „Plătești 0,6 din preț”. Este mai avantajos decât oricare dintre primele trei? Argumentează.',
+       ru:'Магазин «Дельта» пишет: «Платишь 0,6 цены». Он выгоднее каждого из первых трёх? Объясни.'},
+   steps:{ro:['Scrie pentru fiecare magazin cât se <b>scade</b> din preț (nu cât plătești).','Transformă toate reducerile în număr zecimal, ca să le poți compara.','Ordonează reducerile: cea mai mare reducere = oferta cea mai avantajoasă.','Preț final = preț inițial − reducerea · preț inițial (sau fracția plătită · preț inițial).','Verifică: clasamentul după reducere coincide cu cel după prețul final?'],
+          ru:['Запиши для каждого магазина, сколько <b>вычитается</b> из цены (а не сколько платишь).','Преврати все скидки в десятичные числа, чтобы их сравнить.','Расположи скидки: большая скидка = самое выгодное предложение.','Конечная цена = начальная цена − скидка · начальная цена (или доля, которую платишь · начальная цена).','Проверь: совпадает ли порядок по скидке с порядком по конечной цене?']},
+   rem:{ro:'<b>Atenție!</b> „Plătești {7/10} din preț” spune cât <b>plătești</b>, nu cât se scade. Reducerea = 1 − {7/10}. Compară numerele scrise în aceeași formă (de exemplu, zecimală).',
+        ru:'<b>Внимание!</b> «Платишь {7/10} цены» говорит о том, сколько ты <b>платишь</b>, а не сколько вычитается. Скидка = 1 − {7/10}. Сравнивай числа, записанные в одной форме (например, десятичной).'},
+   fast:{ro:'Câți lei economisești cumpărând căștile de la „Beta” în loc de „Gama”?', ru:'Сколько леев ты сэкономишь, купив наушники в «Бета», а не в «Гамма»?'},
+   k1:{ro:'Alfa: 1 − {7/10} = {3/10} = 0,3 &nbsp;·&nbsp; Beta: 0,35 = {7/20} &nbsp;·&nbsp; Gama: {1/5} = 0,2',
+       ru:'Альфа: 1 − {7/10} = {3/10} = 0,3 &nbsp;·&nbsp; Бета: 0,35 = {7/20} &nbsp;·&nbsp; Гамма: {1/5} = 0,2'},
+   k2:{ro:'Ordinea (după reducere): <b>Beta</b> (0,35) &gt; <b>Alfa</b> (0,3) &gt; <b>Gama</b> (0,2).<br>Prețuri: Alfa {7/10} · 250 = <b>175 lei</b>; Beta 250 − 0,35 · 250 = <b>162,5 lei</b>; Gama 250 − 250 : 5 = <b>200 lei</b>.',
+       ru:'Порядок (по скидке): <b>Бета</b> (0,35) &gt; <b>Альфа</b> (0,3) &gt; <b>Гамма</b> (0,2).<br>Цены: Альфа {7/10} · 250 = <b>175 леев</b>; Бета 250 − 0,35 · 250 = <b>162,5 леев</b>; Гамма 250 − 250 : 5 = <b>200 леев</b>.'},
+   k3:{ro:'Delta: 0,6 · 250 = <b>150 lei</b> (reducere 1 − 0,6 = 0,4 = {2/5}). <b>Da</b>: 0,4 &gt; 0,35 și 150 &lt; 162,5.',
+       ru:'Дельта: 0,6 · 250 = <b>150 леев</b> (скидка 1 − 0,6 = 0,4 = {2/5}). <b>Да</b>: 0,4 &gt; 0,35 и 150 &lt; 162,5.'},
+   kb:{ro:'200 − 162,5 = <b>37,5 lei</b>.', ru:'200 − 162,5 = <b>37,5 леев</b>.'},
+   q:{ro:'De ce „plătești {7/10} din preț” nu înseamnă reducere de {7/10}? Cum alegi forma în care compari ofertele?', ru:'Почему «платишь {7/10} цены» не значит «скидка {7/10}»? Как выбрать форму для сравнения предложений?'}
+ },
+ { n:2, emoji:'🍳', cls:'t2',
+   name:{ro:'Rețeta bunicii', ru:'Бабушкин рецепт'},
+   place:{ro:'Bucătăria', ru:'Кухня'},
+   sit:{ro:'Bunica pregătește plăcinte, dar în rețetă cantitățile sunt exprimate prin fracții, iar cântarul și vasul gradat indică doar numere zecimale. Ajut-o pe bunica să afle ce cantitate exactă trebuie să cântărească din fiecare ingredient.',
+        ru:'Бабушка готовит пирожки, но в рецепте количества выражены дробями, а весы и мерный стакан показывают только десятичные числа. Помоги бабушке узнать, сколько точно нужно взвесить каждого ингредиента.'},
+   l1:{ro:'Scrie sub formă de număr zecimal: a) {3/4} l de lapte; b) {1 1/4} kg de făină; c) {1/8} kg de zahăr.',
+       ru:'Запиши в виде десятичного числа: а) {3/4} л молока; б) {1 1/4} кг муки; в) {1/8} кг сахара.'},
+   l2:{ro:'Cântarul electronic arată doar numere zecimale. Scrie ca fracție ireductibilă sau ca număr mixt: a) 0,6 l de apă; b) 2,5 kg de cartofi; c) 1,125 kg de brânză.',
+       ru:'Электронные весы показывают только десятичные числа. Запиши в виде несократимой дроби или смешанного числа: а) 0,6 л воды; б) 2,5 кг картофеля; в) 1,125 кг сыра.'},
+   l3:{ro:'Fără a efectua împărțirea, decide care dintre fracțiile {3/16}, {7/12} și {9/40} se pot scrie ca număr zecimal finit. Explică (descompune numitorul în factori primi) și scrie numerele în formă zecimală.',
+       ru:'Не выполняя деления, определи, какие из дробей {3/16}, {7/12} и {9/40} можно записать в виде конечной десятичной дроби. Объясни (разложи знаменатель на простые множители) и запиши числа в десятичной форме.'},
+   steps:{ro:['Citește scrierea dată: fracție, număr mixt sau zecimal.','Zecimal → fracție: scrie la numitor 10, 100 sau 1000 și simplifică.','Fracție → zecimal: amplifică numitorul până la 10, 100, 1000 sau împarte numărătorul la numitor.','Verifică prin transformarea inversă a rezultatului.','La nivelul 3, descompune numitorul în factori primi înainte de a calcula.'],
+          ru:['Прочитай заданную запись: дробь, смешанное число или десятичное число.','Десятичное → дробь: запиши в знаменателе 10, 100 или 1000 и сократи.','Дробь → десятичное: расширь знаменатель до 10, 100, 1000 или раздели числитель на знаменатель.','Проверь обратным преобразованием.','На уровне 3 разложи знаменатель на простые множители до вычислений.']},
+   rem:{ro:'<b>Reține!</b> 3,16 = 3 {16/100} = 3 {4/25} = {79/25}. O fracție ireductibilă se scrie ca zecimal finit dacă numitorul conține doar factorii primi <b>2</b> și <b>5</b>.',
+        ru:'<b>Запомни!</b> 3,16 = 3 {16/100} = 3 {4/25} = {79/25}. Несократимая дробь записывается конечным десятичным числом, если знаменатель содержит только простые множители <b>2</b> и <b>5</b>.'},
+   fast:{ro:'Scrie 0,32 ca fracție ireductibilă și {7/25} ca număr zecimal.', ru:'Запиши 0,32 в виде несократимой дроби, а {7/25} — в виде десятичного числа.'},
+   k1:{ro:'a) {3/4} = 0,75 l &nbsp;·&nbsp; b) {1 1/4} = 1,25 kg &nbsp;·&nbsp; c) {1/8} = 0,125 kg', ru:'а) {3/4} = 0,75 л &nbsp;·&nbsp; б) {1 1/4} = 1,25 кг &nbsp;·&nbsp; в) {1/8} = 0,125 кг'},
+   k2:{ro:'a) 0,6 = {6/10} = {3/5} l &nbsp;·&nbsp; b) 2,5 = 2 {1/2} = {5/2} kg &nbsp;·&nbsp; c) 1,125 = 1 {125/1000} = 1 {1/8} = {9/8} kg',
+       ru:'а) 0,6 = {6/10} = {3/5} л &nbsp;·&nbsp; б) 2,5 = 2 {1/2} = {5/2} кг &nbsp;·&nbsp; в) 1,125 = 1 {125/1000} = 1 {1/8} = {9/8} кг'},
+   k3:{ro:'{3/16} — numitorul 16 = 2⁴ ⇒ finit, <b>0,1875</b> &nbsp;·&nbsp; {7/12} — 12 = 2² · 3 (apare 3) ⇒ <b>nu</b> &nbsp;·&nbsp; {9/40} — 40 = 2³ · 5 ⇒ finit, <b>0,225</b>',
+       ru:'{3/16} — знаменатель 16 = 2⁴ ⇒ конечная, <b>0,1875</b> &nbsp;·&nbsp; {7/12} — 12 = 2² · 3 (есть 3) ⇒ <b>нет</b> &nbsp;·&nbsp; {9/40} — 40 = 2³ · 5 ⇒ конечная, <b>0,225</b>'},
+   kb:{ro:'0,32 = {32/100} = <b>{8/25}</b>; {7/25} = {28/100} = <b>0,28</b>.', ru:'0,32 = {32/100} = <b>{8/25}</b>; {7/25} = {28/100} = <b>0,28</b>.'},
+   q:{ro:'Cum afli, fără împărțire, dacă {7/12} se poate scrie ca zecimal finit?', ru:'Как узнать без деления, можно ли записать {7/12} конечной десятичной дробью?'}
+ },
+ { n:3, emoji:'⏱️', cls:'t3',
+   name:{ro:'Timpul meu', ru:'Моё время'},
+   place:{ro:'Ceasul și sportul', ru:'Часы и спорт'},
+   sit:{ro:'Antrenorul, profesorul și aplicațiile de pe telefon exprimă durata activităților în ore, dar în moduri diferite (fracții ordinare, numere zecimale sau ore și minute). Pentru a-ți organiza corect programul, trebuie să înțelegi și să compari toate aceste forme de scriere a timpului.',
+        ru:'Тренер, учитель и приложения в телефоне выражают продолжительность занятий в часах, но по-разному (обыкновенными дробями, десятичными числами или часами и минутами). Чтобы правильно спланировать день, нужно понимать и сравнивать все эти записи времени.'},
+   l1:{ro:'Completează: 15 min = … h; 30 min = … h; 45 min = … h. Scrie fiecare durată ca fracție ireductibilă și ca zecimal.',
+       ru:'Заполни: 15 мин = … ч; 30 мин = … ч; 45 мин = … ч. Запиши каждую продолжительность в виде несократимой дроби и десятичного числа.'},
+   l2:{ro:'Scrie fiecare durată ca număr mixt și ca zecimal (în ore): a) 1 h 30 min; b) 2 h 15 min; c) 1 h 12 min.',
+       ru:'Запиши каждую продолжительность в виде смешанного числа и десятичного числа (в часах): а) 1 ч 30 мин; б) 2 ч 15 мин; в) 1 ч 12 мин.'},
+   l3:{ro:'Mihai s-a jucat 0,6 h, Ana – {3/5} h, iar Dan – 33 min. Scrie toate duratele în aceeași formă și ordonează elevii de la cel care a jucat mai mult la cel care a jucat mai puțin. Dacă două durate sunt egale, scrie „=”.',
+       ru:'Михай играл 0,6 ч, Ана — {3/5} ч, а Дан — 33 мин. Запиши все продолжительности в одной форме и расположи учеников от того, кто играл дольше всех, до того, кто играл меньше всех. Если две продолжительности равны, запиши «=».'},
+   steps:{ro:['Transformă minutele în ore: x min = x/60 h.','Simplifică fracția obținută.','Pentru forma zecimală, împarte numărătorul la numitor (sau amplifică până la 10, 100, 1000).','Pentru „1 h 12 min” scrie separat orele și fracția: 1 + {12/60}.','Compară duratele după ce le-ai scris în aceeași formă.'],
+          ru:['Переведи минуты в часы: x мин = x/60 ч.','Сократи полученную дробь.','Для десятичной формы раздели числитель на знаменатель (или расширь до 10, 100, 1000).','Для «1 ч 12 мин» запиши отдельно часы и дробь: 1 + {12/60}.','Сравни продолжительности после записи в одной форме.']},
+   rem:{ro:'<b>Reține!</b> 1 h = 60 min, deci x min = x/60 h. Simplifică fracția, apoi împarte numărătorul la numitor pentru forma zecimală.',
+        ru:'<b>Запомни!</b> 1 ч = 60 мин, поэтому x мин = x/60 ч. Сократи дробь, затем раздели числитель на знаменатель для десятичной формы.'},
+   fast:{ro:'Un film durează 1 h 21 min. Scrie durata în ore ca număr mixt și ca zecimal.', ru:'Фильм длится 1 ч 21 мин. Запиши продолжительность в часах в виде смешанного числа и десятичного числа.'},
+   k1:{ro:'15 min = {15/60} = {1/4} h = 0,25 h &nbsp;·&nbsp; 30 min = {1/2} h = 0,5 h &nbsp;·&nbsp; 45 min = {3/4} h = 0,75 h',
+       ru:'15 мин = {15/60} = {1/4} ч = 0,25 ч &nbsp;·&nbsp; 30 мин = {1/2} ч = 0,5 ч &nbsp;·&nbsp; 45 мин = {3/4} ч = 0,75 ч'},
+   k2:{ro:'a) 1 h 30 min = 1 {1/2} h = 1,5 h &nbsp;·&nbsp; b) 2 h 15 min = 2 {1/4} h = 2,25 h &nbsp;·&nbsp; c) 12 min = {12/60} = {1/5} h ⇒ 1 {1/5} h = 1,2 h',
+       ru:'а) 1 ч 30 мин = 1 {1/2} ч = 1,5 ч &nbsp;·&nbsp; б) 2 ч 15 мин = 2 {1/4} ч = 2,25 ч &nbsp;·&nbsp; в) 12 мин = {12/60} = {1/5} ч ⇒ 1 {1/5} ч = 1,2 ч'},
+   k3:{ro:'Dan: 33 min = {33/60} = {11/20} h = 0,55 h &nbsp;·&nbsp; Ana: {3/5} h = 0,6 h &nbsp;·&nbsp; Mihai: 0,6 h.<br><b>Mihai = Ana (0,6 h = 36 min) &gt; Dan (0,55 h)</b>',
+       ru:'Дан: 33 мин = {33/60} = {11/20} ч = 0,55 ч &nbsp;·&nbsp; Ана: {3/5} ч = 0,6 ч &nbsp;·&nbsp; Михай: 0,6 ч.<br><b>Михай = Ана (0,6 ч = 36 мин) &gt; Дан (0,55 ч)</b>'},
+   kb:{ro:'21 min = {21/60} = {7/20} h ⇒ 1 h 21 min = <b>1 {7/20} h = 1,35 h</b>.', ru:'21 мин = {21/60} = {7/20} ч ⇒ 1 ч 21 мин = <b>1 {7/20} ч = 1,35 ч</b>.'},
+   q:{ro:'De ce 1,5 h = 1 h 30 min, și nu 1 h 50 min?', ru:'Почему 1,5 ч = 1 ч 30 мин, а не 1 ч 50 мин?'}
+ },
+ { n:4, emoji:'🌳', cls:'t4',
+   name:{ro:'Cursa animalelor', ru:'Гонка животных'},
+   place:{ro:'Parcul natural', ru:'Природный парк'},
+   sit:{ro:'În timpul unor observații realizate într-un parc natural, cercetătorii au cronometrat deplasarea a patru vietăți:<ul class="two"><li>🦆 Rața – 54 km în 3 ore</li><li>🐿️ Veverița – 90 m în 20 secunde</li><li>🐌 Melcul – 9 m în 5 minute</li><li>🕊️ Porumbelul – 9 km în 10 minute</li></ul>Ajută-i pe cercetători să prelucreze datele, transformând unitățile de măsură și calculând viteza fiecărei vietăți.',
+        ru:'Во время наблюдений в природном парке исследователи засекли движение четырёх существ:<ul class="two"><li>🦆 Утка — 54 км за 3 часа</li><li>🐿️ Белка — 90 м за 20 секунд</li><li>🐌 Улитка — 9 м за 5 минут</li><li>🕊️ Голубь — 9 км за 10 минут</li></ul>Помоги исследователям обработать данные, переведя единицы измерения и вычислив скорость каждого существа.'},
+   l1:{ro:'1) Rața parcurge 54 km în 3 h. Scrie viteza ca număr zecimal (km/h).<br>2) Veverița parcurge 90 m în 20 s. Scrie viteza ca fracție ireductibilă și ca zecimal (m/s).',
+       ru:'1) Утка проходит 54 км за 3 ч. Запиши скорость десятичным числом (км/ч).<br>2) Белка пробегает 90 м за 20 с. Запиши скорость несократимой дробью и десятичным числом (м/с).'},
+   l2:{ro:'1) Melcul parcurge 9 m în 5 min. Scrie viteza în m/min ca fracție și ca zecimal.<br>2) Porumbelul zboară 9 km în 10 min. Câți km parcurge în 60 min? Scrie viteza în km/h.',
+       ru:'1) Улитка проползает 9 м за 5 мин. Запиши скорость в м/мин дробью и десятичным числом.<br>2) Голубь пролетает 9 км за 10 мин. Сколько км он пролетит за 60 мин? Запиши скорость в км/ч.'},
+   l3:{ro:'Ordonează cele patru animale de la cel mai rapid la cel mai lent. Transformă toate vitezele în aceeași unitate (m/s).',
+       ru:'Расположи четырёх животных от самого быстрого до самого медленного. Переведи все скорости в одну единицу (м/с).'},
+   steps:{ro:['Scrie viteza ca fracție: viteza = distanța / timpul (de ex. 50 km / 4 h).','Transformă în unitatea cerută: 1 km = 1000 m; 1 h = 60 min = 3600 s.','Pentru forma zecimală, împarte numărătorul la numitor.','Pentru comparare, adu toate vitezele la aceeași unitate (m/s).','Verifică: viteza · timpul = distanța?'],
+          ru:['Запиши скорость дробью: скорость = расстояние / время (например, 50 км / 4 ч).','Переведи в нужную единицу: 1 км = 1000 м; 1 ч = 60 мин = 3600 с.','Для десятичной формы раздели числитель на знаменатель.','Для сравнения приведи все скорости к одной единице (м/с).','Проверь: скорость · время = расстояние?']},
+   rem:{ro:'<b>Reține!</b> Viteza = distanța : timpul. Pentru a compara, folosim aceeași unitate: <b>1 m/s = 3,6 km/h</b>.',
+        ru:'<b>Запомни!</b> Скорость = расстояние : время. Для сравнения используем одну и ту же единицу: <b>1 м/с = 3,6 км/ч</b>.'},
+   fast:{ro:'În cât timp ar parcurge rața 45 km? Scrie timpul ca zecimal în ore și apoi în ore și minute.', ru:'За сколько времени утка пройдёт 45 км? Запиши время десятичным числом в часах, затем в часах и минутах.'},
+   k1:{ro:'1) Rață: 54 : 3 = <b>18 km/h</b> &nbsp;·&nbsp; 2) Veveriță: {90/20} = {9/2} = <b>4,5 m/s</b>', ru:'1) Утка: 54 : 3 = <b>18 км/ч</b> &nbsp;·&nbsp; 2) Белка: {90/20} = {9/2} = <b>4,5 м/с</b>'},
+   k2:{ro:'1) Melc: {9/5} m/min = <b>1,8 m/min</b> &nbsp;·&nbsp; 2) Porumbel: 6 · 9 = 54 km în 60 min ⇒ <b>54 km/h</b>', ru:'1) Улитка: {9/5} м/мин = <b>1,8 м/мин</b> &nbsp;·&nbsp; 2) Голубь: 6 · 9 = 54 км за 60 мин ⇒ <b>54 км/ч</b>'},
+   k3:{ro:'În m/s: rață 18 : 3,6 = 5 · veveriță 4,5 · melc 1,8 : 60 = 0,03 · porumbel 54 : 3,6 = 15.<br><b>Porumbel (15) &gt; rață (5) &gt; veveriță (4,5) &gt; melc (0,03)</b>',
+       ru:'В м/с: утка 18 : 3,6 = 5 · белка 4,5 · улитка 1,8 : 60 = 0,03 · голубь 54 : 3,6 = 15.<br><b>Голубь (15) &gt; утка (5) &gt; белка (4,5) &gt; улитка (0,03)</b>'},
+   kb:{ro:'45 : 18 = <b>2,5 h = 2 h 30 min</b>.', ru:'45 : 18 = <b>2,5 ч = 2 ч 30 мин</b>.'},
+   q:{ro:'De ce trebuie aduse vitezele la aceeași unitate înainte de comparare?', ru:'Почему скорости нужно привести к одной единице перед сравнением?'}
+ }
+];
+
+const FAMILIES = [
+ ['{3/4}','{6/8}','0,75','45 de minute dintr-o oră'],
+ ['1 {1/2}'.replace('1 {1/2}','{1 1/2}'),'{3/2}','1,5','un kilogram și jumătate de mere'],
+ ['{1/5}','{2/10}','0,2','12 minute dintr-o oră'],
+ ['{2 1/4}','{9/4}','2,25','două ore și un sfert'],
+ ['{7/10}','{14/20}','0,7','42 de minute dintr-o oră'],
+ ['{1 3/5}','{8/5}','1,6','un litru și 600 de mililitri de suc'],
+ ['{1/8}','{2/16}','0,125','125 de grame dintr-un kilogram'],
+ ['{2 1/2}','{5/2}','2,5','{10/4}','doi litri și jumătate de apă']
+];
+const FAMILIES_RU = [
+ ['{3/4}','{6/8}','0,75','45 минут из часа'],
+ ['{1 1/2}','{3/2}','1,5','полтора килограмма яблок'],
+ ['{1/5}','{2/10}','0,2','12 минут из часа'],
+ ['{2 1/4}','{9/4}','2,25','два с четвертью часа'],
+ ['{7/10}','{14/20}','0,7','42 минуты из часа'],
+ ['{1 3/5}','{8/5}','1,6','литр и 600 миллилитров сока'],
+ ['{1/8}','{2/16}','0,125','125 граммов из килограмма'],
+ ['{2 1/2}','{5/2}','2,5','{10/4}','два с половиной литра воды']
+];
+
+const PASS = {
+  t1:{ro:'Completează tabelul: fracție, număr mixt, număr zecimal.', ru:'Заполни таблицу: дробь, смешанное число, десятичное число.'},
+  t1tab:[['{9/4}','…','…'],['…','{1 3/5}','…'],['…','…','2,375']],
+  t2:{ro:'Un tricou costă 120 lei. Magazinul „X”: „Plătești {3/4} din preț”, iar magazinul „Y”: „Reducere de 0,2 din preț”. Scrie reducerea magazinului „X” ca zecimal și stabilește unde este mai avantajos; calculează prețul final în ambele.',
+      ru:'Футболка стоит 120 леев. Магазин «X»: «Платишь {3/4} цены», магазин «Y»: «Скидка 0,2 от цены». Запиши скидку магазина «X» десятичным числом, определи, где выгоднее, и вычисли конечную цену в обоих.'},
+  t3:{ro:'Mihai a scris {7/8} = 0,78. Dacă este greșit, scrie forma corectă și explică greșeala.', ru:'Михай записал {7/8} = 0,78. Если это неверно, запиши правильную форму и объясни ошибку.'},
+  tb:{ro:'Scrie 2,125 ca număr mixt și ca fracție improprie.', ru:'Запиши 2,125 в виде смешанного числа и неправильной дроби.'},
+  key:{
+   ro:['{9/4} = {2 1/4} = 2,25 &nbsp;·&nbsp; {8/5} = {1 3/5} = 1,6 &nbsp;·&nbsp; 2,375 = 2 {3/8} = {19/8}',
+       'Reducerea lui „X” = 1 − {3/4} = {1/4} = 0,25 &gt; 0,2. „X”: {3/4} · 120 = <b>90 lei</b>; „Y”: 120 − 0,2 · 120 = <b>96 lei</b> ⇒ mai avantajos <b>„X”</b>.',
+       '<b>Greșit.</b> 7 : 8 = <b>0,875</b> (nu 0,78).',
+       '2,125 = 2 {125/1000} = <b>2 {1/8} = {17/8}</b>'],
+   ru:['{9/4} = {2 1/4} = 2,25 &nbsp;·&nbsp; {8/5} = {1 3/5} = 1,6 &nbsp;·&nbsp; 2,375 = 2 {3/8} = {19/8}',
+       'Скидка «X» = 1 − {3/4} = {1/4} = 0,25 &gt; 0,2. «X»: {3/4} · 120 = <b>90 леев</b>; «Y»: 120 − 0,2 · 120 = <b>96 леев</b> ⇒ выгоднее <b>«X»</b>.',
+       '<b>Неверно.</b> 7 : 8 = <b>0,875</b> (а не 0,78).',
+       '2,125 = 2 {125/1000} = <b>2 {1/8} = {17/8}</b>']
+  }
+};
+
+/* ===== TEMA ACASĂ: „Numerele din viața mea” — 6 stopuri, 18 p + bonus ===== */
+const LB = {
+  irr:{ro:'fracție ireductibilă', ru:'несократимая дробь'}, dec:{ro:'zecimal', ru:'десятичное'},
+  mix:{ro:'număr mixt', ru:'смешанное число'}, irrmix:{ro:'fracție ireductibilă sau număr mixt', ru:'несократимая дробь или смешанное число'},
+  lei:{ro:'lei', ru:'леев'}, price:{ro:'preț final', ru:'конечная цена'}, red:{ro:'reducere', ru:'скидка'},
+  min:{ro:'minute', ru:'минуты'}, h:{ro:'ore', ru:'часы'}, ms:{ro:'m/s', ru:'м/с'},
+  intr:{ro:'Care este intrusul?', ru:'Какое число лишнее?'}, fix:{ro:'Cum trebuie modificat?', ru:'Как его нужно изменить?'},
+  ord:{ro:'Atinge în ordine (primul = cel mai avantajos)', ru:'Нажимай по порядку (первый = самый выгодный)'},
+  ordT:{ro:'Atinge în ordine (primul = cel mai mult)', ru:'Нажимай по порядку (первый = больше всех)'},
+  ordV:{ro:'Atinge în ordine (primul = cea mai mare viteză)', ru:'Нажимай по порядку (первый = самая большая скорость)'}
+};
+const N = (a) => ({ro:a, ru:a}); // etichete identice în ambele limbi
+
+// field: {t:'val'|'pick'|'multi'|'order'|'dur', ...}
+const HW = [
+ { n:1, emoji:'🏬', cls:'t1', name:{ro:'Magazinul', ru:'Магазин'},
+   intro:{ro:'Un rucsac costă <b>320 lei</b>. Trei magazine afișează oferta în moduri diferite: „Alfa” – „Plătești doar {5/8} din preț”; „Beta” – „Prețul scade cu 0,35 din valoarea inițială”; „Gama” – „Reducere de {3/10} din preț”.',
+          ru:'Рюкзак стоит <b>320 леев</b>. Три магазина показывают предложение по-разному: «Альфа» — «Платишь только {5/8} цены»; «Бета» — «Цена снижается на 0,35 от первоначальной стоимости»; «Гамма» — «Скидка {3/10} от цены».'},
+   items:[
+    { id:'1a', pts:1, q:{ro:'Scrie reducerea fiecărui magazin ca fracție ireductibilă și ca număr zecimal.', ru:'Запиши скидку каждого магазина в виде несократимой дроби и десятичного числа.'},
+      hint:{ro:'Alfa plătești {5/8}, deci reducerea este 1 − {5/8}.', ru:'В «Альфа» платишь {5/8}, значит скидка равна 1 − {5/8}.'},
+      f:[{t:'val',lab:['Alfa',LB.irr],ans:'3/8',form:'irr'},{t:'val',lab:['Alfa',LB.dec],ans:'0.375',form:'dec'},
+         {t:'val',lab:['Beta',LB.irr],ans:'7/20',form:'irr'},{t:'val',lab:['Beta',LB.dec],ans:'0.35',form:'dec'},
+         {t:'val',lab:['Gama',LB.irr],ans:'3/10',form:'irr'},{t:'val',lab:['Gama',LB.dec],ans:'0.3',form:'dec'}],
+      sol:{ro:'Alfa: 1 − {5/8} = {3/8} = 0,375 · Beta: 0,35 = {7/20} · Gama: {3/10} = 0,3', ru:'Альфа: 1 − {5/8} = {3/8} = 0,375 · Бета: 0,35 = {7/20} · Гамма: {3/10} = 0,3'} },
+    { id:'1b', pts:1, q:{ro:'Ordonează ofertele de la cea mai avantajoasă la cea mai puțin avantajoasă.', ru:'Расположи предложения от самого выгодного до наименее выгодного.'},
+      hint:{ro:'Cea mai mare reducere = oferta cea mai avantajoasă.', ru:'Большая скидка = самое выгодное предложение.'},
+      f:[{t:'order',lab:[LB.ord],opts:['Alfa','Beta','Gama'],ans:[0,1,2]}],
+      sol:{ro:'Alfa (0,375) &gt; Beta (0,35) &gt; Gama (0,3).', ru:'Альфа (0,375) &gt; Бета (0,35) &gt; Гамма (0,3).'} },
+    { id:'1c', pts:1, q:{ro:'Calculează prețul final al rucsacului în fiecare magazin.', ru:'Вычисли конечную цену рюкзака в каждом магазине.'},
+      hint:{ro:'Alfa: {5/8} · 320. Pentru Beta și Gama scazi reducerea · 320 din 320.', ru:'Альфа: {5/8} · 320. Для Бета и Гамма вычти скидку · 320 из 320.'},
+      f:[{t:'val',lab:['Alfa',LB.price,LB.lei],ans:'200',form:'any'},{t:'val',lab:['Beta',LB.price,LB.lei],ans:'208',form:'any'},{t:'val',lab:['Gama',LB.price,LB.lei],ans:'224',form:'any'}],
+      sol:{ro:'Alfa: {5/8} · 320 = 200 lei · Beta: 320 − 0,35 · 320 = 208 lei · Gama: 320 − 0,3 · 320 = 224 lei. Clasamentul după preț coincide cu cel după reducere.', ru:'Альфа: {5/8} · 320 = 200 леев · Бета: 320 − 0,35 · 320 = 208 леев · Гамма: 320 − 0,3 · 320 = 224 леев. Порядок по цене совпадает с порядком по скидке.'} }
+   ]},
+ { n:2, emoji:'🍳', cls:'t2', name:{ro:'Rețeta', ru:'Рецепт'},
+   intro:{ro:'Bunica a lăsat o rețetă nouă, dar cantitățile sunt scrise în forme diferite. Ajut-o!', ru:'Бабушка оставила новый рецепт, но количества записаны в разных формах. Помоги ей!'},
+   items:[
+    { id:'2a', pts:1, q:{ro:'Scrie ca număr zecimal: {5/8} kg de făină; 1 {7/20} kg de brânză.', ru:'Запиши десятичным числом: {5/8} кг муки; 1 {7/20} кг сыра.'},
+      hint:{ro:'Amplifică numitorul până la 1000 (8 · 125) sau până la 100 (20 · 5).', ru:'Расширь знаменатель до 1000 (8 · 125) или до 100 (20 · 5).'},
+      f:[{t:'val',lab:[N('{5/8} kg'),LB.dec],ans:'0.625',form:'dec'},{t:'val',lab:[N('1 {7/20} kg'),LB.dec],ans:'1.35',form:'dec'}],
+      sol:{ro:'{5/8} = {625/1000} = 0,625 kg · 1 {7/20} = 1 {35/100} = 1,35 kg', ru:'{5/8} = {625/1000} = 0,625 кг · 1 {7/20} = 1 {35/100} = 1,35 кг'} },
+    { id:'2b', pts:1, q:{ro:'Scrie ca fracție ireductibilă sau ca număr mixt: 2,4 l de lapte; 0,375 kg de unt.', ru:'Запиши несократимой дробью или смешанным числом: 2,4 л молока; 0,375 кг масла.'},
+      hint:{ro:'2,4 = {24/10}; 0,375 = {375/1000}. Simplifică.', ru:'2,4 = {24/10}; 0,375 = {375/1000}. Сократи.'},
+      f:[{t:'val',lab:[N('2,4 l'),LB.irrmix],ans:'12/5',form:'irrmix'},{t:'val',lab:[N('0,375 kg'),LB.irr],ans:'3/8',form:'irr'}],
+      sol:{ro:'2,4 = {24/10} = {12/5} = 2 {2/5} l · 0,375 = {375/1000} = {3/8} kg', ru:'2,4 = {24/10} = {12/5} = 2 {2/5} л · 0,375 = {375/1000} = {3/8} кг'} },
+    { id:'2c', pts:1, q:{ro:'Fără a efectua împărțirea, bifează fracțiile care se scriu ca zecimal finit, apoi scrie-le în formă zecimală.', ru:'Не выполняя деления, отметь дроби, которые записываются конечной десятичной дробью, затем запиши их десятичными.'},
+      hint:{ro:'Simplifică întâi (6/15), apoi descompune numitorul în factori primi: doar 2 și 5?', ru:'Сначала сократи (6/15), затем разложи знаменатель на простые множители: только 2 и 5?'},
+      f:[{t:'multi',lab:[N('')],opts:['{11/40}','{7/15}','{6/15}','{5/12}'],ans:[0,2]},
+         {t:'val',lab:[N('{11/40}'),LB.dec],ans:'0.275',form:'dec'},{t:'val',lab:[N('{6/15}'),LB.dec],ans:'0.4',form:'dec'}],
+      sol:{ro:'{11/40} — 40 = 2³ · 5 ⇒ 0,275 · {7/15} — 15 = 3 · 5 ⇒ nu · {6/15} = {2/5} ⇒ 0,4 · {5/12} — 12 = 2² · 3 ⇒ nu.', ru:'{11/40} — 40 = 2³ · 5 ⇒ 0,275 · {7/15} — 15 = 3 · 5 ⇒ нет · {6/15} = {2/5} ⇒ 0,4 · {5/12} — 12 = 2² · 3 ⇒ нет.'} }
+   ]},
+ { n:3, emoji:'⏱️', cls:'t3', name:{ro:'Timpul', ru:'Время'},
+   intro:{ro:'Duratele apar în aplicații în ore, fracții, zecimale sau ore și minute. Pune-le în ordine!', ru:'Продолжительность в приложениях указывается в часах, дробях, десятичных числах или часах и минутах. Наведи порядок!'},
+   items:[
+    { id:'3a', pts:1, q:{ro:'Scrie în ore: 42 min (fracție ireductibilă și zecimal); 1 h 42 min și 2 h 6 min (număr mixt și zecimal).', ru:'Запиши в часах: 42 мин (несократимая дробь и десятичное); 1 ч 42 мин и 2 ч 6 мин (смешанное число и десятичное).'},
+      hint:{ro:'x min = {x/60} h. De exemplu 42 min = {42/60} h.'.replace('{x/60}','x/60'), ru:'x мин = x/60 ч. Например, 42 мин = {42/60} ч.'},
+      f:[{t:'val',lab:[N('42 min'),LB.irr],ans:'7/10',form:'irr'},{t:'val',lab:[N('42 min'),LB.dec],ans:'0.7',form:'dec'},
+         {t:'val',lab:[N('1 h 42 min'),LB.mix],ans:'1 7/10',form:'mixed'},{t:'val',lab:[N('1 h 42 min'),LB.dec],ans:'1.7',form:'dec'},
+         {t:'val',lab:[N('2 h 6 min'),LB.mix],ans:'2 1/10',form:'mixed'},{t:'val',lab:[N('2 h 6 min'),LB.dec],ans:'2.1',form:'dec'}],
+      sol:{ro:'42 min = {42/60} = {7/10} h = 0,7 h · 1 h 42 min = 1 {7/10} h = 1,7 h · 6 min = {1/10} h ⇒ 2 {1/10} h = 2,1 h', ru:'42 мин = {42/60} = {7/10} ч = 0,7 ч · 1 ч 42 мин = 1 {7/10} ч = 1,7 ч · 6 мин = {1/10} ч ⇒ 2 {1/10} ч = 2,1 ч'} },
+    { id:'3b', pts:2, q:{ro:'Ana a vorbit la telefon 0,75 h, Dan – {2/3} h, iar Maria – 42 min. Scrie duratele în minute, apoi ordonează copiii de la cel care a vorbit mai mult la cel care a vorbit mai puțin.', ru:'Ана говорила по телефону 0,75 ч, Дан — {2/3} ч, а Мария — 42 мин. Запиши продолжительности в минутах, затем расположи детей от того, кто говорил дольше, до того, кто говорил меньше.'},
+      hint:{ro:'0,75 h = 0,75 · 60 min; {2/3} h = {2/3} · 60 min.', ru:'0,75 ч = 0,75 · 60 мин; {2/3} ч = {2/3} · 60 мин.'},
+      f:[{t:'val',lab:[N('Ana'),LB.min],ans:'45',form:'any'},{t:'val',lab:[N('Dan'),LB.min],ans:'40',form:'any'},{t:'val',lab:[N('Maria'),LB.min],ans:'42',form:'any'},
+         {t:'order',lab:[LB.ordT],opts:['Ana','Dan','Maria'],ans:[0,2,1]}],
+      sol:{ro:'Ana 0,75 h = 45 min · Dan {2/3} h = 40 min · Maria 42 min ⇒ Ana &gt; Maria &gt; Dan.', ru:'Ана 0,75 ч = 45 мин · Дан {2/3} ч = 40 мин · Мария 42 мин ⇒ Ана &gt; Мария &gt; Дан.'} }
+   ]},
+ { n:4, emoji:'🚲', cls:'t4', name:{ro:'Viteza', ru:'Скорость'},
+   intro:{ro:'Un biciclist parcurge <b>36 km în 2 h</b>, o testoasă – <b>3 m în 2 min</b>, iar un pieton – <b>2,7 km în 30 min</b>.', ru:'Велосипедист проезжает <b>36 км за 2 ч</b>, черепаха — <b>3 м за 2 мин</b>, а пешеход — <b>2,7 км за 30 мин</b>.'},
+   items:[
+    { id:'4a', pts:1, q:{ro:'Calculează viteza fiecăruia și scrie-o în m/s (1 m/s = 3,6 km/h).', ru:'Вычисли скорость каждого и запиши её в м/с (1 м/с = 3,6 км/ч).'},
+      hint:{ro:'Biciclist: 36 : 2 = 18 km/h; apoi 18 : 3,6. Testoasă: m/min → împarte la 60. Pieton: 2,7 km în 30 min ⇒ ? km în 60 min.', ru:'Велосипедист: 36 : 2 = 18 км/ч; затем 18 : 3,6. Черепаха: м/мин → раздели на 60. Пешеход: 2,7 км за 30 мин ⇒ сколько км за 60 мин?'},
+      f:[{t:'val',lab:[N('🚲'),LB.ms],ans:'5',form:'any'},{t:'val',lab:[N('🐢'),LB.ms],ans:'0.025',form:'any'},{t:'val',lab:[N('🚶'),LB.ms],ans:'1.5',form:'any'}],
+      sol:{ro:'🚲 36 : 2 = 18 km/h = 18 : 3,6 = 5 m/s · 🐢 3 : 2 = 1,5 m/min = 1,5 : 60 = 0,025 m/s · 🚶 5,4 km/h = 5,4 : 3,6 = 1,5 m/s', ru:'🚲 36 : 2 = 18 км/ч = 18 : 3,6 = 5 м/с · 🐢 3 : 2 = 1,5 м/мин = 1,5 : 60 = 0,025 м/с · 🚶 5,4 км/ч = 5,4 : 3,6 = 1,5 м/с'} },
+    { id:'4b', pts:1, q:{ro:'Ordonează vitezele de la cea mai mare la cea mai mică.', ru:'Расположи скорости от самой большой до самой малой.'},
+      hint:{ro:'Compară 5; 0,025 și 1,5 (toate în m/s).', ru:'Сравни 5; 0,025 и 1,5 (все в м/с).'},
+      f:[{t:'order',lab:[LB.ordV],opts:['🚲 biciclist','🐢 testoasă','🚶 pieton'],optsRu:['🚲 велосипедист','🐢 черепаха','🚶 пешеход'],ans:[0,2,1]}],
+      sol:{ro:'5 m/s &gt; 1,5 m/s &gt; 0,025 m/s: biciclistul &gt; pietonul &gt; testoasa.', ru:'5 м/с &gt; 1,5 м/с &gt; 0,025 м/с: велосипедист &gt; пешеход &gt; черепаха.'} },
+    { id:'4c', pts:1, q:{ro:'În cât timp parcurge biciclistul 45 km? Scrie timpul ca zecimal (ore) și apoi în ore și minute.', ru:'За сколько времени велосипедист проедет 45 км? Запиши время десятичным числом (часы), затем в часах и минутах.'},
+      hint:{ro:'Timp = distanța : viteza = 45 : 18. Partea zecimală 0,5 h = ? min.', ru:'Время = расстояние : скорость = 45 : 18. Дробная часть 0,5 ч = ? мин.'},
+      f:[{t:'val',lab:[LB.h,LB.dec],ans:'2.5',form:'dec'},{t:'dur',lab:[N('')],ans:[2,30]}],
+      sol:{ro:'45 : 18 = 2,5 h = 2 h 30 min (0,5 h = 30 min).', ru:'45 : 18 = 2,5 ч = 2 ч 30 мин (0,5 ч = 30 мин).'} }
+   ]},
+ { n:5, emoji:'🕵️', cls:'t5', name:{ro:'Intrusul', ru:'Лишнее число'},
+   intro:{ro:'În fiecare familie un număr nu aparține familiei. Alege-l și spune cum trebuie modificat.', ru:'В каждой семье одно число лишнее. Выбери его и скажи, как его нужно изменить.'},
+   items:[
+    { id:'5a', pts:1, q:{ro:'Familia: {5/8}, 0,625, {10/16}, 0,58', ru:'Семья: {5/8}, 0,625, {10/16}, 0,58'},
+      hint:{ro:'Transformă {5/8} în zecimal: 5 : 8.', ru:'Преврати {5/8} в десятичное: 5 : 8.'},
+      f:[{t:'pick',lab:[LB.intr],opts:['{5/8}','0,625','{10/16}','0,58'],ans:3},{t:'val',lab:[LB.fix,LB.dec],ans:'0.625',form:'dec'}],
+      sol:{ro:'Intrus 0,58 → 0,625 ({5/8} = {10/16} = {625/1000} = 0,625).', ru:'Лишнее 0,58 → 0,625 ({5/8} = {10/16} = {625/1000} = 0,625).'} },
+    { id:'5b', pts:1, q:{ro:'Familia: 1 {3/4}, {7/4}, 1,75, 1,34', ru:'Семья: 1 {3/4}, {7/4}, 1,75, 1,34'},
+      hint:{ro:'1 {3/4} = (1 · 4 + 3)/4.', ru:'1 {3/4} = (1 · 4 + 3)/4.'},
+      f:[{t:'pick',lab:[LB.intr],opts:['1 {3/4}','{7/4}','1,75','1,34'],ans:3},{t:'val',lab:[LB.fix,LB.dec],ans:'1.75',form:'dec'}],
+      sol:{ro:'Intrus 1,34 → 1,75 (1 {3/4} = {7/4} = 1,75).', ru:'Лишнее 1,34 → 1,75 (1 {3/4} = {7/4} = 1,75).'} },
+    { id:'5c', pts:1, q:{ro:'Familia: {4/5}, 0,8, {8/10}, „45 de minute dintr-o oră”', ru:'Семья: {4/5}, 0,8, {8/10}, «45 минут из часа»'},
+      hint:{ro:'Cât minute dintr-o oră înseamnă 0,8 h? 0,8 · 60.', ru:'Сколько минут из часа составляют 0,8 ч? 0,8 · 60.'},
+      f:[{t:'pick',lab:[LB.intr],opts:['{4/5}','0,8','{8/10}',{ro:'45 de minute',ru:'45 минут'}],ans:3},{t:'val',lab:[LB.fix,LB.min],ans:'48',form:'any'}],
+      sol:{ro:'Intrus: 45 de minute → 48 de minute ({48/60} = {4/5} = 0,8 = {8/10}).', ru:'Лишнее: 45 минут → 48 минут ({48/60} = {4/5} = 0,8 = {8/10}).'} }
+   ]},
+ { n:6, emoji:'⚖️', cls:'t6', name:{ro:'Adevărat sau fals?', ru:'Верно или неверно?'},
+   intro:{ro:'Ultima stație: judecă afirmațiile, caută greșeli și folosește modulul.', ru:'Последняя станция: оценивай утверждения, ищи ошибки и используй модуль.'},
+   items:[
+    { id:'6a', pts:1, q:{ro:'„Orice fracție cu numitorul par se scrie ca număr zecimal finit.” Este afirmația adevărată? Alege un contraexemplu.', ru:'«Любая дробь с чётным знаменателем записывается конечным десятичным числом.» Верно ли утверждение? Выбери контрпример.'},
+      hint:{ro:'Caută o fracție cu numitor par care conține și factorul 3.', ru:'Найди дробь с чётным знаменателем, содержащим и множитель 3.'},
+      f:[{t:'pick',lab:[N('')],opts:[{ro:'Adevărat',ru:'Верно'},{ro:'Fals',ru:'Неверно'}],ans:1},{t:'pick',lab:[{ro:'Contraexemplu',ru:'Контрпример'}],opts:['{1/6}','{3/8}','{7/20}','{9/16}'],ans:0}],
+      sol:{ro:'Fals. Contraexemplu {1/6}: 6 = 2 · 3 conține factorul 3, deci nu se scrie ca zecimal finit.', ru:'Неверно. Контрпример {1/6}: 6 = 2 · 3 содержит множитель 3, значит конечной десятичной дробью не записывается.'} },
+    { id:'6b', pts:1, q:{ro:'Radu a scris 3 {1/2} = {4/2}. Găsește greșeala: scrie corect numărul 3 {1/2} ca fracție improprie.', ru:'Раду записал 3 {1/2} = {4/2}. Найди ошибку: запиши число 3 {1/2} правильно в виде неправильной дроби.'},
+      hint:{ro:'(3 · 2 + 1) / 2.', ru:'(3 · 2 + 1) / 2.'},
+      f:[{t:'val',lab:[N('3 {1/2} ='),LB.irr],ans:'7/2',form:'frac'}],
+      sol:{ro:'3 {1/2} = (3 · 2 + 1)/2 = {7/2} = 3,5 (nu {4/2} = 2).', ru:'3 {1/2} = (3 · 2 + 1)/2 = {7/2} = 3,5 (а не {4/2} = 2).'} },
+    { id:'6c', pts:1, q:{ro:'Calculează |−{3/4}| și scrie rezultatul ca zecimal; compară |−0,6| cu {3/5}.', ru:'Вычисли |−{3/4}| и запиши результат десятичным числом; сравни |−0,6| и {3/5}.'},
+      hint:{ro:'Modulul unui număr negativ este opusul lui: |−a| = a.', ru:'Модуль отрицательного числа равен противоположному: |−a| = a.'},
+      f:[{t:'val',lab:[N('|−{3/4}|'),LB.dec],ans:'0.75',form:'dec'},{t:'pick',lab:[N('|−0,6| … {3/5}')],opts:['<','=','>'],ans:1}],
+      sol:{ro:'|−{3/4}| = {3/4} = 0,75 · |−0,6| = 0,6 = {3/5}, deci sunt egale.', ru:'|−{3/4}| = {3/4} = 0,75 · |−0,6| = 0,6 = {3/5}, значит они равны.'} }
+   ]}
+];
+const HW_TOTAL = 18;
+
+(function(){'use strict';
+/* ================= util / stare ================= */
+const qs=new URLSearchParams(location.search);
+let LANG=qs.get('lang')||ld0('ctr_lang','ro'); if(!['ro','ru'].includes(LANG))LANG='ro';
+function ld0(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+const X=(a,b)=>LANG==='ru'?b:a;
+const L=o=>o==null?'':(typeof o==='string'?o:(o[LANG]||o.ro));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const app=$('#app'),stage=$('#stage');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const fmt=sec=>pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60));
+const getUrl=()=>ld0('ctr_url','')||qs.get('s')||CONFIG.SCRIPT_URL||'';
+if(qs.get('s'))try{localStorage.setItem('ctr_url',qs.get('s'))}catch(e){}
+let MODE=qs.get('mod')||null; // 'clasa' | 'acasa'
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* ================= sunet (WebAudio, fără fișiere) ================= */
+let AC=null;const SND={on:ld('ctr_snd',true),vol:ld('ctr_vol',.6)};
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,v,t0,f2){if(!SND.on)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,(v||.2)*SND.vol),t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,v,t0,fc){if(!SND.on)return;const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+(t0||0);f.type='lowpass';f.frequency.value=fc||800;g.gain.value=(v||.2)*SND.vol;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)}
+const S_={click(){tone(540,.06,'triangle',.12)},tick(){tone(900,.05,'square',.07)},
+ ding(){tone(784,.15,'sine',.25);tone(1175,.32,'sine',.22,.1)},wrong(){tone(200,.28,'sawtooth',.16,0,110)},
+ alarm(){[0,.28,.56].forEach(x=>tone(988,.2,'square',.2,x))},
+ stamp(){noise(.14,.6,0,300);tone(110,.3,'square',.3,0,55);tone(660,.2,'triangle',.14,.13)},
+ fanfare(){[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.22,i*.13));tone(1047,.7,'triangle',.22,.55);tone(1319,.7,'triangle',.18,.55)},
+ whistle(){tone(622,.9,'sine',.2,0,640);tone(784,.9,'sine',.16,0,800);tone(311,.9,'triangle',.08)},
+ chug(sec){for(let i=0;i<sec*4;i++){noise(.1,.22,i*.25,500)}},
+ arrive(){tone(660,.4,'sine',.2);tone(523,.6,'sine',.2,.35)},
+ go(){tone(500,.15,'square',.15)},start(){tone(880,.35,'square',.18)}};
+const snd=n=>{try{S_[n]&&S_[n]()}catch(e){}};
+function confetti(n){const em=['🎉','⭐','🎊','✨','🚂','🏅'];for(let i=0;i<(n||50);i++){const e=document.createElement('div');e.className='conf';e.textContent=em[i%em.length];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*2.5)+'s';e.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}}
+
+/* ================= parsare răspunsuri ================= */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function parseAns(raw){let s=String(raw).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');if(!s)return null;let m;
+ if(m=s.match(/^(\d+) (\d+)\/(\d+)$/)){const w=+m[1],a=+m[2],b=+m[3];if(!b)return null;return{kind:'mixed',a,b,v:w+a/b,reduced:gcd(a,b)===1,proper:a<b}}
+ if(m=s.match(/^(\d+)\/(\d+)$/)){const a=+m[1],b=+m[2];if(!b)return null;return{kind:'frac',a,b,v:a/b,reduced:gcd(a,b)===1}}
+ if(/^\d+\.\d+$/.test(s))return{kind:'dec',v:parseFloat(s)};
+ if(/^\d+$/.test(s))return{kind:'int',v:parseFloat(s)};return null}
+function gradeVal(f,raw){const p=parseAns(raw),a=parseAns(f.ans);
+ if(!p)return{ok:false,msg:X('Scrie un număr (ex.: 0,75 sau 3/4 sau 1 1/2).','Запиши число (напр.: 0,75 или 3/4 или 1 1/2).')};
+ if(Math.abs(p.v-a.v)>1e-9)return{ok:false,msg:X('Încă nu. Verifică calculul.','Пока нет. Проверь вычисление.')};
+ const simp={ok:false,msg:X('Valoarea e bună, dar fracția se mai simplifică.','Значение верное, но дробь ещё сокращается.')};
+ switch(f.form){
+  case 'dec':if(p.kind==='dec'||p.kind==='int')return{ok:true};return{ok:false,msg:X('Valoarea e bună; scrie-o ca număr zecimal.','Значение верное; запиши десятичным числом.')};
+  case 'irr':if(p.kind==='frac')return p.reduced?{ok:true}:simp;return{ok:false,msg:X('Valoarea e bună; scrie-o ca fracție ireductibilă (a/b).','Значение верное; запиши несократимой дробью (a/b).')};
+  case 'irrmix':if(p.kind==='frac')return p.reduced?{ok:true}:simp;if(p.kind==='mixed')return(p.reduced&&p.proper)?{ok:true}:simp;return{ok:false,msg:X('Valoarea e bună; scrie fracție ireductibilă sau număr mixt.','Значение верное; запиши несократимую дробь или смешанное число.')};
+  case 'mixed':if(p.kind==='mixed')return(p.reduced&&p.proper)?{ok:true}:simp;return{ok:false,msg:X('Valoarea e bună; scrie-o ca număr mixt (ex.: 1 7/10).','Значение верное; запиши смешанным числом (напр.: 1 7/10).')};
+  case 'frac':if(p.kind==='frac')return{ok:true};return{ok:false,msg:X('Valoarea e bună; scrie-o ca fracție (a/b).','Значение верное; запиши дробью (a/b).')};
+  default:return{ok:true}}}
+function showVal(a){const m=String(a).match(/^(\d+) (\d+)\/(\d+)$/);if(m)return M(`{${m[1]} ${m[2]}/${m[3]}}`);if(/^\d+\/\d+$/.test(a))return M(`{${a}}`);return String(a).replace('.',',')}
+
+/* ================= trimitere în Google Sheets ================= */
+async function sendSheet(payload){const url=getUrl();if(!url)return{ok:false,reason:'nourl'};if(navigator.onLine===false)return{ok:false,reason:'net'};
+ try{const r=await fetch(url,{method:'POST',body:JSON.stringify(payload)});let j=null;try{j=await r.json()}catch(e){}return{ok:j?!!j.ok:true,unconfirmed:!j,j}}
+ catch(e){try{await fetch(url,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});return{ok:true,unconfirmed:true}}catch(e2){return{ok:false,reason:'net'}}}}
+
+/* ================= HUD comun ================= */
+function decor(){const d=$('#decor');d.innerHTML='';for(let i=0;i<5;i++){const c=document.createElement('div');c.className='cloud';c.textContent='☁️';c.style.top=(6+i*14)+'%';c.style.animationDuration=(60+i*17)+'s';c.style.animationDelay=(-i*13)+'s';d.appendChild(c)}d.insertAdjacentHTML('beforeend','<div class="skyline"></div>')}
+function drawHud(where){
+ const st=CS.stamps||[];
+ $('#hud').innerHTML=`<div class="brand">🚂 ${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}<small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))}</small></div>
+ <div class="where">${where||''}</div>
+ ${MODE==='clasa'?`<div class="pp">${[1,2,3,4].map(n=>`<span class="st ${st[n-1]?'on':''}">${st[n-1]?'✔':n}</span>`).join('')}<span class="st ${st[4]?'on':''}">${st[4]?'✔':'🛂'}</span></div>`:''}
+ <button class="ib ${SND.on?'':'on'}" data-act="snd" title="${X('Sunet','Звук')}">${SND.on?'🔊':'🔇'}</button>
+ <button class="langb" data-act="lang">${LANG==='ro'?'RU':'RO'}</button>
+ ${MODE==='clasa'?`<button class="ib" data-act="tp" title="${X('Regim profesor (P)','Режим учителя (P)')}">⚙️</button>`:''}`}
+
+/* ================= landing ================= */
+function landing(){
+ MODE=null;app.className='tp';$('#foot').style.display='none';stage.className='center';drawHud('');
+ stage.innerHTML=`<div style="font-size:6rem">🚂</div><div class="kick">${X('Matematică · clasa a VI-a · numere raționale','Математика · 6 класс · рациональные числа')}</div>
+ <h1>${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</h1>
+ <p class="lead" style="margin:.6rem 0 1.6rem">${X('Călătorie cu pașaport prin numerele raționale','Путешествие с паспортом по рациональным числам')}</p>
+ <div class="row" style="max-width:52rem;width:100%">
+  <button class="card" data-act="mode" data-m="clasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🎬</div><h3>${X('La oră — prezentare','На уроке — презентация')}</h3><p class="dim" style="margin-top:.3rem">${X('Pentru ecranul clasei: cronometre, chei, ștampile, regim de profesor.','Для экрана класса: таймеры, ключи, печати, режим учителя.')}</p></button>
+  <button class="card" data-act="mode" data-m="acasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🏠</div><h3>${X('Acasă — parcurs individual','Дома — индивидуальный маршрут')}</h3><p class="dim" style="margin-top:.3rem">${X('Temă-joc: 6 stații, verificare automată, rezultatul ajunge la profesor.','Игра-задание: 6 станций, автопроверка, результат уходит учителю.')}</p></button>
+ </div>`}
+
+/* ================= MOD CLASĂ ================= */
+const CS=Object.assign({scene:0,stamps:[false,false,false,false,false],teams:null,notes:{},lcStart:null,lcAcc:0,lcRun:false,unlocked:false},ld('ctr_class',{}));
+if(!CS.teams)CS.teams=Array.from({length:8},(_,i)=>({name:X('Echipa ','Команда ')+(i+1),pts:[0,0,0,0],bon:[false,false,false,false]}));
+const saveCS=()=>sv('ctr_class',CS);
+const RV={};let SCN=[];
+const TM={left:0,total:0,run:false,end:0,sec:-1,alarmed:false};
+const C=(o)=>L(o);
+function sceneList(){
+ const a=[];
+ a.push({id:'start',min:1,th:'tp',center:true,t:X('Îmbarcare','Посадка'),r:rStart,n:{ro:'Moment organizator (1 min). Echipele = 2 bănci alăturate; plicurile cu cartonașe sunt deja pe bănci. Apasă → pentru a începe.',ru:'Организационный момент (1 мин). Команды = 2 соседние парты; конверты с карточками уже на партах. Нажми →, чтобы начать.'}});
+ a.push({id:'familia',min:6,th:'tp',timer:360,t:X('Evocare · Familia numărului','Вызов · Семья числа'),r:rFamilia,n:{ro:'Evocare (6 min). Fiecare plic: o familie + 2 cartonașe din alte familii. Perechile care au identificat corect familia primesc 1 plus. Click pe cartonașe = dezvăluie familia corectă.',ru:'Вызов (6 мин). В каждом конверте одна семья + 2 карточки из других семей. Пары, правильно определившие семью, получают 1 плюс. Клик по карточке = показать правильную семью.'}});
+ a.push({id:'harta',min:1,th:'tp',t:X('Harta călătoriei','Карта путешествия'),r:rHarta,n:{ro:'Introducere (1 min): „Vă place să vă plimbați?” Azi ne plimbăm printr-un oraș cu 4 stații; același număr apare în forme diferite.',ru:'Введение (1 мин): «Любите гулять?» Сегодня мы гуляем по городу с 4 станциями; одно и то же число появляется в разных формах.'}});
+ a.push({id:'reguli',min:1,th:'tp',t:X('Regulile jocului','Правила игры'),r:rReguli,n:{ro:'Reguli (1 min): fiecare elev scrie în fișa lui, echipa ajunge la același răspuns. Nu se trece la nivelul următor până nu s-a făcut punctul de control. Monitor, Calculator, Argumentator, Raportor (+ Expert în echipa de 5).',ru:'Правила (1 мин): каждый ученик пишет в своём листе, команда приходит к одному ответу. К следующему уровню не переходим, пока не пройден контрольный пункт. Монитор, Вычислитель, Аргументатор, Докладчик (+ Эксперт в команде из 5).'}});
+ STATIONS.forEach(s=>{
+  a.push({id:'a'+s.n,lvl:s.n,min:.5,th:s.cls,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Sosirea','Прибытие'),r:()=>rArrive(s),n:{ro:'Sosirea (30 s): citește situația cu clasa. Întrebare: „Ce numere apar și în ce forme?”',ru:'Прибытие (30 с): прочитай ситуацию с классом. Вопрос: «Какие числа здесь есть и в каких формах?»'}});
+  a.push({id:'m'+s.n,lvl:s.n,min:5,timer:300,th:s.cls,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Misiunea','Миссия'),r:()=>rMission(s),n:{ro:'Misiunea (5 min): fiecare elev completează fișa stației '+s.n+'; echipa discută. „Indiciu” = pașii de lucru, unul câte unul. La semnal sonor: punctul de control.',ru:'Миссия (5 мин): каждый ученик заполняет лист станции '+s.n+'; команда обсуждает. «Подсказка» = шаги работы по одному. По звуковому сигналу — контрольный пункт.'}});
+  a.push({id:'c'+s.n,lvl:s.n,min:1,th:s.cls,keys:4,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Punct de control','Контрольный пункт'),r:()=>rControl(s),n:{ro:'Punct de control (≈1 min): → dezvăluie cheia pe rând (★, ★★, ★★★, bonus). Echipele își trec punctajul în „Foaia echipei”. Apoi „Aplică ștampila”. Întrebare de argumentare: '+C(s.q),ru:'Контрольный пункт (≈1 мин): → открывает ключ по очереди (★, ★★, ★★★, бонус). Команды записывают баллы в «Лист команды». Затем «Поставить печать». Вопрос на аргументацию: '+C(s.q)}});
+  if(s.n===1)a.push({id:'eroarea',min:0,opt:true,th:'t1',t:X('Discuție (opțional)','Обсуждение (по желанию)'),r:rEroarea,n:{ro:'Opțional (max. 30 s). Dacă ești în urmă, sari peste.',ru:'По желанию (макс. 30 с). Если отстаёшь — пропусти.'}});
+ });
+ a.push({id:'pasaport',min:5,timer:300,th:'tp',t:X('Pașaportul numărului','Паспорт числа'),r:rPasaport,n:{ro:'Reflecție (5 min, individual): biletul de ieșire. Cronometrul pornește automat.',ru:'Рефлексия (5 мин, индивидуально): выходной билет. Таймер стартует автоматически.'}});
+ a.push({id:'cp',min:1.5,th:'tp',keys:4,t:X('Cheia Pașaportului','Ключ к Паспорту'),r:rCheiePas,n:{ro:'Cheie (1,5 min): elevii se autoverifică, dezvăluie pe rând itemii. La final: ștampila Pașaportului.',ru:'Ключ (1,5 мин): ученики сами проверяют, пункты открываются по очереди. В конце — печать Паспорта.'}});
+ a.push({id:'sem',min:1.5,th:'tp',t:X('Autoevaluare „semafor”','Самооценка «светофор»'),r:rSemafor,n:{ro:'Autoevaluare (1,5 min): fiecare elev colorează semaforul în Pașaport și completează „Azi am înțeles că …”. 2–3 răspunsuri frontal.',ru:'Самооценка (1,5 мин): каждый закрашивает светофор в Паспорте и дописывает «Сегодня я понял(а), что …». 2–3 ответа фронтально.'}});
+ a.push({id:'tema',min:1,th:'tp',t:X('Tema pentru acasă','Домашнее задание'),r:rTema,n:{ro:'Temă (1 min): se distribuie fișa tipărită sau elevii folosesc „Acasă — parcurs individual” (cu numele obligatoriu).',ru:'Домашнее задание (1 мин): раздай печатный лист или ученики используют «Дома — индивидуальный маршрут» (имя обязательно).'}});
+ a.push({id:'bil',min:1,th:'tp',center:true,t:X('Bilanț','Итоги'),r:rBilant,n:{ro:'Bilanț (1 min): pașapoarte ștampilate, plusuri acordate. Lecția următoare: compararea numerelor raționale.',ru:'Итоги (1 мин): паспорта проштампованы, плюсы выставлены. Следующий урок: сравнение рациональных чисел.'}});
+ return a}
+const cumMin=i=>SCN.slice(0,i).reduce((s,x)=>s+x.min,0);
+
+const stampBox=(id,label)=>CS.stamps[id]?`<span class="stamp">${label}</span>`:'';
+const bigStamp=(n)=>`<div id="stampArea" style="margin-top:.8rem;display:flex;align-items:center;gap:1rem">${CS.stamps[n]?`<span class="stamp">${X('Ștampila','Печать')} ${n<4?(X('nivelului ','уровня ')+(n+1)):X('Pașaportului','Паспорта')}</span>`:`<button class="btn red" data-act="stamp">🔴 ${X('Aplică ștampila','Поставить печать')} (S)</button>`}</div>`;
+
+function timerBox(){return `<div class="timerbox"><div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="tx" id="rtx">--:--</div></div>
+ <div class="tctl"><button data-act="tm" data-v="toggle" title="T">⏯</button><button data-act="tm" data-v="-60">−1</button><button data-act="tm" data-v="60">+1</button><button data-act="tm" data-v="reset">↺</button></div></div>`}
+
+function rStart(){return `<div style="font-size:7rem">🚂</div><div class="kick">${X('Matematică · clasa '+CONFIG.CLASA+' · 30.11.2026','Математика · класс '+CONFIG.CLASA+' · 30.11.2026')}</div>
+ <h1 style="margin:.3rem 0">${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</h1>
+ <p class="lead">${X('Călătorie cu pașaport prin numerele raționale','Путешествие с паспортом по рациональным числам')}</p>
+ <p class="dim" style="margin:.5rem 0 1.5rem;max-width:40rem">${X('Rezolvarea exercițiilor de scriere a numerelor raționale în diverse forme','Решение упражнений по записи рациональных чисел в разных формах')}</p>
+ <button class="btn" data-act="next">🎫 ${X('Îmbarcare!','Посадка!')}</button>`}
+function rFamilia(){const F=LANG==='ru'?FAMILIES_RU:FAMILIES;
+ return `<div class="kick">${X('Evocare · 6 minute','Вызов · 6 минут')}</div><h2>${X('Familia numărului','Семья числа')}</h2>
+ <div class="row" style="align-items:center;margin-bottom:1rem"><div class="card" style="flex:3 1 24rem"><ol class="steps lead" style="font-size:1.2rem">
+ <li>${X('Pe bancă ai un plic cu cartonașe cu numere raționale.','На парте конверт с карточками с рациональными числами.')}</li>
+ <li>${X('Găsiți cartonașele care reprezintă <b>același număr</b>: aceeași „familie”.','Найдите карточки, обозначающие <b>одно и то же число</b>: одну «семью».')}</li>
+ <li>${X('Două cartonașe nu fac parte din familie: lăsați-le în plic.','Две карточки не из этой семьи: оставьте их в конверте.')}</li>
+ <li>${X('Verificați prin transformări, apoi arătați familia profesorului.','Проверьте преобразованиями, затем покажите семью учителю.')}</li></ol></div>
+ <div style="flex:1 1 12rem;display:flex;justify-content:center">${timerBox()}</div></div>
+ <div class="grid4">${F.map((f,i)=>`<div class="fam ${RV.fam&&RV.fam[i]?'open':''}" data-act="fam" data-i="${i}"><div class="in"><div class="f">${X('Familia','Семья')} ${i+1}</div><div class="b">${f.map(x=>`<span>${M(x)}</span>`).join('')}</div></div></div>`).join('')}</div>`}
+const STP=[[16,76],[38,22],[62,76],[84,22]];
+function rHarta(){const done=CS.stamps.slice(0,4).filter(Boolean).length,tp=STP[Math.min(done,3)];
+ return `<div class="kick">${X('Realizarea sensului · 28 de minute','Осмысление · 28 минут')}</div><h2>${X('Harta călătoriei: patru niveluri','Карта путешествия: четыре уровня')}</h2>
+ <div class="map"><svg viewBox="0 0 1000 420"><path d="M160,320 C250,320 280,92 380,92 C480,92 520,320 620,320 C720,320 760,92 840,92" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="10" stroke-dasharray="4 18" stroke-linecap="round"/></svg>
+ ${STATIONS.map((s,i)=>`<div class="stn" style="left:${STP[i][0]}%;top:${STP[i][1]}%"><span class="em">${s.emoji}</span><b>${s.n}. ${esc(L(s.name))}</b><span>${esc(L(s.place))}</span>${CS.stamps[i]?`<span class="stamp">✔</span>`:''}</div>`).join('')}
+ <div class="train" style="left:${tp[0]}%;top:${tp[1]-8}%">🚂</div></div>
+ <p class="lead" style="text-align:center;margin-top:.4rem">${X('Echipa primește câte o <b>ștampilă</b> la fiecare nivel. La final: <b>Pașaportul numărului</b>.','Команда получает <b>печать</b> на каждом уровне. В конце — <b>Паспорт числа</b>.')}</p>`}
+function rReguli(){const mm=[[1,X('Sosirea','Прибытие'),X('Aflăm unde suntem și ce misiune urmează.','Узнаём, где мы и какая миссия.')],[2,X('Misiunea','Миссия'),X('5 minute: completăm fișa stației.','5 минут: заполняем лист станции.')],[3,X('Punct de control','Контрольный пункт'),X('Verificăm cu cheia de pe ecran.','Проверяем по ключу на экране.')],[4,X('Ștampila','Печать'),X('Trecem punctajul; nivelul următor se deschide.','Записываем баллы; открывается следующий уровень.')]];
+ return `<div class="kick">${X('Regulile jocului','Правила игры')}</div><h2>${X('La fiecare nivel: patru momente','На каждом уровне: четыре момента')}</h2>
+ <div class="grid4">${mm.map(m=>`<div class="card"><div class="big">${m[0]}</div><h3>${m[1]}</h3><p class="dim">${m[2]}</p></div>`).join('')}</div>
+ <div class="row" style="margin-top:1rem"><div class="card"><h3>${X('Punctaj / nivel','Баллы / уровень')}</h3><p class="lead" style="font-size:1.15rem">★ ${X('bază','база')} <b>2 p</b> · ★★ ${X('aplicare','применение')} <b>2 p</b> · ★★★ ${X('provocare','вызов')} <b>1 p</b> · ${X('bonus','бонус')} <b>+1 ${X('plus','плюс')}</b></p><p class="dim" style="margin-top:.3rem">${X('Total echipă: 20 p · 16–20 p: 2 plusuri · 10–15 p: 1 plus · sub 10 p: reluăm la temă','Итого команда: 20 б. · 16–20 б.: 2 плюса · 10–15 б.: 1 плюс · меньше 10 б.: повторяем дома')}</p></div>
+ <div class="card"><h3>${X('Rolurile în echipă','Роли в команде')}</h3><p class="lead" style="font-size:1.15rem">🧐 ${X('Monitor','Монитор')} · 🧮 ${X('Calculator','Вычислитель')} · 💬 ${X('Argumentator','Аргументатор')} · 🎤 ${X('Raportor','Докладчик')}<br><span class="dim">${X('(echipa de 5: + Expert-arbitru)','(команда из 5: + Эксперт-арбитр)')}</span></p></div></div>`}
+function rArrive(s){return `<div class="arrive"><div class="scene-emoji">${s.emoji}</div><div><div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Sosirea în stație','Прибытие на станцию')} · ${esc(L(s.place))}</div><h1 style="font-size:3rem;margin-bottom:.6rem">${esc(L(s.name))}</h1><div class="card sitcard">${M(L(s.sit))}</div></div></div>`}
+function rMission(s){const rs=RV['s'+s.n]||0,steps=L(s.steps),rem=RV['r'+s.n];
+ return `<div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Misiunea','Миссия')} · ${esc(L(s.place))}</div><h2>${s.emoji} ${esc(L(s.name))}</h2>
+ <div class="mission"><div class="tasks">
+ <div class="card" style="font-size:.95rem;line-height:1.4;padding:.6rem 1rem"><b>📋 ${X('Situația','Ситуация')}:</b> ${M(L(s.sit))}</div>
+ <div class="card task"><div class="lvl">★<small>${X('bază · 2 p','база · 2 б.')}</small></div><p>${M(L(s.l1))}</p></div>
+ <div class="card task"><div class="lvl">★★<small>${X('aplicare · 2 p','примен. · 2 б.')}</small></div><p>${M(L(s.l2))}</p></div>
+ <div class="card task"><div class="lvl">★★★<small>${X('provocare · 1 p','вызов · 1 б.')}</small></div><p>${M(L(s.l3))}</p></div>
+ <div class="card task"><div class="lvl" style="color:var(--mint)">+1<small>${X('echipe rapide','быстрые')}</small></div><p>${M(L(s.fast))}</p></div>
+ </div><div class="side">${timerBox()}<div class="r2"><button class="btn sec" data-act="step" data-n="${s.n}">💡 ${X('Indiciu','Подсказка')}${rs?` (${rs}/${steps.length})`:''}</button><button class="btn sec" data-act="rem" data-n="${s.n}">📘 ${X('Reține!','Запомни!')}</button></div>
+ ${rs?`<div class="card stepbox"><b>${X('Pașii de lucru','Шаги работы')}</b><ol class="steps">${steps.slice(0,rs).map(t=>`<li>${M(t)}</li>`).join('')}</ol></div>`:''}
+ ${rem?`<div class="card light" style="font-size:1rem">${M(L(s.rem))}</div>`:''}</div></div>`}
+function keyRows(id,arr,labels){const n=RV[id]||0;return arr.map((t,i)=>`<div class="key ${i<n?'':'hid'}" data-act="rk" data-id="${id}"><div class="lv">${labels[i]}</div><div>${M(t)}</div></div>`).join('')}
+function rControl(s){const labels=['★ · 2 p','★★ · 2 p','★★★ · 1 p',X('Bonus · +1 plus','Бонус · +1 плюс')];const n=RV['c'+s.n]||0;
+ return `<div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Punctul de control','Контрольный пункт')}</div><h2>${s.emoji} ${esc(L(s.name))} — ${X('cheia misiunii','ключ к миссии')}</h2>
+ ${keyRows('c'+s.n,[L(s.k1),L(s.k2),L(s.k3),L(s.kb)],labels)}
+ ${n>=4?`<div class="card" style="margin-top:.5rem"><b>${X('Argumentăm:','Аргументируем:')}</b> ${M(L(s.q))}</div>`:`<p class="dim" style="margin-top:.4rem">${X('Apasă → pentru a dezvălui următorul răspuns','Нажми →, чтобы открыть следующий ответ')} (${n}/4)</p>`}
+ ${bigStamp(s.n-1)}<p class="dim" style="margin-top:.5rem">${X('Echipele trec punctajul în „Foaia echipei”.','Команды записывают баллы в «Лист команды».')}</p>`}
+function rEroarea(){return `<div class="kick">${X('Nivelul 1 · discuție la punctul de control','Уровень 1 · обсуждение')}</div><h2 style="font-size:2.3rem">${M(X('„Plătești {7/10} din preț” nu este „reducere de {7/10}”','«Платишь {7/10} цены» — это не «скидка {7/10}»'))}</h2>
+ <div class="card lead" style="margin-top:1rem">${X('Reducerea','Скидка')} = 1 − ${M('{7/10}')} = <b style="color:var(--mint)">${M('{3/10}')} = 0,3</b><br>${X('Prețul final','Конечная цена')} = ${M('{7/10}')} · 250 = <b style="color:var(--mint)">175 ${X('lei','леев')}</b></div>
+ <p class="lead" style="margin-top:1rem">${M(X('Cum compari ofertele „plătești {7/10}”, „scade cu 0,35” și „reducere de {1/5}”? În ce formă le aduci?','Как сравнить предложения «платишь {7/10}», «скидка 0,35» и «скидка {1/5}»? В какую форму их привести?'))}</p>`}
+function rPasaport(){const P=PASS;return `<div class="kick">${X('Reflecție · 5 minute · individual','Рефлексия · 5 минут · индивидуально')}</div><h2>🛂 ${X('Pașaportul numărului','Паспорт числа')}</h2>
+ <div class="mission"><div class="tasks">
+ <div class="card"><b>1. ${X('Completează tabelul','Заполни таблицу')} (3 p)</b><table style="margin-top:.4rem;border-collapse:collapse;font-size:1.2rem"><tr>${[X('Fracție','Дробь'),X('Număr mixt','Смешанное'),X('Zecimal','Десятичное')].map(h=>`<th style="padding:.3rem 1.2rem;border-bottom:1px solid var(--bd)">${h}</th>`).join('')}</tr>${P.t1tab.map(r=>`<tr>${r.map(c=>`<td style="padding:.3rem 1.2rem;text-align:center">${M(c)}</td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="card"><b>2. (2 p)</b> ${M(L(P.t2))}</div><div class="card"><b>3. (1 p)</b> ${M(L(P.t3))}</div>
+ <div class="card" style="border-style:dashed"><b>${X('Bonus','Бонус')} (+1)</b> ${M(L(P.tb))}</div></div><div class="side">${timerBox()}</div></div>`}
+function rCheiePas(){const labels=['1 · 3 p','2 · 2 p','3 · 1 p',X('Bonus · +1','Бонус · +1')];
+ return `<div class="kick">${X('Pașaportul numărului · punct de control','Паспорт числа · контроль')}</div><h2>${X('Cheia Pașaportului','Ключ к Паспорту')}</h2>${keyRows('cp',L(PASS.key),labels)}${bigStamp(4)}`}
+function rSemafor(){const on=RV.sem;const cols=[['#E0614B',X('Nu încă','Пока нет')],['#F2B33D',X('Aproape','Почти')],['#5CC08F',X('Da, pot','Да, могу')]];
+ return `<div class="kick">${X('Reflecție · 1,5 minute','Рефлексия · 1,5 минуты')}</div><h2>${X('Autoevaluarea „semafor”','Самооценка «светофор»')}</h2>
+ <div class="row" style="justify-content:center;margin:1.4rem 0">${cols.map((c,i)=>`<div style="text-align:center;flex:0 1 12rem"><div class="light-dot ${on===i?'on':''}" data-act="sem" data-i="${i}" style="background:${c[0]};color:${c[0]};margin:0 auto"></div><h3 style="margin-top:.8rem">${c[1]}</h3></div>`).join('')}</div>
+ <p class="lead" style="text-align:center;font-size:2.2rem;font-weight:800">${X('Azi am înțeles că …','Сегодня я понял(а), что …')}</p>`}
+function homeLink(){return location.origin.startsWith('http')?location.origin+location.pathname+'?mod=acasa':'index.html?mod=acasa'}
+function rTema(){return `<div class="kick">${X('Extindere · 1 minut','Расширение · 1 минута')}</div><h2>${X('Tema pentru acasă: Numerele din viața mea','Домашнее задание: Числа из моей жизни')}</h2>
+ <div class="card lead"><ul><li>${X('<b>6 stații</b> (18 p): magazinul, rețeta, timpul, viteza, intrusul, adevărat/fals și modulul.','<b>6 станций</b> (18 б.): магазин, рецепт, время, скорость, лишнее число, верно/неверно и модуль.')}</li>
+ <li>${X('<b>Bonus creativ</b> „Numere din bucătăria mea”: 3 numere din viața ta, fiecare în trei forme.','<b>Творческий бонус</b> «Числа с моей кухни»: 3 числа из твоей жизни, каждое в трёх формах.')}</li>
+ <li>${X('≥ 15 p: 1 plus; bonus: încă 1 plus.','≥ 15 б.: 1 плюс; бонус: ещё 1 плюс.')}</li></ul></div>
+ <div class="card" style="margin-top:1rem"><b>🏠 ${X('Parcurs individual online (numele este obligatoriu):','Индивидуальный маршрут онлайн (имя обязательно):')}</b><p style="font-size:1.3rem;margin-top:.3rem;word-break:break-all;color:var(--amber)">${esc(homeLink())}</p></div>`}
+function rBilant(){return `<div class="kick">${X('Bilanț · 1 minut','Итоги · 1 минута')}</div><p class="statement" style="font-size:2.8rem;font-weight:800;max-width:48rem;line-height:1.2">${X('Pot scrie același număr în mai multe forme, iar asta mă ajută să …','Я могу записать одно число в разных формах, и это помогает мне …')}</p>
+ <p class="lead dim" style="margin:1rem 0 1.2rem">${X('Pașapoarte ștampilate, plusuri acordate. Lecția următoare: compararea numerelor raționale — „Cum alegem cea mai bună ofertă?”','Паспорта проштампованы, плюсы выставлены. Следующий урок: сравнение рациональных чисел — «Как выбрать лучшее предложение?»')}</p>
+ <div class="row" style="justify-content:center;flex:none"><button class="btn" data-act="board">🏆 ${X('Punctajele echipelor','Баллы команд')}</button></div>`}
+
+/* --- randare / navigare --- */
+function curScene(){return SCN[CS.scene]}
+function whereTxt(){const s=curScene();const m=SCN.reduce((a,x)=>a+x.min,0);return `${esc(s.t)} · ${CS.scene+1}/${SCN.length}`}
+function drawFoot(){const el=$('#foot');el.style.display='';const tot=SCN.reduce((a,x)=>a+x.min,0);
+ $('#tl').innerHTML=SCN.filter(x=>x.min>0).map(x=>{const i=SCN.indexOf(x);return `<i class="${i<CS.scene?'done':i===CS.scene?'cur':''}" style="width:${x.min/tot*100}%" title="${esc(x.t)}"></i>`}).join('');
+ $('#fclock').textContent=lcText()}
+function lcElapsed(){return (CS.lcAcc||0)+(CS.lcRun&&CS.lcStart?Date.now()-CS.lcStart:0)}
+function lcText(){const e=lcElapsed()/60000;return X('Ora: ','Урок: ')+Math.floor(e)+':'+pad(Math.floor((e%1)*60))+' / 45'}
+function lcToggle(on){if(on===undefined)on=!CS.lcRun;if(on&&!CS.lcRun){CS.lcStart=Date.now();CS.lcRun=true}else if(!on&&CS.lcRun){CS.lcAcc=lcElapsed();CS.lcRun=false;CS.lcStart=null}saveCS()}
+let LAST=-1;
+function renderScene(){const s=curScene();app.className=s.th;stage.className=s.center?'center':'';stage.innerHTML=s.r();
+ const nt=CS.notes[s.id];if(nt)stage.insertAdjacentHTML('beforeend',`<div class="note">${esc(nt).replace(/\n/g,'<br>')}</div>`);
+ drawHud(whereTxt());drawFoot();drawTimer();if($('#tp').classList.contains('on'))tpRender()}
+function enter(i,fromBack){const prev=curScene(),from=CS.scene;CS.scene=Math.max(0,Math.min(SCN.length-1,i));const s=curScene();saveCS();
+ if(CS.scene>0&&!CS.lcRun&&CS.lcAcc===0){lcToggle(true)}
+ const go=()=>{renderScene();if(s.timer){tmSet(s.timer);if(!fromBack)countdown(()=>tmStart())}else{tmSet(0)}
+  if(s.id==='bil'&&!fromBack){snd('fanfare');confetti(70)}else if(s.id[0]==='a'&&s.id.length===2&&!fromBack){snd('arrive')}else snd('click')};
+ const needTravel=!fromBack&&CS.scene>from&&((s.id[0]==='a'&&s.id.length===2)||s.id==='pasaport');
+ if(needTravel){travel(s,go)}else go()}
+function travel(s,done){const t=$('#travel');const st=STATIONS[s.lvl-1];
+ t.innerHTML=`<h2>${st?X('Spre stația '+st.n+': ','К станции '+st.n+': ')+esc(L(st.name)):X('Spre final: Pașaportul numărului','К финалу: Паспорт числа')}</h2><p class="lead dim">${st?st.emoji+' '+esc(L(st.place)):'🛂'}</p><div class="rail"></div><div class="tr">🚂💨</div>`;
+ t.classList.add('on');BUSY=true;snd('whistle');snd('chug');setTimeout(()=>{t.classList.remove('on');BUSY=false;done()},2700)}
+let BUSY=false;
+function countdown(cb){const c=$('#count');let n=3;BUSY=true;c.classList.add('on');c.textContent=n;snd('go');const iv=setInterval(()=>{n--;if(n>0){c.textContent=n;snd('go')}else{clearInterval(iv);c.textContent=X('Start!','Старт!');snd('start');setTimeout(()=>{c.classList.remove('on');BUSY=false;cb()},500)}},800)}
+let WARN=0;
+function next(){if(BUSY)return;const s=curScene();
+ if(s.keys){const n=RV[s.id]||0;if(n<s.keys){RV[s.id]=n+1;snd('ding');renderScene();return}
+  const si=s.id==='cp'?4:s.lvl-1;if(!CS.stamps[si]){if(Date.now()-WARN>4000){WARN=Date.now();toast(X('Ștampila nu a fost aplicată. Apasă încă o dată → ca să continui.','Печать не поставлена. Нажми → ещё раз, чтобы продолжить.'));const b=$('#stampArea');b&&b.classList.add('shake');setTimeout(()=>b&&b.classList.remove('shake'),500);return}}}
+ if(s.timer&&TM.run&&TM.left>5&&s.id!=='familia'&&Date.now()-WARN>4000){WARN=Date.now();toast(X('Timpul încă nu a expirat. Apasă încă o dată → ca să treci mai departe.','Время ещё не вышло. Нажми → ещё раз, чтобы перейти.'));return}
+ if(CS.scene<SCN.length-1)enter(CS.scene+1)}
+function prev(){if(BUSY)return;if(CS.scene>0)enter(CS.scene-1,true)}
+function stampNow(){const s=curScene();if(!s.keys)return;let si=s.id==='cp'?4:s.lvl-1;if(si==null||isNaN(si)||si<0)return;if(CS.stamps[si])return;CS.stamps[si]=true;saveCS();snd('stamp');renderScene();const el=$('#stampArea .stamp');el&&el.classList.add('pop');if(si===4){setTimeout(()=>{snd('fanfare');confetti(40)},500)}else setTimeout(()=>snd('ding'),400)}
+
+/* --- cronometru --- */
+function tmSet(sec){TM.total=sec;TM.left=sec;TM.run=false;TM.alarmed=false;TM.sec=-1;drawTimer()}
+function tmStart(){if(TM.left<=0)return;TM.run=true;TM.end=Date.now()+TM.left*1000;drawTimer()}
+function tmPause(){if(TM.run){TM.left=Math.max(0,(TM.end-Date.now())/1000);TM.run=false}drawTimer()}
+function tmAdd(d){const was=TM.run;if(was)tmPause();TM.left=Math.max(0,Math.min(TM.total+3600,TM.left+d));if(d>0)TM.total=Math.max(TM.total,TM.left);TM.alarmed=false;if(was)tmStart();else drawTimer()}
+function drawTimer(){const r=$('#ring');if(!r)return;const left=TM.run?Math.max(0,(TM.end-Date.now())/1000):TM.left;
+ $('#rtx').textContent=fmt(Math.ceil(left));const fg=$('#rfg');fg.setAttribute('stroke-dashoffset',(276.46*(1-(TM.total?left/TM.total:0))).toFixed(1));
+ r.classList.toggle('warn',left<=30&&left>10);r.classList.toggle('end',left<=10&&TM.total>0&&(TM.run||left===0))}
+setInterval(()=>{if(MODE!=='clasa')return;const f=$('#fclock');if(f)f.textContent=lcText();if(!TM.run)return;const left=Math.max(0,(TM.end-Date.now())/1000);TM.left=left;drawTimer();
+ const c=Math.ceil(left);if(c<=10&&c>0&&c!==TM.sec){TM.sec=c;snd('tick')}
+ if(left<=0&&!TM.alarmed){TM.alarmed=true;TM.run=false;snd('alarm');const s=curScene();toast(s&&s.id[0]==='m'?X('Timp! Mergem la punctul de control.','Время! Идём на контрольный пункт.'):X('Timpul a expirat!','Время вышло!'))}},250);
+
+/* --- panou profesor --- */
+let TAB='ctl';
+function unlock(){if(CS.unlocked&&sessionStorage.getItem('ctr_pin')==='1')return true;const p=prompt(X('Codul regimului de profesor:','Код режима учителя:'));if(p===null)return false;if(p===CONFIG.PIN){CS.unlocked=true;try{sessionStorage.setItem('ctr_pin','1')}catch(e){}return true}toast(X('Cod greșit','Неверный код'));return false}
+function tpToggle(force){const t=$('#tp');const on=force===undefined?!t.classList.contains('on'):force;if(on&&!unlock())return;t.classList.toggle('on',on);if(on)tpRender()}
+function plusuri(sum){return sum>=16?2:sum>=10?1:0}
+function tpRender(){const s=curScene();const t=$('#tp');
+ const planned=cumMin(CS.scene),el=lcElapsed()/60000,diff=el-planned;
+ const tabs=[['ctl',X('Lecție','Урок')],['team',X('Echipe','Команды')],['msg',X('Mesaje','Сообщения')],['set',X('Setări','Настройки')]];
+ let body='';
+ if(TAB==='ctl'){body=`<div class="box"><h4>${X('Acum','Сейчас')}</h4><b>${esc(s.t)}</b><div class="dim">${X('Planificat','План')}: ${s.min} min · ${X('începe la minutul','начало на минуте')} ${planned.toFixed(1).replace('.',',')}</div></div>
+  <div class="box"><h4>${X('Ceas lecție','Часы урока')}</h4><div class="clock" id="tpclock">${lcText()}</div><div class="${diff>0?'behind':'ahead'}">${diff>.4?X('Întârziere ','Отставание ')+diff.toFixed(1).replace('.',',')+' min':diff<-.4?X('Avans ','Опережение ')+(-diff).toFixed(1).replace('.',',')+' min':X('Conform planului','По плану')}</div>
+  <div class="r2" style="margin-top:.4rem"><button class="btn sec" data-tp="lc">${CS.lcRun?'⏸ '+X('Pauză','Пауза'):'▶ '+X('Pornește','Старт')}</button><button class="btn sec" data-tp="lcreset">↺ ${X('Resetează','Сброс')}</button></div></div>
+  <div class="box"><h4>${X('Cronometru scenă','Таймер сцены')}</h4><div class="r2"><button class="btn sec" data-act="tm" data-v="toggle">⏯</button><button class="btn sec" data-act="tm" data-v="-60">−1 min</button><button class="btn sec" data-act="tm" data-v="60">+1 min</button><button class="btn sec" data-act="tm" data-v="reset">↺</button></div></div>
+  <div class="box"><h4>${X('Notă pentru profesor','Заметка для учителя')}</h4><div>${esc(L(s.n))}</div></div>
+  <div class="box"><h4>${X('Completare pe acest diapozitiv (apare pe ecran)','Дополнение к этому слайду (виден на экране)')}</h4><textarea id="tpnote" placeholder="${X('Indicație sau completare…','Указание или дополнение…')}">${esc(CS.notes[s.id]||'')}</textarea><div class="r2" style="margin-top:.3rem"><button class="btn" data-tp="notesave">${X('Afișează','Показать')}</button><button class="btn sec" data-tp="notedel">${X('Șterge','Удалить')}</button></div></div>
+  <div class="box"><h4>${X('Navigare','Навигация')}</h4><select id="tpjump">${SCN.map((x,i)=>`<option value="${i}" ${i===CS.scene?'selected':''}>${i+1}. ${esc(x.t)}${x.opt?' ('+X('opțional','по желанию')+')':''}</option>`).join('')}</select>
+  <div class="r2" style="margin-top:.4rem"><button class="btn sec" data-tp="revealall">👁 ${X('Arată tot','Показать всё')}</button><button class="btn sec" data-tp="stamp">🔴 ${X('Ștampilă','Печать')}</button><button class="btn sec" data-tp="freeze">⏹ ${X('Ecran negru','Чёрный экран')}</button></div></div>`}
+ else if(TAB==='team'){const T=CS.teams;body=`<div class="box"><h4>${X('Foaia echipelor (stații: max. 5 p / nivel)','Лист команд (станции: макс. 5 б. / уровень)')}</h4><table class="sc"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>Σ</th><th>+</th></tr>${T.map((tm,i)=>{const sum=tm.pts.reduce((a,b)=>a+(+b||0),0);return `<tr><td><input class="nm" type="text" value="${esc(tm.name)}" data-tn="${i}"></td>${tm.pts.map((p,j)=>`<td><input type="number" min="0" max="5" value="${p}" data-tp-pt="${i}-${j}"><br><label title="bonus"><input type="checkbox" data-tp-bn="${i}-${j}" ${tm.bon[j]?'checked':''}>+</label></td>`).join('')}<td><b>${sum}</b></td><td>${plusuri(sum)}${tm.bon.filter(Boolean).length?'+'+tm.bon.filter(Boolean).length:''}</td></tr>`}).join('')}</table><p class="dim" style="margin-top:.4rem">${X('Σ = total pe stații (max. 20). Plusuri: 16–20 → 2; 10–15 → 1; bonus +1 / nivel.','Σ = итого по станциям (макс. 20). Плюсы: 16–20 → 2; 10–15 → 1; бонус +1 / уровень.')}</p></div>
+  <div class="r2"><button class="btn" data-act="board">🏆 ${X('Afișează pe ecran','Показать на экране')}</button><button class="btn green" data-tp="sendteams">📤 ${X('Trimite în Google Sheets','Отправить в Google Sheets')}</button><button class="btn sec" data-tp="resetteams">↺</button></div>`}
+ else if(TAB==='msg'){const pre=[X('Atenție la profesor!','Внимание, учитель!'),X('Mai aveți 1 minut.','Осталась 1 минута.'),X('Verificați calculele!','Проверьте вычисления!'),X('Lucrați în echipă, fiecare scrie în fișa lui.','Работайте в команде, каждый пишет в своём листе.'),X('Rapoartele de echipă: 20 de secunde.','Доклады команд: 20 секунд.')];
+  body=`<div class="box"><h4>${X('Mesaj pentru clasă (banner pe ecran)','Сообщение классу (баннер на экране)')}</h4><textarea id="tpmsg"></textarea><div class="r2" style="margin-top:.3rem"><button class="btn" data-tp="msgshow">📢 ${X('Afișează','Показать')}</button><button class="btn sec" data-tp="msghide">${X('Ascunde','Скрыть')}</button></div></div>
+  <div class="box"><h4>${X('Mesaje rapide','Быстрые сообщения')}</h4><div class="r2">${pre.map((p,i)=>`<button class="btn sec" data-tp="pre" data-i="${i}">${esc(p)}</button>`).join('')}</div></div>`;window._pre=pre}
+ else{body=`<div class="box"><h4>${X('Sunet','Звук')}</h4><div class="r2"><button class="btn sec" data-act="snd">${SND.on?'🔊 ON':'🔇 OFF'}</button><input type="range" min="0" max="1" step=".1" value="${SND.vol}" id="tpvol" style="flex:1"><button class="btn sec" data-tp="testsnd">🔔</button></div></div>
+  <div class="box"><h4>Google Sheets (Apps Script)</h4><input type="text" id="tpurl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(getUrl())}"><div class="r2" style="margin-top:.3rem"><button class="btn sec" data-tp="saveurl">${X('Salvează pe acest dispozitiv','Сохранить на этом устройстве')}</button><button class="btn sec" data-tp="testurl">${X('Testează','Проверить')}</button></div><p class="dim" style="margin-top:.3rem">${X('Pentru elevi, pune adresa în CONFIG.SCRIPT_URL din index.html.','Для учеников впиши адрес в CONFIG.SCRIPT_URL в index.html.')}</p></div>
+  <div class="box"><h4>${X('Link temă acasă','Ссылка на домашнее задание')}</h4><div style="word-break:break-all;color:var(--amber)">${esc(homeLink())}</div></div>
+  <div class="r2"><button class="btn sec" data-tp="home">🏠 ${X('Deschide modul „acasă”','Открыть режим «дома»')}</button><button class="btn red" data-tp="reset">⚠ ${X('Resetează lecția','Сбросить урок')}</button></div>`}
+ t.innerHTML=`<header><span>⚙️ ${X('Regim profesor','Режим учителя')}</span><button class="ib" data-tp="close">✕</button></header><div class="tabs">${tabs.map(x=>`<button class="${TAB===x[0]?'on':''}" data-tp="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="tbody">${body}</div>`}
+async function tpAct(a,e){const s=curScene();
+ switch(a){
+  case 'close':tpToggle(false);break;case 'tab':TAB=e.dataset.v;tpRender();break;
+  case 'lc':lcToggle();tpRender();break;case 'lcreset':CS.lcAcc=0;CS.lcStart=null;CS.lcRun=false;saveCS();tpRender();drawFoot();break;
+  case 'notesave':CS.notes[s.id]=$('#tpnote').value;saveCS();renderScene();break;case 'notedel':delete CS.notes[s.id];saveCS();renderScene();break;
+  case 'revealall':if(s.keys)RV[s.id]=s.keys;if(s.id==='familia'){RV.fam=Array(8).fill(true)}if(s.id[0]==='m'){RV['s'+s.lvl]=99;RV['r'+s.lvl]=1}renderScene();break;
+  case 'stamp':stampNow();break;
+  case 'freeze':{const f=$('#freeze');f.textContent=X('Atenție la profesor','Внимание, учитель');f.classList.add('on');break}
+  case 'msgshow':{const v=$('#tpmsg').value.trim();if(v)showMsg(v);break}case 'msghide':$('#msg').classList.remove('on');break;
+  case 'pre':showMsg(window._pre[+e.dataset.i]);break;
+  case 'testsnd':snd('ding');break;
+  case 'saveurl':try{localStorage.setItem('ctr_url',$('#tpurl').value.trim())}catch(x){}toast(X('Salvat','Сохранено'));break;
+  case 'testurl':{try{localStorage.setItem('ctr_url',$('#tpurl').value.trim())}catch(x){}const r=await sendSheet({tip:'test',ts:new Date().toISOString()});toast(r.ok?(r.unconfirmed?X('Trimis (neconfirmat)','Отправлено (не подтверждено)'):X('Conexiune OK ✔','Соединение OK ✔')):(r.reason==='nourl'?X('Lipsește adresa scriptului','Не указан адрес скрипта'):X('Eroare de rețea','Ошибка сети')));break}
+  case 'sendteams':{const T=CS.teams.map((t,i)=>({nr:i+1,nume:t.name,n1:t.pts[0],n2:t.pts[1],n3:t.pts[2],n4:t.pts[3],total:t.pts.reduce((a,b)=>a+(+b||0),0),bonus:t.bon.filter(Boolean).length,plusuri:plusuri(t.pts.reduce((a,b)=>a+(+b||0),0))+t.bon.filter(Boolean).length}));
+   const r=await sendSheet({tip:'clasa',clasa:CONFIG.CLASA,ts:new Date().toISOString(),echipe:T});toast(r.ok?X('Trimis în Google Sheets ✔','Отправлено в Google Sheets ✔'):(r.reason==='nourl'?X('Lipsește adresa scriptului (Setări)','Не указан адрес скрипта (Настройки)'):X('Eroare de rețea','Ошибка сети')));break}
+  case 'resetteams':if(confirm(X('Resetezi punctajele?','Сбросить баллы?'))){CS.teams.forEach(t=>{t.pts=[0,0,0,0];t.bon=[false,false,false,false]});saveCS();tpRender()}break;
+  case 'home':location.href=location.pathname+'?mod=acasa&lang='+LANG;break;
+  case 'reset':if(confirm(X('Resetezi tot (scena, ștampilele, punctajele, notele)?','Сбросить всё (сцену, печати, баллы, заметки)?'))){try{localStorage.removeItem('ctr_class')}catch(x){}location.reload()}break}}
+function showMsg(t){const m=$('#msg');m.innerHTML=`<small>${X('MESAJ DE LA PROFESOR','СООБЩЕНИЕ УЧИТЕЛЯ')}</small>${esc(t)}`;m.classList.add('on');snd('ding')}
+function board(){const ov=$('#ov');const rows=CS.teams.map(t=>{const sum=t.pts.reduce((a,b)=>a+(+b||0),0),b=t.bon.filter(Boolean).length;return{n:t.name,sum,b,pl:plusuri(sum)+b}}).sort((a,b)=>b.sum-a.sum);
+ ov.innerHTML=`<div style="max-width:52rem;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center"><h2>🏆 ${X('Rezultatele echipelor','Результаты команд')}</h2><button class="ib" data-act="closeov">✕</button></div>
+ ${rows.map((r,i)=>`<div class="key" style="align-items:center"><div class="lv" style="min-width:3rem;font-size:1.6rem">${i<3?['🥇','🥈','🥉'][i]:i+1}</div><div style="flex:1;font-weight:800">${esc(r.n)}</div><div class="bar" style="flex:2"><i style="width:${r.sum/20*100}%"></i></div><div style="min-width:5rem;text-align:right"><b>${r.sum}</b>/20</div><div style="min-width:5rem;text-align:right;color:var(--amber)">+${r.pl} ${X('plus','плюс.')}</div></div>`).join('')}</div>`;ov.classList.add('on');snd('fanfare')}
+
+/* ================= MOD ACASĂ ================= */
+const HS=Object.assign({me:null,stop:0,items:{},bonus:'',t0:null,sent:null,done:false},ld('ctr_hw',{}));
+const saveHS=()=>sv('ctr_hw',HS);
+const RUN={Alfa:'Альфа',Beta:'Бета',Gama:'Гамма',Ana:'Ана',Dan:'Дан',Maria:'Мария'};const nm=s=>LANG==='ru'?String(s).replace(/\b(Alfa|Beta|Gama|Ana|Dan|Maria)\b/g,m=>RUN[m]):s;
+const optT=(f,i)=>{const o=f.opts[i];if(LANG==='ru'&&f.optsRu)return f.optsRu[i];return nm(typeof o==='string'?o:L(o))};
+const labT=a=>a.map(x=>nm(L(x))).filter(Boolean).map(x=>M(x)).join(' · ');
+function itemSt(it){if(!HS.items[it.id])HS.items[it.id]={fs:it.f.map(()=>({tries:0,locked:false,ok:false,val:'',seq:[],sel:[],score:0})),done:false,hints:0,pts:0};return HS.items[it.id]}
+function stopDone(i){return HW[i].items.every(it=>(HS.items[it.id]||{}).done)}
+function totals(){let sc=0,per=[];HW.forEach(s=>{let p=0;s.items.forEach(it=>{const st=HS.items[it.id];if(st)p+=st.pts});per.push(Math.round(p*100)/100);sc+=p});return{sc:Math.round(sc*100)/100,per}}
+function hwHud(){drawHud(HS.me?esc(HS.me.prenume+' '+HS.me.nume)+' · '+esc(HS.me.clasa):X('Parcurs individual','Индивидуальный маршрут'))}
+function hwHome(){MODE='acasa';app.className='tp';$('#foot').style.display='none';stage.className='';hwHud();
+ if(HS.done&&HS.me)return hwFinish();
+ if(!HS.me||!HS.t0)return hwName();hwStop(Math.min(HS.stop,HW.length-1))}
+function hwName(){const me=HS.me||{};
+ stage.innerHTML=`<div class="hw"><div style="text-align:center"><div style="font-size:5rem">🎫</div><div class="kick">${X('Tema pentru acasă · parcurs individual','Домашнее задание · индивидуальный маршрут')}</div><h1 style="font-size:2.6rem">${X('Numerele din viața mea','Числа из моей жизни')}</h1><p class="lead dim" style="margin:.5rem 0 1rem">${X('6 stații · verificare automată · rezultatul ajunge la profesor','6 станций · автопроверка · результат уходит учителю')}</p></div>
+ <div class="card"><h3>${X('Cine călătorește?','Кто путешествует?')} <span style="color:var(--red)">*</span></h3><p class="dim" style="font-size:.9rem">${X('Numele este obligatoriu, ca profesorul să poată înregistra rezultatul tău corect.','Имя обязательно, чтобы учитель правильно записал твой результат.')}</p>
+ <input class="field-in" id="fn" type="text" placeholder="${X('Prenume','Имя')}" value="${esc(me.prenume||'')}" autocomplete="given-name"><input class="field-in" id="ln" type="text" placeholder="${X('Nume','Фамилия')}" value="${esc(me.nume||'')}" autocomplete="family-name"><input class="field-in" id="cl" type="text" placeholder="${X('Clasa','Класс')}" value="${esc(me.clasa||CONFIG.CLASA)}">
+ <div id="nerr" style="color:#ffb3a5;min-height:1.3rem"></div><button class="btn" data-act="hwstart" style="width:100%;margin-top:.3rem">🚂 ${X('Pornește călătoria','Начать путешествие')}</button></div></div>`}
+function hwStart(){const fn=$('#fn').value.trim(),ln=$('#ln').value.trim(),cl=$('#cl').value.trim();const re=/^[\p{L}][\p{L}\-' .]{1,}$/u;let err='';
+ if(!re.test(fn)||!re.test(ln))err=X('Scrie prenumele și numele (minim 2 litere fiecare).','Напиши имя и фамилию (минимум 2 буквы каждое).');else if(cl.length<2)err=X('Scrie clasa.','Напиши класс.');
+ $('#nerr').textContent=err;['fn','ln','cl'].forEach(id=>$('#'+id).classList.toggle('err',!!err&&(id==='cl'?cl.length<2:!re.test($('#'+id).value.trim()))));if(err){snd('wrong');return}
+ const same=HS.me&&HS.me.prenume===fn&&HS.me.nume===ln&&HS.me.clasa===cl;if(!same){HS.items={};HS.stop=0;HS.bonus='';HS.done=false;HS.sent=null}
+ HS.me={prenume:fn,nume:ln,clasa:cl};if(!HS.t0)HS.t0=Date.now();saveHS();snd('whistle');hwHud();hwStop(HS.stop||0)}
+function hwStop(i){HS.stop=i;saveHS();const s=HW[i];app.className=s.cls;const t=totals();
+ stage.innerHTML=`<div class="hw"><div class="stopbar">${HW.map((x,k)=>`<button class="stopbtn ${k===i?'cur':''} ${stopDone(k)?'done':''} ${k>i&&!stopDone(i)&&k>maxOpen()?'lock':''}" data-act="gostop" data-i="${k}">${stopDone(k)?'✔':x.emoji} ${k+1}</button>`).join('')}<span class="coins" style="margin-left:auto;align-self:center">⭐ ${String(t.sc).replace('.',',')} / ${HW_TOTAL}</span></div>
+ <div class="kick">${X('Stația','Станция')} ${s.n}/6</div><h2>${s.emoji} ${esc(L(s.name))}</h2><div class="card" style="margin-bottom:1rem;font-size:1.1rem;line-height:1.5">${M(L(s.intro))}</div>
+ <div id="items">${s.items.map(it=>itemHtml(it)).join('')}</div>
+ <div style="text-align:center;margin:1rem 0 2rem"><button class="btn green" data-act="nextstop" ${stopDone(i)?'':'disabled'}>${i<HW.length-1?'🛂 '+X('Ștampilă și mai departe','Печать и дальше'):'🏁 '+X('Ștampilă și finalul','Печать и финиш')}</button></div></div>`;stage.scrollTop=0}
+const maxOpen=()=>{let m=0;while(m<HW.length-1&&stopDone(m))m++;return m};
+function fieldHtml(it,f,i,st){const s=st.fs[i],id=`${it.id}-${i}`,cls=s.locked?(s.ok?'ok':'rev'):(s.tries>0?'bad':'');const lab=labT(f.lab||[]);
+ const ansShow=s.rev?`<div class="msg" style="color:var(--amber)">${X('Răspuns:','Ответ:')} ${ansText(f)}</div>`:(s.msg&&!s.locked?`<div class="msg">${s.msg}</div>`:'');
+ if(f.t==='val')return `<div class="fld ${cls}">${lab?`<label>${lab}</label>`:''}<input type="text" inputmode="text" autocomplete="off" id="in-${id}" value="${esc(s.val||'')}" ${s.locked?'readonly':''} placeholder="…">${ansShow}</div>`;
+ if(f.t==='dur')return `<div class="fld ${cls}"><label>${X('ore · minute','часы · минуты')}</label><span><input type="number" min="0" id="in-${id}-h" value="${esc((s.val||[])[0]??'')}" style="width:4.6rem" ${s.locked?'readonly':''}> h <input type="number" min="0" id="in-${id}-m" value="${esc((s.val||[])[1]??'')}" style="width:4.6rem" ${s.locked?'readonly':''}> min</span>${ansShow}</div>`;
+ if(f.t==='pick'){return `<div class="fld ${cls}" style="width:100%">${lab?`<label>${lab}</label>`:''}<div class="chs">${f.opts.map((o,k)=>`<span class="ch ${(s.sel[0]===k)?'sel':''} ${s.locked&&k===f.ans?'right':''} ${s.locked&&!s.ok&&s.sel[0]===k?'wrong':''}" data-act="pick" data-id="${it.id}" data-f="${i}" data-k="${k}">${M(optT(f,k))}</span>`).join('')}</div>${ansShow}</div>`}
+ if(f.t==='multi'){return `<div class="fld ${cls}" style="width:100%"><label>${X('Bifează fracțiile care se scriu ca zecimal finit','Отметь дроби, записываемые конечной десятичной дробью')}</label><div class="chs">${f.opts.map((o,k)=>`<span class="ch ${s.sel.includes(k)?'sel':''} ${s.locked&&f.ans.includes(k)?'right':''}" data-act="multi" data-id="${it.id}" data-f="${i}" data-k="${k}">${s.sel.includes(k)?'☑':'☐'} ${M(optT(f,k))}</span>`).join('')}</div>${ansShow}</div>`}
+ if(f.t==='order'){return `<div class="fld ${cls}" style="width:100%"><label>${lab}</label><div class="ordl">${f.opts.map((o,k)=>{const p=s.seq.indexOf(k);return `<span class="ch ${p>=0?'sel':''}" data-act="ord" data-id="${it.id}" data-f="${i}" data-k="${k}">${p>=0?`<b>${p+1}</b>`:''}${esc(optT(f,k))}</span>`}).join('')}${s.locked?'':`<span class="ch" data-act="ordreset" data-id="${it.id}" data-f="${i}">↺</span>`}</div>${s.rev?`<div class="msg" style="color:var(--amber)">${X('Ordinea corectă:','Правильный порядок:')} ${f.ans.map(k=>esc(optT(f,k))).join(' &gt; ')}</div>`:(s.msg&&!s.locked?`<div class="msg">${s.msg}</div>`:'')}</div>`}
+ return ''}
+function ansText(f){if(f.t==='val')return showVal(f.ans);if(f.t==='dur')return f.ans[0]+' h '+f.ans[1]+' min';if(f.t==='pick')return M(optT(f,f.ans));if(f.t==='multi')return f.ans.map(k=>M(optT(f,k))).join(', ');return ''}
+function itemHtml(it){const st=itemSt(it);const hint=st.hintOn?`<div class="hintb">💡 ${M(L(it.hint))}</div>`:'';
+ return `<div class="card item" id="it-${it.id}"><span class="pts">${it.pts} ${X('p','б.')}</span><div class="q"><b>${it.id}.</b> ${M(L(it.q))}</div>${it.f.map((f,i)=>fieldHtml(it,f,i,st)).join('')}${hint}
+ ${st.done?`<div class="sol">✅ ${M(L(it.sol))}<br><b>${X('Punctaj:','Баллы:')} ${String(Math.round(st.pts*100)/100).replace('.',',')} / ${it.pts}</b></div>`:`<div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" data-act="check" data-id="${it.id}">✔ ${X('Verifică','Проверить')}</button><button class="btn sec" data-act="hint" data-id="${it.id}">💡 ${X('Indiciu','Подсказка')}</button></div>`}</div>`}
+function findItem(id){for(const s of HW){const it=s.items.find(x=>x.id===id);if(it)return it}}
+function readField(it,f,i,st){const id=`${it.id}-${i}`;if(f.t==='val')return($('#in-'+id)||{}).value||'';
+ if(f.t==='dur'){const h=($('#in-'+id+'-h')||{}).value,m=($('#in-'+id+'-m')||{}).value;return[h===''?null:+h,m===''?null:+m]}return null}
+function checkItem(id){const it=findItem(id),st=itemSt(it);let any=false,empty=0;
+ it.f.forEach((f,i)=>{const s=st.fs[i];if(s.locked)return;let ok=false,msg='',filled=true;
+  if(f.t==='val'){s.val=readField(it,f,i,st);if(!String(s.val).trim())filled=false;else{const r=gradeVal(f,s.val);ok=r.ok;msg=r.msg||''}}
+  else if(f.t==='dur'){s.val=readField(it,f,i,st);if(s.val[0]==null||s.val[1]==null)filled=false;else ok=(s.val[0]===f.ans[0]&&s.val[1]===f.ans[1]);if(!ok)msg=X('Încă nu. Verifică ore și minute.','Пока нет. Проверь часы и минуты.')}
+  else if(f.t==='pick'){if(s.sel[0]==null)filled=false;else ok=s.sel[0]===f.ans;if(!ok)msg=X('Încă nu.','Пока нет.')}
+  else if(f.t==='multi'){ok=s.sel.length===f.ans.length&&f.ans.every(k=>s.sel.includes(k));if(!s.sel.length)filled=false;if(!ok)msg=X('Încă nu. Verifică factorii primi ai numitorului.','Пока нет. Проверь простые множители знаменателя.')}
+  else if(f.t==='order'){if(s.seq.length<f.opts.length)filled=false;else ok=f.ans.every((k,j)=>s.seq[j]===k);if(!ok)msg=X('Încă nu. Verifică ordinea.','Пока нет. Проверь порядок.')}
+  if(!filled){empty++;s.msg=X('Completează.','Заполни.');return}
+  any=true;if(ok){s.ok=true;s.locked=true;s.score=s.tries===0?1:.5;s.msg=''}else{s.tries++;s.msg=msg;if(s.tries>=2){s.locked=true;s.rev=true;s.score=0}}});
+ if(!any){toast(X('Completează câmpurile înainte de verificare.','Заполни поля перед проверкой.'));rerender(it);return}
+ const wasDone=st.done;st.done=st.fs.every(s=>s.locked);st.pts=st.done?Math.round(it.pts*(st.fs.reduce((a,s)=>a+s.score,0)/st.fs.length)*10)/10:0;
+ const allok=st.fs.every(s=>s.ok);if(st.done){snd(allok?'ding':'wrong');if(allok){confetti(14)}}else snd('wrong');
+ saveHS();rerender(it);if(st.done&&!wasDone){hwStopRefresh()}}
+function rerender(it){const e=$('#it-'+it.id);if(e){syncInputs(it);const y=stage.scrollTop;e.outerHTML=itemHtml(it);stage.scrollTop=y}}
+function hwStopRefresh(){const i=HS.stop,b=$('[data-act=nextstop]');if(b)b.disabled=!stopDone(i);const bar=$('.stopbar');if(bar){const t=totals();bar.querySelectorAll('.stopbtn').forEach((x,k)=>{x.classList.toggle('done',stopDone(k));x.innerHTML=(stopDone(k)?'✔':HW[k].emoji)+' '+(k+1)});const c=bar.querySelector('.coins');if(c)c.textContent='⭐ '+String(t.sc).replace('.',',')+' / '+HW_TOTAL}}
+function hwFinish(){HS.done=true;saveHS();const t=totals(),p=t.sc;const medal=p>=15?['🥇',X('Medalie de aur','Золотая медаль')]:p>=10?['🥈',X('Medalie de argint','Серебряная медаль')]:['🥉',X('Medalie de bronz','Бронзовая медаль')];
+ const secs=Math.round((Date.now()-HS.t0)/1000);app.className='tp';
+ stage.innerHTML=`<div class="hw" style="text-align:center"><div class="medal">${medal[0]}</div><h1 style="font-size:2.4rem">${medal[1]}</h1><p class="lead" style="margin:.4rem 0">${esc(HS.me.prenume+' '+HS.me.nume)} · ${esc(HS.me.clasa)}</p>
+ <div class="card" style="margin:1rem 0"><div class="big">${String(p).replace('.',',')} / ${HW_TOTAL}</div><div class="bar" style="margin:.7rem 0"><i style="width:${p/HW_TOTAL*100}%"></i></div><div class="row" style="justify-content:center;font-size:.95rem">${HW.map((s,i)=>`<div style="flex:0 1 6rem">${s.emoji}<br><b>${String(t.per[i]).replace('.',',')}</b>/3</div>`).join('')}</div>
+ <p class="dim" style="margin-top:.6rem">${p>=15?X('≥ 15 p: ai câștigat 1 plus!','≥ 15 б.: ты заработал(а) 1 плюс!'):X('Mai exersează stațiile la care ai greșit.','Потренируйся на станциях, где ошибался(лась).')}</p></div>
+ <div class="card" style="text-align:left"><h3>🍳 ${X('Bonus creativ: Numere din bucătăria mea (+1 plus)','Творческий бонус: Числа с моей кухни (+1 плюс)')}</h3><p class="dim" style="font-size:.9rem">${X('Găsește acasă 3 numere (etichete, rețete, ceas) și scrie fiecare număr în trei forme.','Найди дома 3 числа (этикетки, рецепты, часы) и запиши каждое в трёх формах.')}</p><textarea id="bonus" class="field-in" rows="4" placeholder="${X('Ex.: 1/2 l = 0,5 l = 500 ml','Напр.: 1/2 л = 0,5 л = 500 мл')}">${esc(HS.bonus||'')}</textarea></div>
+ <div id="sendst" class="card" style="margin-top:1rem">…</div>
+ <div class="row" style="justify-content:center;margin:1rem 0 2rem"><button class="btn" data-act="resend">📤 ${X('Trimite (din nou) profesorului','Отправить (снова) учителю')}</button><button class="btn sec" data-act="review">🔍 ${X('Revezi răspunsurile','Просмотреть ответы')}</button><button class="btn sec" data-act="again">↺ ${X('Alt elev / de la început','Другой ученик / сначала')}</button></div></div>`;
+ snd('fanfare');confetti(60);if(!HS.sent||HS.sent.score!==p)doSend(true);else sendStatus()}
+function payload(){const t=totals();const det={};HW.forEach(s=>s.items.forEach(it=>{const st=HS.items[it.id]||{};det[it.id]={p:Math.round((st.pts||0)*100)/100,h:st.hints||0,t:(st.fs||[]).reduce((a,x)=>a+x.tries,0)}}));
+ return{tip:'tema',prenume:HS.me.prenume,nume:HS.me.nume,clasa:HS.me.clasa,scor:t.sc,total:HW_TOTAL,stop:t.per,indicii:Object.values(HS.items).reduce((a,x)=>a+(x.hints||0),0),greseli:Object.values(det).reduce((a,x)=>a+x.t,0),timp_s:Math.round((Date.now()-HS.t0)/1000),bonus:HS.bonus||'',limba:LANG,ts:new Date().toISOString(),detalii:det}}
+function sendStatus(){const e=$('#sendst');if(!e)return;const s=HS.sent;
+ if(!s)e.innerHTML='⏳';else if(s.ok)e.innerHTML=`<b style="color:var(--mint)">✅ ${X('Rezultatul a fost trimis profesorului','Результат отправлен учителю')}${s.unconfirmed?' ('+X('fără confirmare — spune-i profesorului','без подтверждения — скажи учителю')+')':''}</b>`;
+ else e.innerHTML=`<b style="color:#ffb3a5">⚠ ${s.reason==='nourl'?X('Pagina nu este conectată încă la Google Sheets. Fă o captură de ecran a rezultatului și arat-o profesorului.','Страница ещё не подключена к Google Sheets. Сделай скриншот результата и покажи учителю.'):X('Nu s-a putut trimite (fără internet?). Apasă „Trimite din nou”.','Не удалось отправить (нет интернета?). Нажми «Отправить снова».')}</b>`}
+async function doSend(auto){const b=$('#bonus');if(b)HS.bonus=b.value;const p=payload();HS.sent=null;sendStatus();const r=await sendSheet(p);HS.sent=Object.assign({score:p.scor},r);saveHS();sendStatus()}
+function review(){HS.done=false;saveHS();hwStop(0)}
+
+/* ================= evenimente ================= */
+document.addEventListener('click',e=>{
+ const tpb=e.target.closest('[data-tp]');if(tpb){tpAct(tpb.dataset.tp,tpb);return}
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+ try{ac()}catch(x){}
+ switch(a){
+  case 'snd':SND.on=!SND.on;sv('ctr_snd',SND.on);drawHud(MODE==='clasa'?whereTxt():'');if(MODE==='acasa')hwHud();if(SND.on)snd('ding');if($('#tp').classList.contains('on'))tpRender();break;
+  case 'lang':LANG=LANG==='ro'?'ru':'ro';try{localStorage.setItem('ctr_lang',LANG)}catch(x){}if(MODE==='clasa'){SCN=sceneList();renderScene()}else if(MODE==='acasa')hwHome();else landing();break;
+  case 'mode':startMode(el.dataset.m);break;
+  case 'tp':tpToggle();break;case 'next':next();break;
+  case 'tm':{const v=el.dataset.v;if(v==='toggle'){TM.run?tmPause():tmStart()}else if(v==='reset'){tmSet(curScene().timer||0)}else tmAdd(+v);if($('#tp').classList.contains('on'))tpRender();break}
+  case 'fam':{const i=+el.dataset.i;RV.fam=RV.fam||[];RV.fam[i]=!RV.fam[i];el.classList.toggle('open',RV.fam[i]);snd('click');break}
+  case 'step':{const n=+el.dataset.n,s=STATIONS[n-1],tot=L(s.steps).length;RV['s'+n]=Math.min(tot,(RV['s'+n]||0)+1);snd('ding');renderScene();break}
+  case 'rem':{const n=+el.dataset.n;RV['r'+n]=!RV['r'+n];snd('click');renderScene();break}
+  case 'rk':{const id=el.dataset.id;const s=SCN.find(x=>x.id===id);const n=RV[id]||0;if(n<s.keys){RV[id]=n+1;snd('ding');renderScene()}break}
+  case 'stamp':stampNow();break;
+  case 'sem':RV.sem=+el.dataset.i;snd('ding');renderScene();break;
+  case 'board':board();break;case 'closeov':$('#ov').classList.remove('on');break;
+  /* acasă */
+  case 'hwstart':hwStart();break;
+  case 'gostop':{const k=+el.dataset.i;if(k<=maxOpen())hwStop(k);else toast(X('Termină mai întâi stația curentă.','Сначала закончи текущую станцию.'));break}
+  case 'nextstop':{snd('stamp');confetti(20);const i=HS.stop;setTimeout(()=>{snd('chug',1);if(i<HW.length-1)hwStop(i+1);else hwFinish()},500);break}
+  case 'pick':{const it=findItem(el.dataset.id),st=itemSt(it),s=st.fs[+el.dataset.f];if(s.locked)break;s.sel=[+el.dataset.k];snd('click');saveHS();rerender(it);break}
+  case 'multi':{const it=findItem(el.dataset.id),st=itemSt(it),s=st.fs[+el.dataset.f];if(s.locked)break;const k=+el.dataset.k,ix=s.sel.indexOf(k);ix>=0?s.sel.splice(ix,1):s.sel.push(k);snd('click');saveHS();rerender(it);break}
+  case 'ord':{const it=findItem(el.dataset.id),st=itemSt(it),s=st.fs[+el.dataset.f];if(s.locked)break;const k=+el.dataset.k;if(!s.seq.includes(k))s.seq.push(k);snd('click');saveHS();rerender(it);break}
+  case 'ordreset':{const it=findItem(el.dataset.id),st=itemSt(it);st.fs[+el.dataset.f].seq=[];saveHS();rerender(it);break}
+  case 'check':{const it=findItem(el.dataset.id);syncInputs(it);checkItem(el.dataset.id);break}
+  case 'hint':{const it=findItem(el.dataset.id),st=itemSt(it);syncInputs(it);if(!st.hintOn){st.hintOn=true;st.hints=(st.hints||0)+1}saveHS();snd('click');rerender(it);break}
+  case 'resend':doSend(false);break;case 'review':review();break;
+  case 'again':if(confirm(X('Ștergi progresul de pe acest dispozitiv și începi de la capăt?','Удалить прогресс на этом устройстве и начать сначала?'))){try{localStorage.removeItem('ctr_hw')}catch(x){}location.href=location.pathname+'?mod=acasa&lang='+LANG}break}});
+function syncInputs(it){const st=itemSt(it);it.f.forEach((f,i)=>{const s=st.fs[i];if(s.locked)return;if(f.t==='val'||f.t==='dur'){const v=readField(it,f,i,st);if(v!==null)s.val=v}})}
+document.addEventListener('keydown',e=>{if(MODE==='acasa'&&e.key==='Enter'&&e.target.matches('.fld input')){const card=e.target.closest('.item');if(card){const id=card.id.slice(3);const it=findItem(id);syncInputs(it);checkItem(id)}return}
+ if(e.target.matches('input,textarea,select'))return;if(MODE==='acasa'||MODE===null)return;const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if(k==='p'||k==='P')tpToggle();else if(k==='s'||k==='S')stampNow();else if(k==='t'||k==='T'){TM.run?tmPause():tmStart()}else if(k==='m'||k==='M'){SND.on=!SND.on;sv('ctr_snd',SND.on);drawHud(whereTxt())}
+ else if(k==='f'||k==='F'){const f=$('#freeze');f.textContent=X('Atenție la profesor','Внимание, учитель');f.classList.toggle('on')}
+ else if(k==='Escape'){$('#freeze').classList.remove('on');$('#ov').classList.remove('on');$('#msg').classList.remove('on');tpToggle(false)}});
+$('#freeze').addEventListener('click',()=>$('#freeze').classList.remove('on'));
+document.addEventListener('input',e=>{if(e.target.id==='tpvol'){SND.vol=+e.target.value;sv('ctr_vol',SND.vol);snd('click')}
+ if(e.target.id==='tpjump'){}if(e.target.dataset.tn!==undefined){CS.teams[+e.target.dataset.tn].name=e.target.value;saveCS()}
+ if(e.target.dataset.tpPt){const[i,j]=e.target.dataset.tpPt.split('-').map(Number);CS.teams[i].pts[j]=Math.max(0,Math.min(5,+e.target.value||0));saveCS()}
+ if(e.target.id==='bonus'){HS.bonus=e.target.value;saveHS()}});
+document.addEventListener('change',e=>{if(e.target.id==='tpjump'){enter(+e.target.value,true)}
+ if(e.target.dataset.tpBn){const[i,j]=e.target.dataset.tpBn.split('-').map(Number);CS.teams[i].bon[j]=e.target.checked;saveCS();tpRender()}
+ if(e.target.dataset.tpPt)tpRender()});
+$('#prev').addEventListener('click',()=>prev());$('#nextb').addEventListener('click',()=>next());
+window.addEventListener('beforeunload',()=>{if(MODE==='clasa'){CS.lcAcc=lcElapsed();CS.lcStart=CS.lcRun?Date.now():null;saveCS()}});
+
+/* ================= pornire ================= */
+function startMode(m){MODE=m;history.replaceState(null,'',location.pathname+'?mod='+m+(LANG==='ru'?'&lang=ru':''));
+ if(m==='clasa'){SCN=sceneList();$('#foot').style.display='';if(CS.lcRun&&CS.lcStart){/* continuă ceasul */}renderScene();if(curScene().timer){tmSet(curScene().timer)}}
+ else hwHome()}
+decor();
+if(MODE==='clasa'||MODE==='acasa')startMode(MODE);else landing();
+})();
+
+
+</script>
+</body>
+</html>
