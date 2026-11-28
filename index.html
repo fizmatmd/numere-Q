@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Un oraș, patru stații · Numere raționale · cl. a VI-a</title>
+<title>O călătorie prin mulțimea numerelor Q · cl. a VI-a</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d8a'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23fff7d6'/%3E%3Crect x='6' y='46' width='52' height='4' fill='%23c9b99a'/%3E%3Crect x='8' y='24' width='14' height='20' rx='2' fill='%23c0392b'/%3E%3Crect x='22' y='30' width='30' height='14' rx='5' fill='%232E6B4F'/%3E%3Crect x='22' y='35' width='30' height='2' fill='%23F2B33D'/%3E%3Crect x='40' y='20' width='6' height='11' fill='%23222'/%3E%3Crect x='6' y='21' width='18' height='4' rx='2' fill='%23fff'/%3E%3Ccircle cx='15' cy='46' r='5' fill='%23222' stroke='%23ddd' stroke-width='2'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23222' stroke='%23ddd' stroke-width='2'/%3E%3Ccircle cx='45' cy='46' r='4' fill='%23222' stroke='%23ddd' stroke-width='2'/%3E%3Ccircle cx='54' cy='33' r='2' fill='%23fff3a8'/%3E%3C/svg%3E">
 <style>
 :root{--dark:#12261D;--dark2:#1E3A2D;--light:#F3EFE4;--green:#2E6B4F;--mint:#7FD3A8;--amber:#F2B33D;--red:#E0614B;--ink:#10201a;--glass:rgba(255,255,255,.09);--bd:rgba(255,255,255,.18)}
@@ -275,6 +275,8 @@ h2{font-size:2rem}
 .obj .oi{flex:none;font-size:2.3rem}.obj .ot{font-size:1.18rem;line-height:1.4}
 @keyframes objin{from{opacity:0;transform:translateY(.8rem)}to{opacity:1;transform:none}}
 @media(max-width:820px){.objs{grid-template-columns:1fr}}
+.hero.big{width:min(30rem,62%);animation:bob 4s ease-in-out infinite}
+.hero.big .wsp{animation:none}
 
 </style>
 </head>
@@ -297,7 +299,7 @@ const CONFIG = {
   SCHOOL: 'LT „Dante Alighieri”',
   MUSIC: [],               // melodii proprii: [{n:'Titlu', f:'assets/muzica/fisier.mp3'}]
   CLASA: 'a VI-a D',       // clasa implicită în câmpul „Clasa”
-  TITLE: 'Un oraș, patru stații'
+  TITLE: 'O călătorie prin mulțimea numerelor Q', TITLE_RU: 'Путешествие по множеству чисел Q'
 };
 
 // {a/b} sau {w a/b} => fracție afișată vertical
@@ -627,7 +629,7 @@ async function sendSheet(payload){const url=getUrl();if(!url)return{ok:false,rea
 function decor(){buildDecor()}
 function drawHud(where){
  const st=CS.stamps||[];
- $('#hud').innerHTML=`${MODE?`<button class="ib homeb" data-act="home" title="${X('Ecranul de pornire (alegere regim)','Стартовый экран (выбор режима)')}">🏠</button>`:''}${MODE==='clasa'?`<button class="ib" data-act="menu" title="${X('Activități (A)','Этапы (A)')}">☰</button>`:''}<div class="brand"><span class="bt">🚂 ${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</span><small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))} · ${X('prof.','преп.')} ${esc(profName())}</small></div>
+ $('#hud').innerHTML=`${MODE?`<button class="ib homeb" data-act="home" title="${X('Ecranul de pornire (alegere regim)','Стартовый экран (выбор режима)')}">🏠</button>`:''}${MODE==='clasa'?`<button class="ib" data-act="menu" title="${X('Activități (A)','Этапы (A)')}">☰</button>`:''}<div class="brand"><span class="bt">🚂 ${esc(X(CONFIG.TITLE,CONFIG.TITLE_RU))}</span><small>${esc(X('cl. '+CONFIG.CLASA,'кл. '+CONFIG.CLASA))} · ${X('prof.','преп.')} ${esc(profName())}</small></div>
  <div class="where">${where||''}</div>
  ${MODE==='clasa'?`<div class="pp">${[1,2,3,4].map(n=>`<span class="st ${st[n-1]?'on':''}">${st[n-1]?'✔':n}</span>`).join('')}<span class="st ${st[4]?'on':''}">${st[4]?'✔':'🛂'}</span></div>`:''}
  <button class="ib ${MUS.on?'on':''}" data-act="musmenu" title="${X('Muzică de fundal (M)','Фоновая музыка (M)')}">🎵</button>
@@ -639,10 +641,10 @@ function drawHud(where){
 /* ================= landing ================= */
 function landing(){
  MODE=null;app.className='tp';$('#foot').style.display='none';stage.className='center';drawHud('');
- stage.innerHTML=`<div style="font-size:6rem">🚂</div><div class="kick">${X('Matematică · clasa a VI-a · numere raționale','Математика · 6 класс · рациональные числа')}</div>
- <h1>${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</h1>
+ stage.innerHTML=`<div class="hero big">${trainSVG(false)}</div><div class="kick">${X('Matematică · clasa a VI-a · numere raționale','Математика · 6 класс · рациональные числа')}</div>
+ <h1>${esc(X(CONFIG.TITLE,CONFIG.TITLE_RU))}</h1>
  <div class="prof">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
- <p class="lead" style="margin:.6rem 0 1.6rem">${X('Călătorie cu pașaport prin numerele raționale','Путешествие с паспортом по рациональным числам')}</p>
+ <p class="lead" style="margin:.6rem 0 1.6rem">${X('Un oraș, patru stații · călătorie cu pașaportul numărului','Один город, четыре станции · путешествие с паспортом числа')}</p>
  <div class="row" style="max-width:52rem;width:100%">
   <button class="card" data-act="mode" data-m="clasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🎬</div><h3>${X('La oră — prezentare','На уроке — презентация')}</h3><p class="dim" style="margin-top:.3rem">${X('Pentru ecranul clasei: cronometre, chei, ștampile, regim de profesor.','Для экрана класса: таймеры, ключи, печати, режим учителя.')}</p></button>
   <button class="card" data-act="mode" data-m="acasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🏠</div><h3>${X('Acasă — parcurs individual','Дома — индивидуальный маршрут')}</h3><p class="dim" style="margin-top:.3rem">${X('Temă-joc: 6 stații, verificare automată, rezultatul ajunge la profesor.','Игра-задание: 6 станций, автопроверка, результат уходит учителю.')}</p></button>
@@ -683,8 +685,8 @@ function timerBox(){return `<div class="timerbox"><div class="ring" id="ring"><s
  <div class="tctl"><button data-act="tm" data-v="toggle" title="T">⏯</button><button data-act="tm" data-v="-60">−1</button><button data-act="tm" data-v="60">+1</button><button data-act="tm" data-v="reset">↺</button></div></div>`}
 
 function rStart(){return `<div class="hero">${trainSVG(false)}</div><div class="kick">${X('Matematică · clasa '+CONFIG.CLASA+' · 30.11.2026','Математика · класс '+CONFIG.CLASA+' · 30.11.2026')}</div>
- <h1 style="margin:.3rem 0">${esc(X(CONFIG.TITLE,'Один город, четыре станции'))}</h1>
- <p class="lead">${X('Călătorie cu pașaport prin numerele raționale','Путешествие с паспортом по рациональным числам')}</p>
+ <h1 style="margin:.3rem 0">${esc(X(CONFIG.TITLE,CONFIG.TITLE_RU))}</h1>
+ <p class="lead">${X('Un oraș, patru stații · călătorie cu pașaportul numărului','Один город, четыре станции · путешествие с паспортом числа')}</p>
  <p class="dim" style="margin:.4rem 0 .6rem;max-width:40rem">${X('Rezolvarea exercițiilor de scriere a numerelor raționale în diverse forme','Решение упражнений по записи рациональных чисел в разных формах')}</p>
  <div class="prof">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
  <div class="card teamsel"><b>🏁 ${X('Câte echipe vor fi punctate?','Сколько команд будет получать баллы?')}</b><div class="chs" style="justify-content:center;margin:.5rem 0">${[3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="ch ${CS.nt===n?'sel':''}" data-act="nt" data-n="${n}">${n}</button>`).join('')}</div>
@@ -699,14 +701,14 @@ function rFamilia(){const F=LANG==='ru'?FAMILIES_RU:FAMILIES;
  <li>${X('Verificați prin transformări, apoi arătați familia profesorului.','Проверьте преобразованиями, затем покажите семью учителю.')}</li></ol></div>
  <div style="flex:1 1 12rem;display:flex;justify-content:center">${timerBox()}</div></div>
  <div class="grid4">${F.map((f,i)=>`<div class="fam ${RV.fam&&RV.fam[i]?'open':''}" data-act="fam" data-i="${i}"><div class="in"><div class="f">${X('Familia','Семья')} ${i+1}</div><div class="b">${f.map(x=>`<span>${M(x)}</span>`).join('')}</div></div></div>`).join('')}</div>`}
-const OBJ=[['🃏',{ro:'Voi recunoaște <b>același număr scris în trei feluri</b>: fracție, număr mixt și număr zecimal, și voi găsi „familia numărului”.',ru:'Я буду узнавать <b>одно и то же число, записанное тремя способами</b>: дробь, смешанное число и десятичное число, и найду «семью числа».'}],
-['🔁',{ro:'Voi trece din <b>fracție în zecimal și invers</b> (simplific, amplific sau împart), în situații din viața de zi cu zi: prețuri, rețete, timp, viteză.',ru:'Я буду переходить <b>от дроби к десятичному числу и обратно</b> (сокращаю, расширяю или делю) в жизненных ситуациях: цены, рецепты, время, скорость.'}],
-['🔍',{ro:'Voi afla <b>ce fracții se pot scrie ca zecimal finit</b>, privind numitorul (descompus în factori primi).',ru:'Я буду узнавать, <b>какие дроби записываются конечным десятичным числом</b>, глядя на знаменатель (разложенный на простые множители).'}],
-['⚖️',{ro:'Voi <b>compara și ordona</b> numere scrise în forme diferite, aducându-le la aceeași formă.',ru:'Я буду <b>сравнивать и упорядочивать</b> числа, записанные в разных формах, приводя их к одной форме.'}],
-['✅',{ro:'Voi verifica dacă o afirmație este <b>adevărată sau falsă</b>, cu exemple și contraexemple, și voi corecta greșelile.',ru:'Я буду проверять, <b>верно или неверно</b> утверждение, с помощью примеров и контрпримеров, и исправлять ошибки.'}],
-['🤝',{ro:'Voi fi <b>atent și critic</b> la numerele din jurul meu (oferte, etichete, durate) și voi lucra în echipă, verificând rezultatele împreună.',ru:'Я буду <b>внимателен и критичен</b> к числам вокруг (скидки, этикетки, время) и работать в команде, проверяя результаты вместе.'}]];
+const OBJ=[['🃏',{ro:'recunoaște <b>același număr scris în trei feluri</b>: fracție, număr mixt, zecimal.',ru:'узнавать <b>одно и то же число, записанное тремя способами</b>: дробь, смешанное число, десятичное.'}],
+['🔁',{ro:'transforma <b>fracții în zecimale și invers</b>, în situații din viața de zi cu zi: prețuri, rețete, timp, viteză.',ru:'превращать <b>дроби в десятичные и наоборот</b> в жизненных ситуациях: цены, рецепты, время, скорость.'}],
+['🔍',{ro:'afla <b>care fracții se scriu ca zecimal finit</b>, analizând numitorul.',ru:'выяснять, <b>какие дроби записываются конечной десятичной</b>, анализируя знаменатель.'}],
+['⚖️',{ro:'<b>compara și ordona</b> numere scrise în forme diferite.',ru:'<b>сравнивать и упорядочивать</b> числа, записанные в разных формах.'}],
+['✅',{ro:'verifica dacă o afirmație este <b>adevărată sau falsă</b>, cu exemple, și corecta greșelile.',ru:'проверять, <b>верно или неверно</b> утверждение, с помощью примеров, и исправлять ошибки.'}],
+['🤝',{ro:'fi <b>atenți la numerele din jurul nostru</b> (oferte, etichete, durate) și lucra <b>în echipă</b>.',ru:'быть <b>внимательными к числам вокруг нас</b> (скидки, этикетки, время) и работать <b>в команде</b>.'}]];
 function rObiective(){const n=RV.obiective||0;
- return `<div class="kick">${X('Obiectivele lecției','Цели урока')}</div><h2>${X('Azi, la sfârșitul orei, voi putea să …','Сегодня к концу урока я смогу …')}</h2>
+ return `<div class="kick">${X('Obiectivele lecției','Цели урока')}</div><h2>${X('Astăzi la lecție vom:','Сегодня на уроке мы будем:')}</h2>
  <div class="objg">${OBJ.map((o,i)=>`<div class="obj ${i<n?'':'hid'}" data-act="orev"><span class="oi">${o[0]}</span><span class="on">${i+1}</span><p>${L(o[1])}</p></div>`).join('')}</div>
  <p class="lead dim" style="margin-top:.7rem;font-size:1.1rem">${n>=6?X('Cum știm că am reușit? Cheile de la fiecare stație și <b>Pașaportul numărului</b> ne arată. Începem cu o provocare!','Как узнаем, что получилось? Нам покажут ключи на каждой станции и <b>Паспорт числа</b>. Начинаем с вызова!'):X('Apasă → pentru a arăta următorul obiectiv','Нажми →, чтобы показать следующую цель')} (${n}/6)</p>`}
 const STP=[[16,76],[38,22],[62,76],[84,22]];
