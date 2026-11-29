@@ -278,6 +278,16 @@ h2{font-size:2rem}
 .hero.big{width:min(30rem,62%);animation:bob 4s ease-in-out infinite}
 .hero.big .wsp{animation:none}
 
+/* ceas lecție: verde / portocaliu / roșu */
+#fclock{padding:.2rem .7rem;border-radius:999px;border:1px solid transparent}
+#fclock.lc-ok,.clock.lc-ok{color:#7be3a8}#fclock.lc-ok{background:rgba(92,192,143,.16);border-color:rgba(92,192,143,.5)}
+#fclock.lc-org,.clock.lc-org{color:#ffb454}#fclock.lc-org{background:rgba(255,160,40,.18);border-color:rgba(255,160,40,.6)}
+#fclock.lc-red,.clock.lc-red{color:#ff6b57}#fclock.lc-red{background:rgba(224,60,40,.2);border-color:rgba(255,107,87,.7)}
+/* provocarea zilei + obiective */
+.prov{font-size:1.55rem;line-height:1.35;font-weight:700;padding:.9rem 1.3rem;border-left:.4rem solid var(--amber)}
+.objl{display:flex;flex-direction:column;gap:.55rem;margin-top:.7rem}
+.objl .obj{padding:.65rem 1rem .65rem 1.4rem}.objl .obj p{font-size:1.3rem;line-height:1.35}
+
 </style>
 </head>
 <body>
@@ -471,7 +481,7 @@ const HW = [
          {t:'val',lab:['Beta',LB.irr],ans:'7/20',form:'irr'},{t:'val',lab:['Beta',LB.dec],ans:'0.35',form:'dec'},
          {t:'val',lab:['Gama',LB.irr],ans:'3/10',form:'irr'},{t:'val',lab:['Gama',LB.dec],ans:'0.3',form:'dec'}],
       sol:{ro:'Alfa: 1 − {5/8} = {3/8} = 0,375 · Beta: 0,35 = {7/20} · Gama: {3/10} = 0,3', ru:'Альфа: 1 − {5/8} = {3/8} = 0,375 · Бета: 0,35 = {7/20} · Гамма: {3/10} = 0,3'} },
-    { id:'1b', pts:1, q:{ro:'Ordonează ofertele de la cea mai avantajoasă la cea mai puțin avantajoasă.', ru:'Расположи предложения от самого выгодного до наименее выгодного.'},
+    { id:'1b', pts:1, q:{ro:'Ordonează ofertele de la cea mai avantajoasă la cea mai puțin avantajoasă pentru cumpărător.', ru:'Расположи предложения от самого выгодного до наименее выгодного для покупателя.'},
       hint:{ro:'Cea mai mare reducere = oferta cea mai avantajoasă.', ru:'Большая скидка = самое выгодное предложение.'},
       f:[{t:'order',lab:[LB.ord],opts:['Alfa','Beta','Gama'],ans:[0,1,2]}],
       sol:{ro:'Alfa (0,375) &gt; Beta (0,35) &gt; Gama (0,3).', ru:'Альфа (0,375) &gt; Бета (0,35) &gt; Гамма (0,3).'} },
@@ -491,7 +501,7 @@ const HW = [
       hint:{ro:'2,4 = {24/10}; 0,375 = {375/1000}. Simplifică.', ru:'2,4 = {24/10}; 0,375 = {375/1000}. Сократи.'},
       f:[{t:'val',lab:[N('2,4 l'),LB.irrmix],ans:'12/5',form:'irrmix'},{t:'val',lab:[N('0,375 kg'),LB.irr],ans:'3/8',form:'irr'}],
       sol:{ro:'2,4 = {24/10} = {12/5} = 2 {2/5} l · 0,375 = {375/1000} = {3/8} kg', ru:'2,4 = {24/10} = {12/5} = 2 {2/5} л · 0,375 = {375/1000} = {3/8} кг'} },
-    { id:'2c', pts:1, q:{ro:'Fără a efectua împărțirea, bifează fracțiile care se scriu ca zecimal finit, apoi scrie-le în formă zecimală.', ru:'Не выполняя деления, отметь дроби, которые записываются конечной десятичной дробью, затем запиши их десятичными.'},
+    { id:'2c', pts:1, q:{ro:'Fără a efectua împărțirea, decide care dintre fracțiile {11/40}, {7/15}, {6/15} și {5/12} se pot scrie ca număr zecimal finit (bifează-le), apoi scrie zecimal pe cele posibile.', ru:'Не выполняя деления, определи, какие из дробей {11/40}, {7/15}, {6/15} и {5/12} можно записать конечной десятичной дробью (отметь их), затем запиши десятичными те, что возможно.'},
       hint:{ro:'Simplifică întâi (6/15), apoi descompune numitorul în factori primi: doar 2 și 5?', ru:'Сначала сократи (6/15), затем разложи знаменатель на простые множители: только 2 и 5?'},
       f:[{t:'multi',lab:[N('')],opts:['{11/40}','{7/15}','{6/15}','{5/12}'],ans:[0,2]},
          {t:'val',lab:[N('{11/40}'),LB.dec],ans:'0.275',form:'dec'},{t:'val',lab:[N('{6/15}'),LB.dec],ans:'0.4',form:'dec'}],
@@ -500,13 +510,13 @@ const HW = [
  { n:3, emoji:'⏱️', cls:'t3', name:{ro:'Timpul', ru:'Время'},
    intro:{ro:'Duratele apar în aplicații în ore, fracții, zecimale sau ore și minute. Pune-le în ordine!', ru:'Продолжительность в приложениях указывается в часах, дробях, десятичных числах или часах и минутах. Наведи порядок!'},
    items:[
-    { id:'3a', pts:1, q:{ro:'Scrie în ore: 42 min (fracție ireductibilă și zecimal); 1 h 42 min și 2 h 6 min (număr mixt și zecimal).', ru:'Запиши в часах: 42 мин (несократимая дробь и десятичное); 1 ч 42 мин и 2 ч 6 мин (смешанное число и десятичное).'},
+    { id:'3a', pts:1, q:{ro:'Scrie în ore, ca fracție ireductibilă sau număr mixt și apoi ca zecimal: 42 min; 1 h 42 min; 2 h 6 min.', ru:'Запиши в часах, как несократимую дробь или смешанное число, а затем как десятичное: 42 мин; 1 ч 42 мин; 2 ч 6 мин.'},
       hint:{ro:'x min = {x/60} h. De exemplu 42 min = {42/60} h.'.replace('{x/60}','x/60'), ru:'x мин = x/60 ч. Например, 42 мин = {42/60} ч.'},
       f:[{t:'val',lab:[N('42 min'),LB.irr],ans:'7/10',form:'irr'},{t:'val',lab:[N('42 min'),LB.dec],ans:'0.7',form:'dec'},
          {t:'val',lab:[N('1 h 42 min'),LB.mix],ans:'1 7/10',form:'mixed'},{t:'val',lab:[N('1 h 42 min'),LB.dec],ans:'1.7',form:'dec'},
          {t:'val',lab:[N('2 h 6 min'),LB.mix],ans:'2 1/10',form:'mixed'},{t:'val',lab:[N('2 h 6 min'),LB.dec],ans:'2.1',form:'dec'}],
       sol:{ro:'42 min = {42/60} = {7/10} h = 0,7 h · 1 h 42 min = 1 {7/10} h = 1,7 h · 6 min = {1/10} h ⇒ 2 {1/10} h = 2,1 h', ru:'42 мин = {42/60} = {7/10} ч = 0,7 ч · 1 ч 42 мин = 1 {7/10} ч = 1,7 ч · 6 мин = {1/10} ч ⇒ 2 {1/10} ч = 2,1 ч'} },
-    { id:'3b', pts:2, q:{ro:'Ana a vorbit la telefon 0,75 h, Dan – {2/3} h, iar Maria – 42 min. Scrie duratele în minute, apoi ordonează copiii de la cel care a vorbit mai mult la cel care a vorbit mai puțin.', ru:'Ана говорила по телефону 0,75 ч, Дан — {2/3} ч, а Мария — 42 мин. Запиши продолжительности в минутах, затем расположи детей от того, кто говорил дольше, до того, кто говорил меньше.'},
+    { id:'3b', pts:2, q:{ro:'Ana a vorbit la telefon 0,75 h, Dan – {2/3} h, iar Maria – 42 min. Scrie duratele în aceeași unitate (minute), apoi ordonează copiii de la cel care a vorbit mai mult la cel care a vorbit mai puțin.', ru:'Ана говорила по телефону 0,75 ч, Дан — {2/3} ч, а Мария — 42 мин. Запиши продолжительности в одной единице (минуты), затем расположи детей от того, кто говорил дольше, до того, кто говорил меньше.'},
       hint:{ro:'0,75 h = 0,75 · 60 min; {2/3} h = {2/3} · 60 min.', ru:'0,75 ч = 0,75 · 60 мин; {2/3} ч = {2/3} · 60 мин.'},
       f:[{t:'val',lab:[N('Ana'),LB.min],ans:'45',form:'any'},{t:'val',lab:[N('Dan'),LB.min],ans:'40',form:'any'},{t:'val',lab:[N('Maria'),LB.min],ans:'42',form:'any'},
          {t:'order',lab:[LB.ordT],opts:['Ana','Dan','Maria'],ans:[0,2,1]}],
@@ -644,7 +654,7 @@ function landing(){
  stage.innerHTML=`<div class="hero big">${trainSVG(false)}</div><div class="kick">${X('Matematică · clasa a VI-a · numere raționale','Математика · 6 класс · рациональные числа')}</div>
  <h1>${esc(X(CONFIG.TITLE,CONFIG.TITLE_RU))}</h1>
  <div class="prof">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
- <p class="lead" style="margin:.6rem 0 1.6rem">${X('Un oraș, patru stații · călătorie cu pașaportul numărului','Один город, четыре станции · путешествие с паспортом числа')}</p>
+ <div style="height:1.2rem"></div>
  <div class="row" style="max-width:52rem;width:100%">
   <button class="card" data-act="mode" data-m="clasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🎬</div><h3>${X('La oră — prezentare','На уроке — презентация')}</h3><p class="dim" style="margin-top:.3rem">${X('Pentru ecranul clasei: cronometre, chei, ștampile, regim de profesor.','Для экрана класса: таймеры, ключи, печати, режим учителя.')}</p></button>
   <button class="card" data-act="mode" data-m="acasa" style="text-align:left;cursor:pointer"><div style="font-size:3rem">🏠</div><h3>${X('Acasă — parcurs individual','Дома — индивидуальный маршрут')}</h3><p class="dim" style="margin-top:.3rem">${X('Temă-joc: 6 stații, verificare automată, rezultatul ajunge la profesor.','Игра-задание: 6 станций, автопроверка, результат уходит учителю.')}</p></button>
@@ -660,14 +670,14 @@ const C=(o)=>L(o);
 function sceneList(){
  const a=[];
  a.push({id:'start',min:.5,th:'tp',center:true,t:X('Îmbarcare','Посадка'),r:rStart,n:{ro:'Moment organizator (1 min). Echipele = 2 bănci alăturate; plicurile cu cartonașe sunt deja pe bănci. Apasă → pentru a începe.',ru:'Организационный момент (1 мин). Команды = 2 соседние парты; конверты с карточками уже на партах. Нажми →, чтобы начать.'}});
- a.push({id:'obiective',min:.5,rev:6,th:'tp',t:X('Obiectivele lecției','Цели урока'),r:rObiective,n:{ro:'Obiective (30 s): citește-le cu elevii, pe rând (→ dezvăluie următorul). Sunt formulate pe înțelesul lor; sensul rămâne cel din proiectul didactic (O₁–O₆). Apoi începe evocarea.',ru:'Цели (30 с): прочитай вместе с учениками по очереди (→ открывает следующую). Формулировки понятны детям; смысл тот же, что в плане урока (О₁–О₆). Затем — вызов.'}});
+ a.push({id:'obiective',min:.5,rev:5,th:'tp',t:X('Provocarea zilei și obiectivele','Вызов дня и цели'),r:rObiective,n:{ro:'Obiective (30 s): citește-le cu elevii, pe rând (→ dezvăluie următorul). Citește mai întâi provocarea zilei. Apoi începe evocarea.',ru:'Цели (30 с): прочитай вместе с учениками по очереди (→ открывает следующую). Сначала прочитай вызов дня. Затем — актуализация.'}});
  a.push({id:'familia',min:6,th:'tp',timer:360,t:X('Evocare · Familia numărului','Вызов · Семья числа'),r:rFamilia,n:{ro:'Evocare (6 min). Fiecare plic: o familie + 2 cartonașe din alte familii. Perechile care au identificat corect familia primesc 1 plus. Click pe cartonașe = dezvăluie familia corectă.',ru:'Вызов (6 мин). В каждом конверте одна семья + 2 карточки из других семей. Пары, правильно определившие семью, получают 1 плюс. Клик по карточке = показать правильную семью.'}});
  a.push({id:'harta',min:1,th:'tp',t:X('Harta călătoriei','Карта путешествия'),r:rHarta,n:{ro:'Introducere (1 min): „Vă place să vă plimbați?” Azi ne plimbăm printr-un oraș cu 4 stații; același număr apare în forme diferite.',ru:'Введение (1 мин): «Любите гулять?» Сегодня мы гуляем по городу с 4 станциями; одно и то же число появляется в разных формах.'}});
  a.push({id:'reguli',min:1,th:'tp',t:X('Regulile jocului','Правила игры'),r:rReguli,n:{ro:'Reguli (1 min): fiecare elev scrie în fișa lui, echipa ajunge la același răspuns. Nu se trece la nivelul următor până nu s-a făcut punctul de control. Monitor, Calculator, Argumentator, Raportor (+ Expert în echipa de 5).',ru:'Правила (1 мин): каждый ученик пишет в своём листе, команда приходит к одному ответу. К следующему уровню не переходим, пока не пройден контрольный пункт. Монитор, Вычислитель, Аргументатор, Докладчик (+ Эксперт в команде из 5).'}});
  STATIONS.forEach(s=>{
   a.push({id:'a'+s.n,lvl:s.n,min:.5,th:s.cls,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Sosirea','Прибытие'),r:()=>rArrive(s),n:{ro:'Sosirea (30 s): citește situația cu clasa. Întrebare: „Ce numere apar și în ce forme?”',ru:'Прибытие (30 с): прочитай ситуацию с классом. Вопрос: «Какие числа здесь есть и в каких формах?»'}});
   a.push({id:'m'+s.n,lvl:s.n,min:5,timer:300,th:s.cls,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Misiunea','Миссия'),r:()=>rMission(s),n:{ro:'Misiunea (5 min): fiecare elev completează fișa stației '+s.n+'; echipa discută. „Indiciu” = pașii de lucru, unul câte unul. La semnal sonor: punctul de control.',ru:'Миссия (5 мин): каждый ученик заполняет лист станции '+s.n+'; команда обсуждает. «Подсказка» = шаги работы по одному. По звуковому сигналу — контрольный пункт.'}});
-  a.push({id:'c'+s.n,lvl:s.n,min:1,th:s.cls,keys:4,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Punct de control','Контрольный пункт'),r:()=>rControl(s),n:{ro:'Punct de control (≈1 min): → dezvăluie cheia pe rând (★, ★★, ★★★, bonus). Echipele își trec punctajul în „Foaia echipei”. Apoi „Aplică ștampila”. Întrebare de argumentare: '+C(s.q),ru:'Контрольный пункт (≈1 мин): → открывает ключ по очереди (★, ★★, ★★★, бонус). Команды записывают баллы в «Лист команды». Затем «Поставить печать». Вопрос на аргументацию: '+C(s.q)}});
+  a.push({id:'c'+s.n,lvl:s.n,min:1,th:s.cls,keys:4,t:X('Nivelul ','Уровень ')+s.n+' · '+X('Punct de control','Контрольный пункт'),r:()=>rControl(s),n:{ro:'Punct de control (≈1 min): → dezvăluie cheia pe rând (★, ★★, ★★★, bonus). Fiecare elev își notează plusurile în fișa lui. Apoi ștampila marchează stația parcursă (nu se ștampilează fișele elevilor). Întrebare de argumentare: '+C(s.q),ru:'Контрольный пункт (≈1 мин): → открывает ключ по очереди (★, ★★, ★★★, бонус). Каждый ученик записывает плюсы в свой лист. Затем печать отмечает пройденную станцию (листы учеников не штампуются). Вопрос на аргументацию: '+C(s.q)}});
   if(s.n===1)a.push({id:'eroarea',min:0,opt:true,th:'t1',t:X('Discuție (opțional)','Обсуждение (по желанию)'),r:rEroarea,n:{ro:'Opțional (max. 30 s). Dacă ești în urmă, sari peste.',ru:'По желанию (макс. 30 с). Если отстаёшь — пропусти.'}});
  });
  a.push({id:'pasaport',min:5,timer:300,th:'tp',t:X('Pașaportul numărului','Паспорт числа'),r:rPasaport,n:{ro:'Reflecție (5 min, individual): biletul de ieșire. Cronometrul pornește automat.',ru:'Рефлексия (5 мин, индивидуально): выходной билет. Таймер стартует автоматически.'}});
@@ -679,18 +689,15 @@ function sceneList(){
 const cumMin=i=>SCN.slice(0,i).reduce((s,x)=>s+x.min,0);
 
 const stampBox=(id,label)=>CS.stamps[id]?`<span class="stamp">${label}</span>`:'';
-const bigStamp=(n)=>`<div id="stampArea" style="margin-top:.8rem;display:flex;align-items:center;gap:1rem">${CS.stamps[n]?`<span class="stamp">${X('Ștampila','Печать')} ${n<4?(X('nivelului ','уровня ')+(n+1)):X('Pașaportului','Паспорта')}</span>`:`<button class="btn red" data-act="stamp">🔴 ${X('Aplică ștampila','Поставить печать')} (S)</button>`}</div>`;
+const bigStamp=(n)=>`<div id="stampArea" style="margin-top:.8rem;display:flex;align-items:center;gap:1rem">${CS.stamps[n]?`<span class="stamp">${n<4?X('Stația '+(n+1)+' parcursă','Станция '+(n+1)+' пройдена'):X('Pașaport parcurs','Паспорт пройден')}</span>`:`<button class="btn red" data-act="stamp">🔴 ${X('Marchează stația parcursă','Отметить станцию пройденной')} (S)</button>`}</div>`;
 
 function timerBox(){return `<div class="timerbox"><div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="tx" id="rtx">--:--</div></div>
  <div class="tctl"><button data-act="tm" data-v="toggle" title="T">⏯</button><button data-act="tm" data-v="-60">−1</button><button data-act="tm" data-v="60">+1</button><button data-act="tm" data-v="reset">↺</button></div></div>`}
 
 function rStart(){return `<div class="hero">${trainSVG(false)}</div><div class="kick">${X('Matematică · clasa '+CONFIG.CLASA+' · 30.11.2026','Математика · класс '+CONFIG.CLASA+' · 30.11.2026')}</div>
  <h1 style="margin:.3rem 0">${esc(X(CONFIG.TITLE,CONFIG.TITLE_RU))}</h1>
- <p class="lead">${X('Un oraș, patru stații · călătorie cu pașaportul numărului','Один город, четыре станции · путешествие с паспортом числа')}</p>
  <p class="dim" style="margin:.4rem 0 .6rem;max-width:40rem">${X('Rezolvarea exercițiilor de scriere a numerelor raționale în diverse forme','Решение упражнений по записи рациональных чисел в разных формах')}</p>
  <div class="prof">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
- <div class="card teamsel"><b>🏁 ${X('Câte echipe vor fi punctate?','Сколько команд будет получать баллы?')}</b><div class="chs" style="justify-content:center;margin:.5rem 0">${[3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="ch ${CS.nt===n?'sel':''}" data-act="nt" data-n="${n}">${n}</button>`).join('')}</div>
- <p class="dim" style="font-size:.95rem">${X('Echipe active: <b>'+CS.nt+'</b>. Punctele se acordă pe ecran, la fiecare punct de control (★ ★★ ★★★ + bonus).','Активных команд: <b>'+CS.nt+'</b>. Баллы ставятся на экране на каждом контрольном пункте (★ ★★ ★★★ + бонус).')}</p></div>
  <button class="btn go" data-act="next" style="margin-top:1rem">🎫 ${X('Îmbarcare!','Посадка!')}</button>`}
 function rFamilia(){const F=LANG==='ru'?FAMILIES_RU:FAMILIES;
  return `<div class="kick">${X('Evocare · 6 minute','Вызов · 6 минут')}</div><h2>${X('Familia numărului','Семья числа')}</h2>
@@ -701,27 +708,29 @@ function rFamilia(){const F=LANG==='ru'?FAMILIES_RU:FAMILIES;
  <li>${X('Verificați prin transformări, apoi arătați familia profesorului.','Проверьте преобразованиями, затем покажите семью учителю.')}</li></ol></div>
  <div style="flex:1 1 12rem;display:flex;justify-content:center">${timerBox()}</div></div>
  <div class="grid4">${F.map((f,i)=>`<div class="fam ${RV.fam&&RV.fam[i]?'open':''}" data-act="fam" data-i="${i}"><div class="in"><div class="f">${X('Familia','Семья')} ${i+1}</div><div class="b">${f.map(x=>`<span>${M(x)}</span>`).join('')}</div></div></div>`).join('')}</div>`}
-const OBJ=[['🃏',{ro:'recunoaște <b>același număr scris în trei feluri</b>: fracție, număr mixt, zecimal.',ru:'узнавать <b>одно и то же число, записанное тремя способами</b>: дробь, смешанное число, десятичное.'}],
-['🔁',{ro:'transforma <b>fracții în zecimale și invers</b>, în situații din viața de zi cu zi: prețuri, rețete, timp, viteză.',ru:'превращать <b>дроби в десятичные и наоборот</b> в жизненных ситуациях: цены, рецепты, время, скорость.'}],
-['🔍',{ro:'afla <b>care fracții se scriu ca zecimal finit</b>, analizând numitorul.',ru:'выяснять, <b>какие дроби записываются конечной десятичной</b>, анализируя знаменатель.'}],
-['⚖️',{ro:'<b>compara și ordona</b> numere scrise în forme diferite.',ru:'<b>сравнивать и упорядочивать</b> числа, записанные в разных формах.'}],
-['✅',{ro:'verifica dacă o afirmație este <b>adevărată sau falsă</b>, cu exemple, și corecta greșelile.',ru:'проверять, <b>верно или неверно</b> утверждение, с помощью примеров, и исправлять ошибки.'}],
-['🤝',{ro:'fi <b>atenți la numerele din jurul nostru</b> (oferte, etichete, durate) și lucra <b>în echipă</b>.',ru:'быть <b>внимательными к числам вокруг нас</b> (скидки, этикетки, время) и работать <b>в команде</b>.'}]];
+const PROV={ro:'Să descoperim cum ne ajută diferitele forme de scriere ale numerelor raționale să înțelegem informațiile din jurul nostru și să luăm decizii corecte în viața de zi cu zi!',ru:'Давайте узнаем, как разные формы записи рациональных чисел помогают нам понимать информацию вокруг и принимать верные решения в повседневной жизни!'};
+const OBJ=[
+{ro:'recunoaște același număr rațional scris în forme diferite: fracție ordinară, număr mixt și număr zecimal.',ru:'узнаёт одно и то же рациональное число, записанное в разных формах: обыкновенная дробь, смешанное число и десятичное число.'},
+{ro:'transforma numerele raționale dintr-o formă de scriere în alta.',ru:'преобразует рациональные числа из одной формы записи в другую.'},
+{ro:'compara și ordona numere raționale scrise în forme diferite.',ru:'сравнивает и упорядочивает рациональные числа, записанные в разных формах.'},
+{ro:'verifica și argumenta dacă anumite afirmații matematice sunt adevărate sau false.',ru:'проверяет и обосновывает, верны или неверны некоторые математические утверждения.'},
+{ro:'analiza situații reale din viața cotidiană: prețuri, oferte, etichete și durate.',ru:'анализирует реальные жизненные ситуации: цены, предложения, этикетки и длительности.'}];
 function rObiective(){const n=RV.obiective||0;
- return `<div class="kick">${X('Obiectivele lecției','Цели урока')}</div><h2>${X('Astăzi la lecție vom:','Сегодня на уроке мы будем:')}</h2>
- <div class="objg">${OBJ.map((o,i)=>`<div class="obj ${i<n?'':'hid'}" data-act="orev"><span class="oi">${o[0]}</span><span class="on">${i+1}</span><p>${L(o[1])}</p></div>`).join('')}</div>
- <p class="lead dim" style="margin-top:.7rem;font-size:1.1rem">${n>=6?X('Cum știm că am reușit? Cheile de la fiecare stație și <b>Pașaportul numărului</b> ne arată. Începem cu o provocare!','Как узнаем, что получилось? Нам покажут ключи на каждой станции и <b>Паспорт числа</b>. Начинаем с вызова!'):X('Apasă → pentru a arăta următorul obiectiv','Нажми →, чтобы показать следующую цель')} (${n}/6)</p>`}
+ return `<div class="kick">${X('Provocarea zilei','Вызов дня')}</div><div class="card prov">${esc(L(PROV))}</div>
+ <h2 style="margin-top:.9rem">${X('Astăzi, la lecție, vom descoperi numerele raționale în viața de zi cu zi!','Сегодня на уроке мы откроем рациональные числа в повседневной жизни!')}</h2>
+ <div class="objl">${OBJ.map((o,i)=>`<div class="obj ${i<n?'':'hid'}" data-act="orev"><span class="on">${i+1}</span><p>${esc(L(o))}</p></div>`).join('')}</div>
+ <p class="lead dim" style="margin-top:.6rem;font-size:1.05rem">${n>=5?X('Cum știm că am reușit? Cheile de la fiecare stație și <b>Pașaportul numărului</b> ne arată. Începem cu o provocare!','Как узнаем, что получилось? Нам покажут ключи на каждой станции и <b>Паспорт числа</b>. Начинаем с вызова!'):X('Apasă → pentru a arăta următorul obiectiv','Нажми →, чтобы показать следующую цель')} (${n}/5)</p>`}
 const STP=[[16,76],[38,22],[62,76],[84,22]];
 function rHarta(){const done=CS.stamps.slice(0,4).filter(Boolean).length,tp=STP[Math.min(done,3)];
  return `<div class="kick">${X('Realizarea sensului · 28 de minute','Осмысление · 28 минут')}</div><h2>${X('Harta călătoriei: patru niveluri','Карта путешествия: четыре уровня')}</h2>
  <div class="map"><svg viewBox="0 0 1000 420"><path class="road" d="M160,320 C250,320 280,92 380,92 C480,92 520,320 620,320 C720,320 760,92 840,92" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M160,320 C250,320 280,92 380,92 C480,92 520,320 620,320 C720,320 760,92 840,92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="4 18" stroke-linecap="round" class="dash"/></svg>
  ${STATIONS.map((s,i)=>`<div class="stn ${CS.stamps[i]?'done':''} ${i===Math.min(done,3)&&!CS.stamps[i]?'cur':''}" style="left:${STP[i][0]}%;top:${STP[i][1]}%"><span class="em"><i>${s.n}</i>${s.emoji}</span><b>${esc(L(s.name))}</b><span>${esc(L(s.place))}</span>${CS.stamps[i]?`<span class="stamp">✔</span>`:''}</div>`).join('')}
  <div class="train" style="left:${tp[0]-11}%;top:${tp[1]-4}%">${trainSVG(false)}</div></div>
- <p class="lead" style="text-align:center;margin-top:.4rem">${X('Echipa primește câte o <b>ștampilă</b> la fiecare nivel. La final: <b>Pașaportul numărului</b>.','Команда получает <b>печать</b> на каждом уровне. В конце — <b>Паспорт числа</b>.')}</p>`}
-function rReguli(){const mm=[[1,X('Sosirea','Прибытие'),X('Aflăm unde suntem și ce misiune urmează.','Узнаём, где мы и какая миссия.')],[2,X('Misiunea','Миссия'),X('5 minute: completăm fișa stației.','5 минут: заполняем лист станции.')],[3,X('Punct de control','Контрольный пункт'),X('Verificăm cu cheia de pe ecran.','Проверяем по ключу на экране.')],[4,X('Ștampila','Печать'),X('Trecem punctajul; nivelul următor se deschide.','Записываем баллы; открывается следующий уровень.')]];
+ <p class="lead" style="text-align:center;margin-top:.2rem;font-size:1.3rem;line-height:1.3;padding:0 2rem">${X('Lucrăm în echipe, dar <b>fiecare elev pune plusuri</b> pentru răspunsurile corecte în fișa lui. <b>Ștampila</b> marchează doar stația parcursă. La final: <b>Pașaportul numărului</b>.','Работаем в командах, но <b>каждый ученик ставит плюсы</b> за верные ответы в своём листе. <b>Печать</b> отмечает только пройденную станцию. В конце — <b>Паспорт числа</b>.')}</p>`}
+function rReguli(){const mm=[[1,X('Sosirea','Прибытие'),X('Aflăm unde suntem și ce misiune urmează.','Узнаём, где мы и какая миссия.')],[2,X('Misiunea','Миссия'),X('5 minute: completăm fișa stației.','5 минут: заполняем лист станции.')],[3,X('Punct de control','Контрольный пункт'),X('Verificăm cu cheia de pe ecran.','Проверяем по ключу на экране.')],[4,X('Ștampila','Печать'),X('Fiecare își notează plusurile în fișa lui; ștampila marchează stația parcursă.','Каждый записывает плюсы в свой лист; печать отмечает пройденную станцию.')]];
  return `<div class="kick">${X('Regulile jocului','Правила игры')}</div><h2>${X('La fiecare nivel: patru momente','На каждом уровне: четыре момента')}</h2>
  <div class="grid4">${mm.map(m=>`<div class="card"><div class="big">${m[0]}</div><h3>${m[1]}</h3><p class="dim">${m[2]}</p></div>`).join('')}</div>
- <div class="row" style="margin-top:1rem"><div class="card"><h3>${X('Punctaj / nivel','Баллы / уровень')}</h3><p class="lead" style="font-size:1.15rem">★ ${X('bază','база')} <b>2 p</b> · ★★ ${X('aplicare','применение')} <b>2 p</b> · ★★★ ${X('provocare','вызов')} <b>1 p</b> · ${X('bonus','бонус')} <b>+1 ${X('plus','плюс')}</b></p><p class="dim" style="margin-top:.3rem">${X('Total echipă: 20 p · 16–20 p: 2 plusuri · 10–15 p: 1 plus · sub 10 p: reluăm la temă','Итого команда: 20 б. · 16–20 б.: 2 плюса · 10–15 б.: 1 плюс · меньше 10 б.: повторяем дома')}</p></div>
+ <div class="row" style="margin-top:1rem"><div class="card"><h3>${X('Punctaj / nivel · individual','Баллы / уровень · индивидуально')}</h3><p class="lead" style="font-size:1.15rem">★ ${X('bază','база')} <b>2 p</b> · ★★ ${X('aplicare','применение')} <b>2 p</b> · ★★★ ${X('provocare','вызов')} <b>1 p</b> · ${X('bonus','бонус')} <b>+1 ${X('plus','плюс')}</b></p><p class="dim" style="margin-top:.3rem">${X('Fiecare elev pune plusuri pentru răspunsurile corecte și își notează punctajul în fișa lui. Total: 20 p · 16–20 p: 2 plusuri · 10–15 p: 1 plus · sub 10 p: reluăm la temă','Каждый ученик ставит плюсы за верные ответы и записывает баллы в свой лист. Итого: 20 б. · 16–20 б.: 2 плюса · 10–15 б.: 1 плюс · меньше 10 б.: повторяем дома')}</p></div>
  <div class="card"><h3>${X('Rolurile în echipă','Роли в команде')}</h3><p class="lead" style="font-size:1.15rem">🧐 ${X('Monitor','Монитор')} · 🧮 ${X('Calculator','Вычислитель')} · 💬 ${X('Argumentator','Аргументатор')} · 🎤 ${X('Raportor','Докладчик')}<br><span class="dim">${X('(echipa de 5: + Expert-arbitru)','(команда из 5: + Эксперт-арбитр)')}</span></p></div></div>`}
 function rArrive(s){return `<div class="arrive"><div class="illu">${stIllu(s.n)}</div><div><div class="kick">${X('Nivelul','Уровень')} ${s.n} · ${X('Sosirea în stație','Прибытие на станцию')} · ${esc(L(s.place))}</div><h1 style="font-size:3rem;margin-bottom:.6rem">${esc(L(s.name))}</h1><div class="card sitcard">${M(L(s.sit))}</div></div></div>`}
 function rMission(s){const rs=RV['s'+s.n]||0,steps=L(s.steps),rem=RV['r'+s.n];
@@ -741,7 +750,7 @@ function rControl(s){const labels=['★ · 2 p','★★ · 2 p','★★★ · 1 
  <div class="ctl"><div class="ckeys">${keyRows('c'+s.n,[L(s.k1),L(s.k2),L(s.k3),L(s.kb)],labels)}
  ${n>=4?`<div class="card" style="margin-top:.5rem"><b>${X('Argumentăm:','Аргументируем:')}</b> ${M(L(s.q))}</div>`:`<p class="dim" style="margin-top:.4rem">${X('Apasă → pentru a dezvălui următorul răspuns','Нажми →, чтобы открыть следующий ответ')} (${n}/4)</p>`}
 </div>
- <div class="card cteams"><h3>🏁 ${X('Punctajul echipelor · nivelul','Баллы команд · уровень')} ${s.n}</h3><p class="dim legend">${LEG()}</p><div class="tilesbox" data-l="${s.n-1}">${tilesHTML(s.n-1)}</div>${bigStamp(s.n-1)}</div></div>`}
+ <div class="card cteams"><h3>✍️ ${X('Fiecare elev își trece plusurile în fișa lui','Каждый ученик записывает плюсы в свой лист')}</h3><p class="dim legend">${X('★ = 2 p · ★★ = 2 p · ★★★ = 1 p · bonus = +1 plus. Ștampila marchează doar stația parcursă.','★ = 2 б. · ★★ = 2 б. · ★★★ = 1 б. · бонус = +1 плюс. Печать отмечает только пройденную станцию.')}</p>${bigStamp(s.n-1)}</div></div>`}
 function rEroarea(){return `<div class="kick">${X('Nivelul 1 · discuție la punctul de control','Уровень 1 · обсуждение')}</div><h2 style="font-size:2.3rem">${M(X('„Plătești {7/10} din preț” nu este „reducere de {7/10}”','«Платишь {7/10} цены» — это не «скидка {7/10}»'))}</h2>
  <div class="card lead" style="margin-top:1rem">${X('Reducerea','Скидка')} = 1 − ${M('{7/10}')} = <b style="color:var(--mint)">${M('{3/10}')} = 0,3</b><br>${X('Prețul final','Конечная цена')} = ${M('{7/10}')} · 250 = <b style="color:var(--mint)">175 ${X('lei','леев')}</b></div>
  <p class="lead" style="margin-top:1rem">${M(X('Cum compari ofertele „plătești {7/10}”, „scade cu 0,35” și „reducere de {1/5}”? În ce formă le aduci?','Как сравнить предложения «платишь {7/10}», «скидка 0,35» и «скидка {1/5}»? В какую форму их привести?'))}</p>`}
@@ -763,19 +772,21 @@ function rTema(){return `<div class="kick">${X('Extindere · 1 minut','Расш�
  <li>${X('≥ 15 p: 1 plus; bonus: încă 1 plus.','≥ 15 б.: 1 плюс; бонус: ещё 1 плюс.')}</li></ul></div>
  <div class="card" style="margin-top:1rem"><b>🏠 ${X('Parcurs individual online (numele este obligatoriu):','Индивидуальный маршрут онлайн (имя обязательно):')}</b><p style="font-size:1.3rem;margin-top:.3rem;word-break:break-all;color:var(--amber)">${esc(homeLink())}</p></div>`}
 function rBilant(){return `<div class="kick">${X('Bilanț · 1 minut','Итоги · 1 минута')}</div><p class="statement" style="font-size:2.1rem;font-weight:800;max-width:48rem;line-height:1.2">${X('Pot scrie același număr în mai multe forme, iar asta mă ajută să …','Я могу записать одно и то же число в разных формах, и это помогает мне …')}</p>
- <p class="lead dim" style="margin:.6rem 0 .8rem;font-size:1.1rem">${X('Pașapoarte ștampilate, plusuri acordate. Lecția următoare: compararea numerelor raționale.','Паспорта проштампованы, плюсы выставлены. Следующий урок: сравнение рациональных чисел.')}</p>
- <h3 style="margin-bottom:.4rem">🏆 ${X('Clasamentul echipelor','Итоги команд')}</h3>${rankHTML()}
+ <p class="lead dim" style="margin:.6rem 0 .8rem;font-size:1.1rem">${X('Fiecare elev și-a notat plusurile în fișa lui. Lecția următoare: compararea numerelor raționale.','Каждый ученик записал плюсы в свой лист. Следующий урок: сравнение рациональных чисел.')}</p>
  <div class="prof" style="margin-top:.8rem">${X('Profesor: ','Преподаватель: ')}<b>${esc(profName())}</b> · ${esc(CONFIG.SCHOOL)}</div>
- <div class="row" style="justify-content:center;flex:none;margin-top:.4rem"><button class="btn" data-act="board">🏆 ${X('Afișează mare pe ecran','Показать крупно')}</button></div>`}
+ `}
 
 /* --- randare / navigare --- */
 function curScene(){return SCN[CS.scene]}
 function whereTxt(){const s=curScene();const m=SCN.reduce((a,x)=>a+x.min,0);return `${esc(s.t)} · ${CS.scene+1}/${SCN.length}`}
 function drawFoot(){const el=$('#foot');el.style.display='';const tot=SCN.reduce((a,x)=>a+x.min,0);
  $('#tl').innerHTML=SCN.filter(x=>x.min>0).map(x=>{const i=SCN.indexOf(x);return `<i data-act="jump" data-i="${i}" class="${i<CS.scene?'done':i===CS.scene?'cur':''}" style="width:${x.min/tot*100}%" title="${esc(x.t)}"></i>`}).join('');
- $('#fclock').textContent=lcText();$('#menul').textContent=X('Activități','Этапы');$('#lprev').textContent=X('Înapoi','Назад');$('#lnext').textContent=X('Înainte','Вперёд');
+ lcPaint();$('#menul').textContent=X('Activități','Этапы');$('#lprev').textContent=X('Înapoi','Назад');$('#lnext').textContent=X('Înainte','Вперёд');
  $('#prev').disabled=CS.scene===0;$('#nextb').disabled=CS.scene===SCN.length-1}
 function lcElapsed(){return (CS.lcAcc||0)+(CS.lcRun&&CS.lcStart?Date.now()-CS.lcStart:0)}
+function lcLate(){return lcElapsed()/60000-cumMin(Math.min(CS.scene+1,SCN.length))}
+function lcCls(){const l=lcLate();return l>3?'lc-red':l>0?'lc-org':'lc-ok'}
+function lcPaint(){const f=$('#fclock');if(f){f.textContent=lcText();f.className=lcCls()}const t=$('#tpclock');if(t){t.textContent=lcText();t.className='clock '+lcCls()}}
 function lcText(){const e=lcElapsed()/60000;return X('Ora: ','Урок: ')+Math.floor(e)+':'+pad(Math.floor((e%1)*60))+' / 45'}
 function lcToggle(on){if(on===undefined)on=!CS.lcRun;if(on&&!CS.lcRun){CS.lcStart=Date.now();CS.lcRun=true}else if(!on&&CS.lcRun){CS.lcAcc=lcElapsed();CS.lcRun=false;CS.lcStart=null}saveCS()}
 let LAST=-1;
@@ -811,7 +822,7 @@ function tmAdd(d){const was=TM.run;if(was)tmPause();TM.left=Math.max(0,Math.min(
 function drawTimer(){const r=$('#ring');if(!r)return;const left=TM.run?Math.max(0,(TM.end-Date.now())/1000):TM.left;
  $('#rtx').textContent=fmt(Math.ceil(left));const fg=$('#rfg');fg.setAttribute('stroke-dashoffset',(276.46*(1-(TM.total?left/TM.total:0))).toFixed(1));
  r.classList.toggle('warn',left<=30&&left>10);r.classList.toggle('end',left<=10&&TM.total>0&&(TM.run||left===0))}
-setInterval(()=>{if(MODE!=='clasa')return;const f=$('#fclock');if(f)f.textContent=lcText();if(!TM.run)return;const left=Math.max(0,(TM.end-Date.now())/1000);TM.left=left;drawTimer();
+setInterval(()=>{if(MODE!=='clasa')return;lcPaint();if(!TM.run)return;const left=Math.max(0,(TM.end-Date.now())/1000);TM.left=left;drawTimer();
  const c=Math.ceil(left);if(c<=10&&c>0&&c!==TM.sec){TM.sec=c;snd('tick')}
  if(left<=0&&!TM.alarmed){TM.alarmed=true;TM.run=false;snd('alarm');const s=curScene();toast(s&&s.id[0]==='m'?X('Timp! Mergem la punctul de control.','Время! Идём на контрольный пункт.'):X('Timpul a expirat!','Время вышло!'))}},250);
 
@@ -822,10 +833,10 @@ function tpToggle(force){const t=$('#tp');const on=force===undefined?!t.classLis
 function plusuri(sum){return sum>=16?2:sum>=10?1:0}
 function tpRender(){const s=curScene();const t=$('#tp');
  const planned=cumMin(CS.scene),el=lcElapsed()/60000,diff=el-planned;
- const tabs=[['ctl',X('Lecție','Урок')],['team',X('Echipe','Команды')],['msg',X('Mesaje','Сообщения')],['set',X('Setări','Настройки')]];
+ const tabs=[['ctl',X('Lecție','Урок')],['msg',X('Mesaje','Сообщения')],['set',X('Setări','Настройки')]];
  let body='';
  if(TAB==='ctl'){body=`<div class="box"><h4>${X('Acum','Сейчас')}</h4><b>${esc(s.t)}</b><div class="dim">${X('Planificat','План')}: ${s.min} min · ${X('începe la minutul','начало на минуте')} ${planned.toFixed(1).replace('.',',')}</div></div>
-  <div class="box"><h4>${X('Ceas lecție','Часы урока')}</h4><div class="clock" id="tpclock">${lcText()}</div><div class="${diff>0?'behind':'ahead'}">${diff>.4?X('Întârziere ','Отставание ')+diff.toFixed(1).replace('.',',')+' min':diff<-.4?X('Avans ','Опережение ')+(-diff).toFixed(1).replace('.',',')+' min':X('Conform planului','По плану')}</div>
+  <div class="box"><h4>${X('Ceas lecție','Часы урока')}</h4><div class="clock ${lcCls()}" id="tpclock">${lcText()}</div><div class="${diff>0?'behind':'ahead'}">${diff>.4?X('Întârziere ','Отставание ')+diff.toFixed(1).replace('.',',')+' min':diff<-.4?X('Avans ','Опережение ')+(-diff).toFixed(1).replace('.',',')+' min':X('Conform planului','По плану')}</div>
   <div class="r2" style="margin-top:.4rem"><button class="btn sec" data-tp="lc">${CS.lcRun?'⏸ '+X('Pauză','Пауза'):'▶ '+X('Pornește','Старт')}</button><button class="btn sec" data-tp="lcreset">↺ ${X('Resetează','Сброс')}</button></div></div>
   <div class="box"><h4>${X('Cronometru scenă','Таймер сцены')}</h4><div class="r2"><button class="btn sec" data-act="tm" data-v="toggle">⏯</button><button class="btn sec" data-act="tm" data-v="-60">−1 min</button><button class="btn sec" data-act="tm" data-v="60">+1 min</button><button class="btn sec" data-act="tm" data-v="reset">↺</button></div></div>
   <div class="box"><h4>${X('Notă pentru profesor','Заметка для учителя')}</h4><div>${esc(L(s.n))}</div></div>
@@ -868,7 +879,7 @@ function board(){const ov=$('#ov');const rows=rankT();
  ${rows.map((r,i)=>`<div class="key" style="align-items:center"><div class="lv" style="min-width:3rem;font-size:1.6rem">${i<3?['🥇','🥈','🥉'][i]:i+1}</div><div style="flex:1;font-weight:800">${esc(r.n)}</div><div class="bar" style="flex:2"><i style="width:${r.sum/20*100}%"></i></div><div style="min-width:5rem;text-align:right"><b>${r.sum}</b>/20</div><div style="min-width:5rem;text-align:right;color:var(--amber)">+${r.pl} ${X('plus','плюс.')}</div></div>`).join('')}</div>`;ov.classList.add('on');snd('fanfare')}
 
 /* ================= MOD ACASĂ ================= */
-const HS=Object.assign({me:null,stop:0,items:{},bonus:'',t0:null,sent:null,done:false},ld('ctr_hw',{}));
+const HS=Object.assign({auto:null,autoTxt:'',me:null,stop:0,items:{},bonus:'',t0:null,sent:null,done:false},ld('ctr_hw',{}));
 const saveHS=()=>sv('ctr_hw',HS);
 const RUN={Alfa:'Альфа',Beta:'Бета',Gama:'Гамма',Ana:'Ана',Dan:'Дан',Maria:'Мария'};const nm=s=>LANG==='ru'?String(s).replace(/\b(Alfa|Beta|Gama|Ana|Dan|Maria)\b/g,m=>RUN[m]):s;
 const optT=(f,i)=>{const o=f.opts[i];if(LANG==='ru'&&f.optsRu)return f.optsRu[i];return nm(typeof o==='string'?o:L(o))};
@@ -882,6 +893,7 @@ function hwHome(){MODE='acasa';app.className='tp';$('#foot').style.display='none
  if(!HS.me||!HS.t0)return hwName();hwStop(Math.min(HS.stop,HW.length-1))}
 function hwName(){const me=HS.me||{};
  stage.innerHTML=`<div class="hw"><div style="text-align:center"><div style="font-size:5rem">🎫</div><div class="kick">${X('Tema pentru acasă · parcurs individual','Домашнее задание · индивидуальный маршрут')}</div><h1 style="font-size:2.6rem">${X('Numerele din viața mea','Числа из моей жизни')}</h1><p class="lead dim" style="margin:.5rem 0 1rem">${X('6 stații · verificare automată · rezultatul ajunge la profesor','6 станций · автопроверка · результат уходит учителю')}</p></div>
+ <div class="card" style="margin-bottom:1rem"><h3>📘 ${X('Reține!','Запомни!')}</h3><p style="font-size:1rem;line-height:1.5">${M(X('Același număr rațional se poate scrie în mai multe forme: {3/4} = {6/8} = 0,75 = 45 de minute dintr-o oră. Compară numerele scrise în aceeași formă. „Plătești {5/8} din preț” spune cât plătești; reducerea este 1 − {5/8}. O fracție ireductibilă se scrie ca zecimal finit dacă numitorul are doar factorii primi 2 și 5. Modulul: |a| = a pentru a ≥ 0 și |a| = −a pentru a < 0. Un contraexemplu este un singur exemplu care arată că o afirmație „pentru orice …” este falsă.','Одно и то же рациональное число можно записать в разных формах: {3/4} = {6/8} = 0,75 = 45 минут из часа. Сравнивай числа, записанные в одной форме. «Платишь {5/8} цены» говорит, сколько ты платишь; скидка равна 1 − {5/8}. Несократимая дробь записывается конечным десятичным числом, если в знаменателе только простые множители 2 и 5. Модуль: |a| = a при a ≥ 0 и |a| = −a при a < 0. Контрпример — это один пример, показывающий, что утверждение «для любого …» неверно.'))}</p></div>
  <div class="card"><h3>${X('Cine călătorește?','Кто путешествует?')} <span style="color:var(--red)">*</span></h3><p class="dim" style="font-size:.9rem">${X('Numele este obligatoriu, ca profesorul să poată înregistra rezultatul tău corect.','Имя обязательно, чтобы учитель правильно записал твой результат.')}</p>
  <input class="field-in" id="fn" type="text" placeholder="${X('Prenume','Имя')}" value="${esc(me.prenume||'')}" autocomplete="given-name"><input class="field-in" id="ln" type="text" placeholder="${X('Nume','Фамилия')}" value="${esc(me.nume||'')}" autocomplete="family-name"><input class="field-in" id="cl" type="text" placeholder="${X('Clasa','Класс')}" value="${esc(me.clasa||CONFIG.CLASA)}">
  <div id="nerr" style="color:#ffb3a5;min-height:1.3rem"></div><button class="btn" data-act="hwstart" style="width:100%;margin-top:.3rem">🚂 ${X('Pornește călătoria','Начать путешествие')}</button></div></div>`}
@@ -932,15 +944,16 @@ function hwFinish(){HS.done=true;saveHS();const t=totals(),p=t.sc;const medal=p>
  <div class="card" style="margin:1rem 0"><div class="big">${String(p).replace('.',',')} / ${HW_TOTAL}</div><div class="bar" style="margin:.7rem 0"><i style="width:${p/HW_TOTAL*100}%"></i></div><div class="row" style="justify-content:center;font-size:.95rem">${HW.map((s,i)=>`<div style="flex:0 1 6rem">${s.emoji}<br><b>${String(t.per[i]).replace('.',',')}</b>/3</div>`).join('')}</div>
  <p class="dim" style="margin-top:.6rem">${p>=15?X('≥ 15 p: ai câștigat 1 plus!','≥ 15 б.: ты заработал(а) 1 плюс!'):X('Mai exersează stațiile la care ai greșit.','Потренируйся на станциях, где ошибался(лась).')}</p></div>
  <div class="card" style="text-align:left"><h3>🍳 ${X('Bonus creativ: Numere din bucătăria mea (+1 plus)','Творческий бонус: Числа с моей кухни (+1 плюс)')}</h3><p class="dim" style="font-size:.9rem">${X('Găsește acasă 3 numere (etichete, rețete, ceas) și scrie fiecare număr în trei forme.','Найди дома 3 числа (этикетки, рецепты, часы) и запиши каждое в трёх формах.')}</p><textarea id="bonus" class="field-in" rows="4" placeholder="${X('Ex.: 1/2 l = 0,5 l = 500 ml','Напр.: 1/2 л = 0,5 л = 500 мл')}">${esc(HS.bonus||'')}</textarea></div>
+ <div class="card" style="text-align:left;margin-top:1rem"><h3>📝 ${X('Autoevaluare','Самооценка')}</h3><div class="chs" id="autoch">${[X('Am făcut singur(ă)','Я сделал(а) сам(а)'),X('Am cerut ajutor','Я просил(а) помощи'),X('Nu am reușit la:','Мне не удалось:')].map((t,k)=>`<span class="ch ${HS.auto===k?'sel':''}" data-act="auto" data-k="${k}">${HS.auto===k?'☑':'☐'} ${t}</span>`).join('')}</div><input class="field-in" id="autotxt" type="text" placeholder="${X('ex.: 2c, 5a','напр.: 2c, 5a')}" value="${esc(HS.autoTxt||'')}" style="margin-top:.5rem"></div>
  <div id="sendst" class="card" style="margin-top:1rem">…</div>
  <div class="row" style="justify-content:center;margin:1rem 0 2rem"><button class="btn" data-act="resend">📤 ${X('Trimite (din nou) profesorului','Отправить (снова) учителю')}</button><button class="btn sec" data-act="review">🔍 ${X('Revezi răspunsurile','Просмотреть ответы')}</button><button class="btn sec" data-act="again">↺ ${X('Alt elev / de la început','Другой ученик / сначала')}</button></div></div>`;
  snd('fanfare');confetti(60);if(!HS.sent||HS.sent.score!==p)doSend(true);else sendStatus()}
 function payload(){const t=totals();const det={};HW.forEach(s=>s.items.forEach(it=>{const st=HS.items[it.id]||{};det[it.id]={p:Math.round((st.pts||0)*100)/100,h:st.hints||0,t:(st.fs||[]).reduce((a,x)=>a+x.tries,0)}}));
- return{tip:'tema',prenume:HS.me.prenume,nume:HS.me.nume,clasa:HS.me.clasa,scor:t.sc,total:HW_TOTAL,stop:t.per,indicii:Object.values(HS.items).reduce((a,x)=>a+(x.hints||0),0),greseli:Object.values(det).reduce((a,x)=>a+x.t,0),timp_s:Math.round((Date.now()-HS.t0)/1000),bonus:HS.bonus||'',limba:LANG,ts:new Date().toISOString(),detalii:det}}
+ return{tip:'tema',prenume:HS.me.prenume,nume:HS.me.nume,clasa:HS.me.clasa,scor:t.sc,total:HW_TOTAL,stop:t.per,indicii:Object.values(HS.items).reduce((a,x)=>a+(x.hints||0),0),greseli:Object.values(det).reduce((a,x)=>a+x.t,0),timp_s:Math.round((Date.now()-HS.t0)/1000),bonus:HS.bonus||'',autoevaluare:HS.auto==null?'':['Am făcut singur(ă)','Am cerut ajutor','Nu am reușit la'][HS.auto],nu_am_reusit:HS.autoTxt||'',limba:LANG,ts:new Date().toISOString(),detalii:det}}
 function sendStatus(){const e=$('#sendst');if(!e)return;const s=HS.sent;
  if(!s)e.innerHTML='⏳';else if(s.ok)e.innerHTML=`<b style="color:var(--mint)">✅ ${X('Rezultatul a fost trimis profesorului','Результат отправлен учителю')}${s.unconfirmed?' ('+X('fără confirmare — spune-i profesorului','без подтверждения — скажи учителю')+')':''}</b>`;
  else e.innerHTML=`<b style="color:#ffb3a5">⚠ ${s.reason==='nourl'?X('Pagina nu este conectată încă la Google Sheets. Fă o captură de ecran a rezultatului și arat-o profesorului.','Страница ещё не подключена к Google Sheets. Сделай скриншот результата и покажи учителю.'):X('Nu s-a putut trimite (fără internet?). Apasă „Trimite din nou”.','Не удалось отправить (нет интернета?). Нажми «Отправить снова».')}</b>`}
-async function doSend(auto){const b=$('#bonus');if(b)HS.bonus=b.value;const p=payload();HS.sent=null;sendStatus();const r=await sendSheet(p);HS.sent=Object.assign({score:p.scor},r);saveHS();sendStatus()}
+async function doSend(auto){const b=$('#bonus');if(b)HS.bonus=b.value;const at=$('#autotxt');if(at)HS.autoTxt=at.value;const p=payload();HS.sent=null;sendStatus();const r=await sendSheet(p);HS.sent=Object.assign({score:p.scor},r);saveHS();sendStatus()}
 function review(){HS.done=false;saveHS();hwStop(0)}
 
 /* ================= evenimente ================= */
@@ -974,6 +987,7 @@ document.addEventListener('click',e=>{
   case 'mtrk':musTrack(el.dataset.id);break;
   case 'tlv':TPL=+el.dataset.l;tpRender();break;
   case 'sem':RV.sem=+el.dataset.i;snd('ding');renderScene();break;
+  case 'auto':HS.auto=+el.dataset.k;saveHS();$$('#autoch .ch').forEach((c,k)=>{c.classList.toggle('sel',k===HS.auto);c.textContent=(k===HS.auto?'☑ ':'☐ ')+[X('Am făcut singur(ă)','Я сделал(а) сам(а)'),X('Am cerut ajutor','Я просил(а) помощи'),X('Nu am reușit la:','Мне не удалось:')][k]});break;
   case 'board':board();break;case 'closeov':$('#ov').classList.remove('on');break;
   /* acasă */
   case 'hwstart':hwStart();break;
